@@ -1,0 +1,56 @@
+import { h, ol, p, ul, type Post } from "../types";
+
+export const coreWebVitals: Post = {
+  slug: "core-web-vitals-in-plain-english",
+  title: "Core Web Vitals in plain English",
+  description: "What LCP, INP and CLS measure, the numbers to aim for, and how to check your own site, sourced from web.dev and Google Search Central.",
+  topic: "Performance",
+  service: "websites",
+  date: "2026-12-25",
+  accessed: "2026-12-25",
+  sources: [
+    { id: 1, title: "Web Vitals", publisher: "web.dev", url: "https://web.dev/articles/vitals" },
+    {
+      id: 2,
+      title: "Understanding Core Web Vitals and Google search results",
+      publisher: "Google Search Central",
+      url: "https://developers.google.com/search/docs/appearance/core-web-vitals",
+    },
+  ],
+  body: [
+    p("Core Web Vitals are three measurements Google uses to describe what a visit to your page feels like: how quickly the main content appears, how quickly the page reacts when someone taps or types, and whether things jump around while it loads [1][2]."),
+    h("The three numbers"),
+    ul(
+      "Largest Contentful Paint (LCP) measures loading. Good is 2.5 seconds or less from when the page starts to load [1].",
+      "Interaction to Next Paint (INP) measures responsiveness. Good is 200 milliseconds or less [1].",
+      "Cumulative Layout Shift (CLS) measures visual stability. Good is 0.1 or less [1].",
+    ),
+    h("Why the 75th percentile matters"),
+    p("Google does not judge a page by your fastest visit. The recommended check is the 75th percentile of page loads, looked at separately for mobile and desktop [1]. In plain words, three out of four visits need to meet the target. A page passes when all three measurements meet their targets at that level [1]."),
+    h("Do they affect search ranking?"),
+    p("Google says it highly recommends good Core Web Vitals for success with Search, because they line up with what its core ranking systems try to reward, together with other parts of page experience [2]. That is not a promise that a fast page will rank. Speed is one part of a good page, not a replacement for useful content."),
+    h("Field data and lab data"),
+    p("There are two ways to measure. Field data comes from real visitors. The Chrome User Experience Report (CrUX) feeds PageSpeed Insights, Chrome DevTools and the Core Web Vitals report in Search Console [1]. Lab data comes from a test on one machine, for example with Lighthouse. Lighthouse cannot measure INP, so it uses Total Blocking Time as a stand-in, and lab results do not replace field data [1]."),
+    p("CrUX does not show what happened on each page view, so web.dev strongly recommends collecting your own real-visitor data too [1]. The web-vitals JavaScript library does this with the functions onLCP, onINP and onCLS [1]."),
+    h("Where to start"),
+    ol(
+      "Open the Core Web Vitals report in Search Console and note which pages are marked poor, on mobile and on desktop [2].",
+      "Start with the pages that earn you money: home, services, product and contact pages.",
+      "Fix loading first, then responsiveness, then layout shifts, and measure after each change.",
+      "Check the field data again after a few weeks, because it reflects real visits over time [1].",
+    ),
+    p("A page can score well in a test and still feel slow on an old phone on a weak connection. Check real-visitor data before calling the job done [1]."),
+  ],
+  faqs: [
+    { q: "What are Core Web Vitals?", a: "Three measurements of real page experience that Google uses: loading (LCP), responsiveness (INP) and visual stability (CLS) [1][2]." },
+    { q: "What is a good LCP score?", a: "2.5 seconds or less from when the page starts loading [1]." },
+    { q: "What is a good INP score?", a: "200 milliseconds or less [1]." },
+    { q: "What is a good CLS score?", a: "0.1 or less [1]." },
+    { q: "Did INP replace First Input Delay?", a: "Yes. INP became a stable Core Web Vital in 2024 and First Input Delay was retired [1]." },
+    { q: "Which percentile should I measure?", a: "The 75th percentile of page loads, with mobile and desktop looked at separately [1]." },
+    { q: "Can Lighthouse measure INP?", a: "No. Lighthouse runs in a lab, so it uses Total Blocking Time as a proxy. INP needs data from real visitors [1]." },
+    { q: "How often do the Core Web Vitals change?", a: "Stable metrics change no more than once a year, and changes are announced in their documentation and changelog [1]." },
+    { q: "Where can I see my site's scores for free?", a: "In the Core Web Vitals report in Google Search Console, which is based on real Chrome users' data [1][2]." },
+    { q: "Will good Core Web Vitals guarantee a top ranking?", a: "No. Google recommends them and says they match what its ranking systems try to reward, but it does not promise a position [2]." },
+  ],
+};

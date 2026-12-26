@@ -1,21 +1,18 @@
-import { Hero } from "@/components/home/Hero";
-import { Marquee } from "@/components/home/Marquee";
-import { WorkCartridges } from "@/components/home/WorkCartridges";
-import { Skills } from "@/components/home/Skills";
-import { Journey } from "@/components/home/Journey";
-import { PlayTeaser } from "@/components/home/PlayTeaser";
-import { ContactCta } from "@/components/home/ContactCta";
+import type { Metadata } from "next";
+import { JsonLd } from "@/components/site/JsonLd";
+import { PageTransition } from "@/components/site/PageTransition";
+import { World } from "@/components/world/World";
+import { profilePageLd } from "@/lib/schema";
+import { pageMeta } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 
-export default function HomePage() {
+export const metadata: Metadata = pageMeta({ title: SITE.title, description: SITE.description, path: "/", absolute: true });
+
+export default function Home() {
   return (
-    <>
-      <Hero />
-      <Marquee />
-      <WorkCartridges />
-      <Skills />
-      <PlayTeaser />
-      <Journey />
-      <ContactCta />
-    </>
+    <PageTransition>
+      <JsonLd data={profilePageLd("/")} />
+      <World />
+    </PageTransition>
   );
 }

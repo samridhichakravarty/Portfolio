@@ -1,43 +1,125 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { SITE } from "@/lib/site";
-import { ABOUT } from "@/lib/data";
-import { breadcrumbLd } from "@/lib/schema";
+import { CtaBand } from "@/components/CtaBand";
+import { Faq } from "@/components/Faq";
+import { Collectible } from "@/components/fun/StickerBook";
 import { JsonLd } from "@/components/site/JsonLd";
-import { Journey } from "@/components/home/Journey";
-import { Skills } from "@/components/home/Skills";
+import { PageTransition } from "@/components/site/PageTransition";
+import { PageHero } from "@/components/ui/PageHero";
+import { STRENGTHS } from "@/lib/data";
+import { faqsFor } from "@/lib/faqs";
+import { profilePageLd } from "@/lib/schema";
+import { pageMeta } from "@/lib/seo";
+import { SITE } from "@/lib/site";
+import { TERM_LINES } from "@/lib/terms";
 
-export const metadata: Metadata = {
-  title: "About Samridhi, Full-Stack Developer in Jaipur",
-  description: "Meet Samridhi Chakravarty: AI and Data Science student, Forward Deployment Engineer and freelance full-stack developer in Jaipur, India.",
-  alternates: { canonical: "/about" },
-  openGraph: { url: "/about", title: "About Samridhi, Full-Stack Developer in Jaipur", description: ABOUT.lead },
-};
+export const metadata: Metadata = pageMeta({
+  title: "About: Freelance Developer and SEO Manager",
+  description:
+    "Samridhi Chakravarty is a freelance web developer and SEO manager based in India, working with clients anywhere. AI Engineer at Atlass Partners.",
+  path: "/about",
+});
 
-export default function AboutPage() {
+const BADGES = ["!bg-blush", "!bg-sky-soft", "!bg-butter", "!bg-lilac", "!bg-surface", "!bg-blush"];
+
+export default function About() {
   return (
-    <>
-      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "About", path: "/about" }])} />
-      <section className="mx-auto grid max-w-5xl items-center gap-10 px-6 pt-32 md:grid-cols-[0.8fr_1.2fr] md:pt-40">
-        <div className="sticker mx-auto w-full max-w-sm -rotate-2 overflow-hidden bg-surface">
-          <Image src={SITE.portrait} alt="Samridhi wearing pink sunglasses against a blue sky" width={960} height={1050} priority sizes="(max-width: 768px) 80vw, 380px" className="h-full w-full object-cover" />
-        </div>
-        <div>
-          <p className="label">About me</p>
-          <h1 className="mt-3 text-[clamp(2.3rem,5.6vw,4.2rem)] font-bold">
-            Hi, I&apos;m <span className="gradient-text">Samridhi!</span>
-          </h1>
-          <p className="mt-5 text-lg text-muted-2">{ABOUT.lead}</p>
-          <p className="mt-4 text-lg text-muted-2">{ABOUT.body}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/hire" className="btn btn-primary">Work with me 🚀</Link>
-            <a href={SITE.resume} download className="btn btn-ghost">Download résumé</a>
+    <PageTransition>
+      <JsonLd data={profilePageLd("/about")} />
+      <PageHero
+        tone="blush"
+        crumbs={[{ name: "About", path: "/about" }]}
+        eyebrow="About me"
+        title={
+          <>
+            I turn messy problems into <span className="hl">web products.</span>
+          </>
+        }
+        lead={`I'm a freelance web developer and SEO manager based in ${SITE.base}, an AI Engineer and Forward Deployment Engineer at Atlass Partners, and I work with clients anywhere in the world.`}
+        media={
+          <figure className="portrait-mount mx-auto w-full max-w-[22rem]">
+            <Image
+              src={SITE.photo}
+              alt="Samridhi Chakravarty, freelance web developer, in a white blazer"
+              width={1086}
+              height={1448}
+              preload
+              sizes="(min-width: 1024px) 22rem, 90vw"
+              className="h-auto w-full rounded-[12px]"
+            />
+          </figure>
+        }
+      >
+        <Link href="/experience" className="btn btn-pink">
+          My experience
+        </Link>
+        <Link href="/resume" className="btn btn-line">
+          Résumé
+        </Link>
+      </PageHero>
+
+      <section className="section">
+        <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.4fr]">
+          <div>
+            <h2 className="h-section focus-in">How I got here</h2>
+            <Collectible art="daisy" size={96} className="mt-6 max-lg:!w-16" />
+          </div>
+          <div className="prose">
+            <p>I like taking one problem from the first conversation all the way to the search results, and that is what I do for the people who hire me.</p>
+            <p>
+              In 2025 I spent eight weeks at ScaleneWorks building web applications and wiring them to MySQL databases. Since May 2026 I&apos;ve worked at Atlass
+              Partners, where I sit between clients and the product: I learn what they need, build features, look after company websites and give technical support.
+              Since August 2026 I also work there as an AI Engineer, adding AI features to web products.
+            </p>
+            <p>
+              As a freelancer, for more than a year, I&apos;ve been building websites and SaaS applications, writing blog articles from sources you can open and
+              managing SEO.
+            </p>
+            <p>I&apos;m also studying Computer Science Engineering (AI and Data Science) at Poornima University.</p>
           </div>
         </div>
       </section>
-      <Journey />
-      <Skills />
-    </>
+
+      <section className="section !pt-0">
+        <div className="wrap">
+          <h2 className="h-section focus-in">What working with me looks like</h2>
+          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {TERM_LINES.map((t, i) => (
+              <li key={t.label} className={`card rise p-6 ${BADGES[i % BADGES.length]}`}>
+                <p className="font-bold">{t.label}</p>
+                <p className="mt-2 font-display text-2xl font-bold tracking-tight">{t.value}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 text-muted">
+            The full path from first call to launch is on the{" "}
+            <Link href="/process" className="link">
+              process page
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
+
+      <section className="section !pt-0">
+        <div className="wrap">
+          <h2 className="h-section focus-in">What I bring along</h2>
+          <ul className="mt-10 flex flex-wrap gap-4">
+            {STRENGTHS.map((s, i) => (
+              <li key={s} className={`sticky-note rise px-7 py-5 font-display text-2xl font-bold ${i % 2 ? "!-rotate-1" : ""}`}>
+                {s}
+              </li>
+            ))}
+          </ul>
+          <Link href="/skills" className="btn btn-line mt-10">
+            Take the eye test with my skills
+          </Link>
+        </div>
+      </section>
+
+      <Faq items={faqsFor("/about")} title="About working with me" />
+      <CtaBand />
+    </PageTransition>
   );
 }

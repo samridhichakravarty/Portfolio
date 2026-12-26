@@ -1,0 +1,862 @@
+/*
+  The magazine layer. Colour pages, huge type, videos and photos do the work:
+  nothing here draws a box, a border, a drop shadow or a pill.
+*/
+
+:root {
+  --bar: 4.25rem;
+  --page-pink: #ff2d8d;
+  --page-blue: #3f56e8;
+  --page-lemon: #ffe66d;
+  --page-lavender: #c7a4ff;
+  --page-sky: #9fd3ff;
+}
+
+@layer components {
+  .mag-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: 0;
+    text-wrap: balance;
+  }
+
+  /* ---------- actions: words with a thick underline, or a starburst ---------- */
+
+  .act {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    border: 0;
+    padding: 0.3rem 0;
+    background: none;
+    color: inherit;
+    font-family: var(--font-sans);
+    font-size: clamp(1.05rem, 1.3vw, 1.25rem);
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: underline;
+    text-decoration-thickness: 0.15em;
+    text-underline-offset: 0.3em;
+    cursor: pointer;
+    transition:
+      text-underline-offset 0.35s var(--ease-pop),
+      text-decoration-thickness 0.2s;
+  }
+
+  .act:hover {
+    text-decoration-thickness: 0.3em;
+    text-underline-offset: 0.46em;
+  }
+
+  .act svg {
+    width: 1.1em;
+    height: 1.1em;
+  }
+
+  .burst {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    width: var(--burst, 8.6rem);
+    aspect-ratio: 1;
+    place-items: center;
+    padding: 1rem;
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: calc(var(--burst, 8.6rem) * 0.16);
+    line-height: 1.02;
+    text-align: center;
+    rotate: -9deg;
+    transition:
+      rotate 0.5s var(--ease-pop),
+      scale 0.5s var(--ease-pop);
+  }
+
+  .burst::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--burst-bg, var(--page-lemon));
+    clip-path: polygon(50% 0%, 58.1% 9.3%, 69.1% 3.8%, 73.1% 15.5%, 85.4% 14.6%, 84.5% 26.9%, 96.2% 30.9%, 90.7% 41.9%, 100% 50%, 90.7% 58.1%, 96.2% 69.1%, 84.5% 73.1%, 85.4% 85.4%, 73.1% 84.5%, 69.1% 96.2%, 58.1% 90.7%, 50% 100%, 41.9% 90.7%, 30.9% 96.2%, 26.9% 84.5%, 14.6% 85.4%, 15.5% 73.1%, 3.8% 69.1%, 9.3% 58.1%, 0% 50%, 9.3% 41.9%, 3.8% 30.9%, 15.5% 26.9%, 14.6% 14.6%, 26.9% 15.5%, 30.9% 3.8%, 41.9% 9.3%);
+  }
+
+  .burst:hover {
+    rotate: 7deg;
+    scale: 1.08;
+  }
+
+  /* ---------- header ---------- */
+
+  .mast-bar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    display: grid;
+    height: var(--bar);
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding-inline: clamp(1.1rem, 3vw, 2.75rem);
+    color: var(--color-ink);
+    transition:
+      background-color 0.35s,
+      color 0.35s,
+      translate 0.5s var(--ease-soft);
+  }
+
+  .mast-bar[data-solid="true"] {
+    background: var(--color-bg);
+    border-bottom: 1px solid rgb(24 24 24 / 0.14);
+  }
+
+  .mast-word {
+    padding-top: 0.25rem;
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    line-height: 1;
+  }
+
+  html:not([data-cover]) body:has(.cover) .mast-bar,
+  html[data-cover="closed"] .mast-bar {
+    border-color: transparent;
+    background: transparent;
+    color: #fff;
+  }
+
+  html:not([data-cover]) body:has(.cover) .mast-bar > .mast-word,
+  html[data-cover="closed"] .mast-bar > .mast-word,
+  html[data-cover="open"] .mast-bar > .mast-word {
+    visibility: hidden;
+  }
+
+  .toc-page,
+  #services {
+    scroll-margin-top: 0;
+  }
+
+  html[data-cover="open"] .mast-bar:not(:focus-within) {
+    translate: 0 -105%;
+  }
+
+  @media (orientation: portrait) {
+    html[data-cover="open"] .mast-bar {
+      border-color: transparent;
+      background: transparent;
+      color: #fff;
+    }
+
+    html[data-cover="open"] .mast-bar:not(:focus-within) {
+      translate: none;
+    }
+  }
+
+  .issue {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    overflow-y: auto;
+    background: var(--page-lemon);
+    color: var(--color-ink);
+  }
+
+  .issue[open] {
+    animation: issue-in 0.7s var(--ease-lens);
+  }
+
+  .issue::backdrop {
+    background: transparent;
+  }
+
+  html:has(.issue[open]) {
+    overflow: hidden;
+  }
+
+  @keyframes issue-in {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  /* ---------- the cover ---------- */
+
+  .cover {
+    position: relative;
+    --mast-size: min(20.3vw, 30vh);
+    --mast-top: 3.2rem;
+  }
+
+  .cover.is-live {
+    height: calc(100svh + 120svh);
+  }
+
+  .cover-stage {
+    position: relative;
+    height: 100svh;
+    min-height: 34rem;
+    overflow: clip;
+    isolation: isolate;
+    background: linear-gradient(180deg, #2c557d 0%, #426f99 34%, #7b9ab0 100%);
+  }
+
+  .cover.is-live .cover-stage {
+    position: sticky;
+    top: 0;
+  }
+
+  /* One 16:9 frame holds the still, the clip and the cut-out, so they can never drift apart. */
+  .cover-frame {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(100vw, 100svh * 16 / 9);
+    aspect-ratio: 16 / 9;
+    translate: -50% -50%;
+    transform-origin: 50% 0;
+    transform: translate3d(0, calc((1 - var(--p, 0)) * var(--y0, 16vh) + var(--p, 0) * var(--y1, 0px)), 0) scale(calc(1 + (1 - var(--p, 0)) * (var(--s0, 1) - 1)));
+  }
+
+  .cover-frame > * {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+  }
+
+  /* feather the top of the still into the painted sky while the clip is closed */
+  .cover-back {
+    z-index: 1;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 calc((1 - var(--p, 0)) * 9%));
+    mask-image: linear-gradient(180deg, transparent 0, #000 calc((1 - var(--p, 0)) * 9%));
+  }
+
+  .cover-front {
+    z-index: 3;
+    pointer-events: none;
+    opacity: calc((0.55 - var(--p, 0)) * 12);
+  }
+
+  .masthead {
+    position: absolute;
+    top: var(--mast-top);
+    right: 0;
+    left: 0;
+    z-index: 2;
+    padding-top: 0.08em;
+    color: var(--page-lemon);
+    font-family: var(--font-display);
+    font-size: var(--mast-size);
+    line-height: 0.9;
+    text-align: center;
+    text-shadow: 0.035em 0.035em 0 var(--page-pink);
+    pointer-events: none;
+    user-select: none;
+    transform: translateY(calc(var(--p, 0) * -135%));
+    opacity: calc(1 - var(--p, 0) * 2.4);
+  }
+
+  .cover-lines {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .cover-h1,
+  .cover-side {
+    position: absolute;
+    pointer-events: auto;
+    opacity: calc(1 - var(--p, 0) * 2);
+  }
+
+  .cover-h1 {
+    bottom: clamp(1.5rem, 6vh, 4rem);
+    left: clamp(1.1rem, 3vw, 2.75rem);
+    width: min(25vw, 23rem);
+    transform: translateX(calc(var(--p, 0) * -60vw));
+  }
+
+  .cover-h1 .who {
+    display: block;
+    margin-bottom: 0.7rem;
+    font-family: var(--font-sans);
+    font-size: clamp(0.95rem, 1.15vw, 1.1rem);
+    font-weight: 700;
+    line-height: 1.35;
+    color: #fff;
+    text-shadow: 0 1px 8px rgb(0 0 0 / 0.45);
+  }
+
+  .cover-h1 .big {
+    display: block;
+    color: #fff;
+    font-size: clamp(2rem, min(3.7vw, 6.4vh), 4.2rem);
+    line-height: 1;
+    text-shadow: 0.055em 0.055em 0 var(--color-ink);
+  }
+
+  .cover-side {
+    top: 46%;
+    right: clamp(1.1rem, 3vw, 2.75rem);
+    display: flex;
+    width: min(24vw, 22rem);
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.6rem;
+    text-align: right;
+    transform: translateX(calc(var(--p, 0) * 60vw));
+  }
+
+  .cover-side p {
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, min(2vw, 3.6vh), 2.1rem);
+    line-height: 1.08;
+  }
+
+  .cover-side p small {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.56em;
+    font-weight: 700;
+  }
+
+  .cover-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+  }
+
+  .cover-actions .burst {
+    --burst: clamp(6.6rem, 14vh, 9rem);
+  }
+
+  html[data-cover="closed"] .peek,
+  html[data-cover="open"] .peek {
+    visibility: hidden;
+  }
+
+  .clip-toggle {
+    position: absolute;
+    right: 1.25rem;
+    bottom: 1rem;
+    z-index: 5;
+    color: #fff;
+    text-shadow: 0 1px 3px rgb(0 0 0 / 0.75);
+    opacity: calc((var(--p, 0) - 0.9) * 10);
+  }
+
+  .cover.is-live .cover-static {
+    display: none;
+  }
+
+  .cover-static {
+    background: var(--color-ink);
+  }
+
+  .cover-static video {
+    display: block;
+    width: 100%;
+    max-width: 1100px;
+    margin-inline: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  /* phones and tall windows: the name, the portrait, then a pink band of cover lines */
+  @media (orientation: portrait) {
+    .cover {
+      --mast-size: 19.4vw;
+      --mast-top: 4rem;
+    }
+
+    .cover-lines {
+      top: var(--band-top, 66%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 0.9rem;
+      padding: 1.1rem 1.25rem 0;
+      background: var(--page-pink);
+      pointer-events: auto;
+    }
+
+    /* the name and headline stay put while the clip opens between them */
+    .masthead {
+      transform: none;
+      opacity: 1;
+    }
+
+    .cover-stage > .clip-toggle {
+      top: auto;
+      bottom: calc(50% + 28.125vw - var(--y1, 0px) + 0.4rem);
+    }
+
+    .cover-h1,
+    .cover-side {
+      position: static;
+      width: auto;
+      opacity: 1;
+      transform: none;
+    }
+
+    .cover-h1 .who {
+      margin-bottom: 0.35rem;
+      color: var(--color-ink);
+      font-size: 0.92rem;
+      text-shadow: none;
+    }
+
+    .cover-h1 .big {
+      font-size: clamp(1.75rem, 8vw, 3.6rem);
+    }
+
+    .cover-side {
+      flex-direction: row;
+      align-items: center;
+      gap: 1.25rem;
+      text-align: left;
+    }
+
+    .cover-side > p {
+      display: none;
+    }
+
+    .cover-actions {
+      flex-direction: row;
+      align-items: center;
+      gap: 1.5rem;
+      margin-top: 0;
+    }
+
+    .cover-actions .burst {
+      --burst: 5.6rem;
+    }
+  }
+
+  /* phones already have "Get a quote" in the bottom bar */
+  @media (orientation: portrait) and (max-width: 767px) {
+    .cover-actions .burst {
+      display: none;
+    }
+  }
+
+  /* ---------- contents ---------- */
+
+  .toc-page {
+    position: relative;
+    overflow: clip;
+    background: var(--page-lemon);
+    padding-block: calc(var(--bar) + 1.5rem) 3rem;
+    color: var(--color-ink);
+  }
+
+  .contents-grid {
+    display: grid;
+    width: min(1280px, 100% - 2 * clamp(1.25rem, 5vw, 5rem));
+    margin-inline: auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: clamp(1.25rem, 3vh, 2.5rem) clamp(2.5rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .contents-title {
+    grid-column: 1 / -1;
+    font-size: clamp(4rem, min(12vw, 17vh), 11.5rem);
+    line-height: 0.85;
+  }
+
+  .contents-note {
+    max-width: 22rem;
+    margin-bottom: 1.25rem;
+    font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .toc a {
+    display: grid;
+    grid-template-columns: auto minmax(1.5rem, 1fr) auto;
+    column-gap: 0.75rem;
+    align-items: baseline;
+    padding-block: clamp(0.3rem, 0.75vh, 0.75rem);
+  }
+
+  .toc .t {
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, min(2.7vw, 4.6vh), 2.6rem);
+    line-height: 1.12;
+    transition:
+      color 0.2s,
+      translate 0.4s var(--ease-pop);
+  }
+
+  .toc .dots {
+    border-bottom: 0.22rem dotted rgb(24 24 24 / 0.4);
+    translate: 0 -0.3rem;
+  }
+
+  .toc .pg {
+    color: var(--color-pink-deep);
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 2.2vw, 2.1rem);
+  }
+
+  .toc .tease {
+    grid-column: 1 / -1;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .toc a:hover .t,
+  .toc a:focus-visible .t {
+    color: var(--color-pink-deep);
+    translate: 0.6rem 0;
+  }
+
+  /* a photo print that follows the pointer over the contents */
+  .peek-print {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 70;
+    width: 17rem;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    pointer-events: none;
+    opacity: 0;
+    scale: 0.7;
+    rotate: -10deg;
+    transition:
+      opacity 0.25s,
+      scale 0.45s var(--ease-pop),
+      rotate 0.45s var(--ease-pop);
+  }
+
+  .peek-print[data-show="true"] {
+    opacity: 1;
+    scale: 1;
+    rotate: -5deg;
+  }
+
+  @media (max-width: 900px) {
+    .contents-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (hover: none) {
+    .peek-print {
+      display: none;
+    }
+  }
+
+  /* ---------- a full-width video page ---------- */
+
+  .videopage {
+    position: relative;
+    padding-top: var(--bar);
+    background:
+      linear-gradient(180deg, transparent 45%, #dce8f1),
+      linear-gradient(90deg, #b58bda, #6db2e6);
+  }
+
+  .videopage video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    cursor: pointer;
+  }
+
+  .videopage .over {
+    position: absolute;
+    z-index: 1;
+    top: calc(var(--bar) + 6%);
+    left: clamp(1.1rem, 3.2vw, 3.5rem);
+    width: 22%;
+  }
+
+  .videopage .over h2 {
+    font-size: clamp(2.8rem, 6vw, 7rem);
+  }
+
+  .videopage .clip-toggle {
+    opacity: 1;
+  }
+
+  @media (max-width: 900px) {
+    .videopage .over {
+      position: static;
+      width: auto;
+      padding: 1.5rem 1.25rem;
+    }
+
+    .videopage .over h2 {
+      font-size: clamp(3rem, 13vw, 5rem);
+    }
+  }
+
+  /* ---------- colour pages that turn over one another ---------- */
+
+  .page {
+    position: relative;
+    display: flex;
+    min-height: 100svh;
+    align-items: center;
+    padding-block: calc(var(--bar) + 2rem) 4rem;
+    overflow: clip;
+    background: var(--pg);
+    color: var(--fg, var(--color-ink));
+  }
+
+  @media (min-width: 1000px) and (min-height: 700px) {
+    .page {
+      position: sticky;
+      top: 0;
+    }
+  }
+
+  .page-grid {
+    display: grid;
+    width: min(1280px, 100% - 2 * clamp(1.25rem, 5vw, 5rem));
+    margin-inline: auto;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 7vw, 8rem);
+    align-items: end;
+  }
+
+  .page-grid > div:first-child {
+    container-type: inline-size;
+  }
+
+  /* sized from its column, so the longest word ("management") always fits */
+  .page-name {
+    font-size: clamp(2.4rem, 14cqi, 8rem);
+    line-height: 0.95;
+  }
+
+  .page-dek {
+    max-width: 31rem;
+    margin-block: 1.75rem 1.5rem;
+    font-size: clamp(1.2rem, 1.75vw, 1.6rem);
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  .page-quote {
+    margin-bottom: 2.25rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.4vw, 2.3rem);
+    line-height: 1.16;
+  }
+
+  .page-list-title {
+    margin-bottom: 0.6rem;
+    font-family: var(--font-sans);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  .page-list li {
+    position: relative;
+    padding: 0.34rem 0 0.34rem 1.7rem;
+    font-size: clamp(1rem, 1.2vw, 1.14rem);
+    line-height: 1.45;
+  }
+
+  .page-list li::before {
+    content: "\273F";
+    position: absolute;
+    left: 0;
+  }
+
+  .page .page-sticker {
+    position: absolute;
+    top: calc(var(--bar) + 1.5rem);
+    right: clamp(1.25rem, 8vw, 9rem);
+  }
+
+  @media (max-width: 900px) {
+    .page {
+      min-height: 0;
+      padding-block: 5rem 4.5rem;
+    }
+
+    .page-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .page .page-sticker {
+      top: 1.5rem;
+      right: 1.25rem;
+      width: 4.5rem !important;
+    }
+  }
+
+  /* ---------- back cover (footer) ---------- */
+
+  .back {
+    position: relative;
+    overflow: clip;
+    background: var(--page-pink);
+    padding-block: clamp(5rem, 9vw, 8rem) clamp(6.5rem, 8vw, 4rem);
+    color: var(--color-ink);
+  }
+
+  .back-title {
+    max-width: 12ch;
+    color: #fff;
+    font-size: clamp(3.2rem, 9.5vw, 9rem);
+    line-height: 0.93;
+    text-shadow: 0.04em 0.04em 0 var(--color-ink);
+  }
+
+  .back-acts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem 2.25rem;
+    margin-top: 2.5rem;
+  }
+
+  .back-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 2.75rem 2rem;
+    margin-top: clamp(4rem, 8vw, 6.5rem);
+  }
+
+  .back h2.back-head {
+    margin-bottom: 0.9rem;
+    font-size: 1.6rem;
+    line-height: 1.1;
+  }
+
+  .back-cols li {
+    padding-block: 0.2rem;
+    line-height: 1.45;
+  }
+
+  .back a:not([class]):hover {
+    text-decoration: underline;
+    text-decoration-thickness: 0.15em;
+    text-underline-offset: 0.25em;
+  }
+
+  .editions {
+    margin-top: 3.5rem;
+  }
+
+  .editions ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.4rem;
+    font-weight: 700;
+  }
+
+  .back-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2.5rem;
+    margin-top: 3.5rem;
+  }
+
+  /* text switches */
+  .switch {
+    border: 0;
+    padding: 0.2rem 0;
+    background: none;
+    color: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .switch b {
+    display: inline-block;
+    min-width: 2.2em;
+    font-family: var(--font-display);
+    font-weight: 400;
+  }
+
+  /* ---------- phone actions ---------- */
+
+  .quick {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0.7rem 0.75rem calc(0.7rem + env(safe-area-inset-bottom));
+    background: var(--color-ink);
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .quick a {
+    display: inline-flex;
+    min-height: 2.4rem;
+    align-items: center;
+    gap: 0.45rem;
+    padding-inline: 0.5rem;
+  }
+
+  .quick .go {
+    color: var(--page-lemon);
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 400;
+  }
+
+  @media (min-width: 768px) {
+    .quick {
+      display: none;
+    }
+  }
+
+  /* the clock, as a round sticker */
+  .clock {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .clock > span:first-child {
+    display: grid;
+    width: 2.6rem;
+    height: 2.6rem;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-surface);
+  }
+
+  html.calm .cover-video {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .issue[open] {
+      animation: none;
+    }
+
+    .burst {
+      transition: none;
+    }
+  }
+}

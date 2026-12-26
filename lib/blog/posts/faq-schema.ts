@@ -1,0 +1,46 @@
+import { h, p, ul, type Post } from "../types";
+
+export const faqSchema: Post = {
+  slug: "faq-schema-after-google-removed-the-rich-result",
+  title: "FAQ schema after Google removed the rich result",
+  description: "Google stopped showing FAQ rich results in May 2026. Whether to keep your markup, the rules that still apply and what FAQs are still good for.",
+  topic: "SEO",
+  service: "seo-management",
+  date: "2026-12-25",
+  accessed: "2026-12-25",
+  sources: [
+    { id: 1, title: "Latest documentation updates", publisher: "Google Search Central", url: "https://developers.google.com/search/updates" },
+    { id: 2, title: "FAQPage", publisher: "Schema.org", url: "https://schema.org/FAQPage" },
+    { id: 3, title: "General structured data guidelines", publisher: "Google Search Central", url: "https://developers.google.com/search/docs/appearance/structured-data/sd-policies" },
+    { id: 4, title: "Introduction to structured data markup in Google Search", publisher: "Google Search Central", url: "https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data" },
+    { id: 5, title: "Optimizing your website for generative AI features on Google Search", publisher: "Google Search Central", url: "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" },
+  ],
+  body: [
+    p("FAQ rich results, the expandable questions that could appear under a search result, are gone. Google added a notice that they would no longer appear from 7 May 2026, and removed the documentation on 15 June 2026 [1]."),
+    h("Is the markup useless now?"),
+    p("FAQPage is still a schema.org type for a page of frequently asked questions [2]. It no longer earns that special display in Google [1], so don't expect extra space in the results from it."),
+    h("The rules still apply"),
+    ul(
+      "Don't mark up content that readers cannot see [3][4].",
+      "The markup has to be a true picture of the page [3].",
+      "JSON-LD is the recommended format [3][4].",
+      "Markup never guarantees a special display [3].",
+    ),
+    h("Do FAQs help with AI answers?"),
+    p("Google says structured data is not required for its generative AI features. What matters first is that a page is indexed, can show a snippet and answers the question well [5]."),
+    h("So why write FAQs at all?"),
+    p("Because people have questions. A good FAQ clears up the doubts that stop someone from getting in touch: cost, timelines, ownership and what happens after launch. Write real questions, answer them honestly and do not paste the same block onto every page. On this site, every page has its own set."),
+  ],
+  faqs: [
+    { q: "Are FAQ rich results still shown on Google?", a: "No. Google said they would stop appearing from 7 May 2026 [1]." },
+    { q: "When did Google remove its FAQ structured data page?", a: "On 15 June 2026 [1]." },
+    { q: "Is FAQPage still a valid schema.org type?", a: "Yes. Schema.org still defines FAQPage as a page of frequently asked questions [2]." },
+    { q: "Should I delete FAQ markup from my site?", a: "It will not create a rich result any more [1]. If you keep it, it must match what readers can see [3]." },
+    { q: "Can structured data include answers that are not on the page?", a: "No. Google says not to mark up content that is not visible to readers [3]." },
+    { q: "Which structured data format does Google recommend?", a: "JSON-LD. Microdata and RDFa are also supported [3][4]." },
+    { q: "Does valid structured data guarantee a rich result?", a: "No. Google does not guarantee that it will show, even if the page passes testing [3]." },
+    { q: "Can bad structured data hurt my rankings?", a: "A structured data manual action removes eligibility for rich results but does not affect ranking in web search [3]." },
+    { q: "Is FAQ markup needed for AI Overviews?", a: "No. Structured data is not required for Google's generative AI features [5]." },
+    { q: "What is structured data used for?", a: "It is a standard format that tells search engines what a page is about and can make it eligible for rich results [4]." },
+  ],
+};

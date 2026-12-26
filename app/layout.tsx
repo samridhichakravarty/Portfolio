@@ -1,18 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Fredoka, Nunito, JetBrains_Mono } from "next/font/google";
+import { DM_Sans, Shrikhand } from "next/font/google";
 import "./globals.css";
-import { SITE } from "@/lib/site";
-import { personLd, serviceLd, websiteLd } from "@/lib/schema";
-import { JsonLd } from "@/components/site/JsonLd";
-import { Nav } from "@/components/site/Nav";
+import { Extras } from "@/components/fun/Extras";
 import { Footer } from "@/components/site/Footer";
-import { SiteEffects } from "@/components/site/SiteEffects";
-import { SparkleCursor } from "@/components/site/SparkleCursor";
-import { StickerToast } from "@/components/site/StickerToast";
+import { Header } from "@/components/site/Header";
+import { JsonLd } from "@/components/site/JsonLd";
+import { MobileBar } from "@/components/site/MobileBar";
+import { SmoothScroll } from "@/components/site/SmoothScroll";
+import { assertContent } from "@/lib/content-check";
+import { PREFS_SCRIPT } from "@/lib/prefs";
+import { personLd, websiteLd } from "@/lib/schema";
+import { SITE } from "@/lib/site";
 
-const fredoka = Fredoka({ subsets: ["latin"], variable: "--font-fredoka", display: "swap" });
-const nunito = Nunito({ subsets: ["latin"], variable: "--font-nunito", display: "swap" });
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
+const shrik = Shrikhand({ subsets: ["latin", "latin-ext"], weight: "400", variable: "--font-shrik" });
+const dm = DM_Sans({ subsets: ["latin"], variable: "--font-dm" });
+
+// Fails the build if any page lacks its 10 FAQs, a blog post lacks sources or two place pages read alike.
+assertContent();
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -22,44 +26,35 @@ export const metadata: Metadata = {
   authors: [{ name: SITE.name, url: SITE.url }],
   creator: SITE.name,
   publisher: SITE.name,
-  keywords: [...SITE.keywords],
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    locale: "en_IN",
-    url: "/",
-    siteName: SITE.name,
-    title: SITE.title,
-    description: SITE.description,
-  },
-  twitter: { card: "summary_large_image", title: SITE.title, description: SITE.description },
+  keywords: SITE.keywords,
+  category: "technology",
+  formatDetection: { telephone: false },
   robots: {
     index: true,
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   },
-  category: "technology",
 };
 
-export const viewport: Viewport = {
-  themeColor: "#08000f",
-  colorScheme: "dark",
-  width: "device-width",
-  initialScale: 1,
-};
+export const viewport: Viewport = { themeColor: "#fff9f1", colorScheme: "light" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${fredoka.variable} ${nunito.variable} ${jetbrains.variable}`}>
+    <html lang="en" className={`${shrik.variable} ${dm.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: PREFS_SCRIPT }} />
+      </head>
       <body>
-        <a href="#main" className="skip-link">Skip to content</a>
-        <JsonLd data={[websiteLd(), personLd(), serviceLd()]} />
-        <Nav />
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        <JsonLd data={[websiteLd(), personLd()]} />
+        <Header />
         <main id="main">{children}</main>
         <Footer />
-        <SiteEffects />
-        <SparkleCursor />
-        <StickerToast />
+        <MobileBar />
+        <Extras />
+        <SmoothScroll />
       </body>
     </html>
   );

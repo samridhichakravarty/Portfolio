@@ -1,8 +1,15 @@
-import { SITE, SERVICES, type Faq } from "./site";
+import type { Post } from "./blog/types";
+import { SKILLS } from "./data";
+import type { Faq } from "./faqs/types";
+import { placeHref, placeTitle, type Place } from "./places";
+import { SERVICES, type Service } from "./services";
+import { SITE } from "./site";
 
 type Json = Record<string, unknown>;
 
+const abs = (path: string) => `${SITE.url}${path}`;
 const personId = `${SITE.url}/#person`;
+const person = { "@id": personId };
 
 export function websiteLd(): Json {
   return {
@@ -12,8 +19,8 @@ export function websiteLd(): Json {
     url: SITE.url,
     name: SITE.name,
     description: SITE.description,
-    inLanguage: "en-IN",
-    publisher: { "@id": personId },
+    inLanguage: "en",
+    publisher: person,
   };
 }
 
@@ -24,45 +31,86 @@ export function personLd(): Json {
     "@id": personId,
     name: SITE.name,
     url: SITE.url,
-    image: `${SITE.url}${SITE.portrait}`,
-    jobTitle: "Freelance Full-Stack Developer",
-    email: SITE.email,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: SITE.city,
-      addressRegion: SITE.region,
-      addressCountry: SITE.country,
-    },
-    alumniOf: { "@type": "CollegeOrUniversity", name: "Poornima University" },
+    image: abs(SITE.photo),
+    jobTitle: SITE.role,
+    email: `mailto:${SITE.email}`,
+    address: { "@type": "PostalAddress", addressCountry: SITE.country },
+    worksFor: { "@type": "Organization", name: "Atlass Partners" },
+    knowsAbout: SKILLS.flatMap((s) => s.items),
     sameAs: [SITE.github, SITE.linkedin],
-    knowsAbout: ["Next.js", "React", "Node.js", "TypeScript", "MongoDB", "MySQL", "AI integration", "Web development"],
   };
 }
 
-export function serviceLd(): Json {
+export function profilePageLd(path: string): Json {
   return {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "@id": `${SITE.url}/#service`,
-    name: `${SITE.name}, Freelance Web Development`,
-    url: SITE.url,
-    image: `${SITE.url}${SITE.portrait}`,
-    provider: { "@id": personId },
-    areaServed: ["India", "Remote (worldwide)"],
-    serviceType: ["Web development", "AI integration", "Landing pages and dashboards"],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Freelance services",
-      itemListElement: SERVICES.map((service) => ({
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: service.title,
-          description: service.short,
-          url: `${SITE.url}/services/${service.slug}`,
-        },
-      })),
-    },
+    "@type": "ProfilePage",
+    url: abs(path),
+    dateModified: SITE.contentDate,
+    mainEntity: person,
+  };
+}
+
+export function serviceLd(service: Service): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": abs(`/services/${service.slug}#service`),
+    name: service.name,
+    serviceType: service.seoTitle,
+    description: service.description,
+    url: abs(`/services/${service.slug}`),
+    provider: person,
+    areaServed: "Worldwide",
+  };
+}
+
+export function placeServiceLd(place: Place): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": abs(`${placeHref(place)}#service`),
+    name: placeTitle(place),
+    serviceType: "Freelance web development and SEO",
+    description: place.description,
+    url: abs(placeHref(place)),
+    provider: person,
+    areaServed:
+      place.kind === "city"
+        ? { "@type": "City", name: place.name, containedInPlace: { "@type": "Country", name: place.country } }
+        : { "@type": "Country", name: place.name },
+  };
+}
+
+export function catalogLd(): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "OfferCatalog",
+    name: "Freelance services",
+    url: abs("/services"),
+    itemListElement: SERVICES.map((s) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: s.name, description: s.summary, url: abs(`/services/${s.slug}`), provider: person },
+    })),
+  };
+}
+
+export function blogPostingLd(post: Post): Json {
+  const url = abs(`/blog/${post.slug}`);
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    mainEntityOfPage: url,
+    url,
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    dateModified: post.date,
+    inLanguage: "en",
+    image: abs(`/blog/${post.slug}/opengraph-image`),
+    author: { "@type": "Person", "@id": personId, name: SITE.name, url: abs("/about") },
+    publisher: person,
+    citation: post.sources.map((s) => ({ "@type": "CreativeWork", name: s.title, url: s.url, publisher: s.publisher })),
   };
 }
 
@@ -70,12 +118,7 @@ export function breadcrumbLd(items: { name: string; path: string }[]): Json {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: items.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.name,
-      item: `${SITE.url}${item.path}`,
-    })),
+    itemListElement: items.map((item, i) => ({ "@type": "ListItem", position: i + 1, name: item.name, item: abs(item.path) })),
   };
 }
 
@@ -83,10 +126,6 @@ export function faqLd(faqs: Faq[]): Json {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.q,
-      acceptedAnswer: { "@type": "Answer", text: faq.a },
-    })),
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   };
 }

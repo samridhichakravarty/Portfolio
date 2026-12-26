@@ -1,109 +1,170 @@
-// Real portfolio content. Nothing here is invented: it comes from Samridhi's own projects and profile.
+// Work history, education, skills and projects. Taken from the résumé and profile; nothing invented.
+
+import type { ServiceSlug } from "./services";
+
+export type Role = {
+  slug: string;
+  title: string;
+  org: string;
+  dates: string;
+  place: string;
+  summary: string;
+  did: string[];
+  skills: string[];
+  forClients: string;
+};
+
+export const ROLES: Role[] = [
+  {
+    slug: "freelance",
+    title: "Freelance Developer & SEO Manager",
+    org: "Independent",
+    dates: "1+ year",
+    place: "India and remote",
+    summary: "Websites, SaaS applications, source-backed blogs, AI features and SEO management for clients.",
+    did: [
+      "Build websites and SaaS applications for clients",
+      "Write blog articles from sources, with citations",
+      "Manage SEO, from technical fixes to content and local search",
+      "Add AI features to websites and apps",
+      "Agree terms up front: free first call, 50/50 payment, weekly previews, client ownership",
+    ],
+    skills: ["Next.js", "React", "Node.js", "SEO", "Content research", "AI API integration"],
+    forClients: "This is the role you hire me in. You talk to the person who does the work.",
+  },
+  {
+    slug: "atlass-ai-engineer",
+    title: "AI Engineer",
+    org: "Atlass Partners",
+    dates: "Aug 2026 to present",
+    place: "India",
+    summary: "Building AI-powered features and integrations into web products.",
+    did: ["Build AI-powered features for web products", "Integrate AI services through their APIs"],
+    skills: ["AI API integration", "JavaScript", "Node.js", "Next.js"],
+    forClients: "If you want an AI feature in your product, this is work I already do.",
+  },
+  {
+    slug: "atlass-forward-deployment-engineer",
+    title: "Forward Deployment Engineer",
+    org: "Atlass Partners",
+    dates: "May 2026 to present",
+    place: "India",
+    summary: "Turning client requirements into product features and keeping company websites healthy.",
+    did: [
+      "Work with clients to understand requirements and identify technical needs",
+      "Develop features with cross-functional teams",
+      "Maintain and improve company websites: interface, content and functionality",
+      "Give technical support across products and clients, covering development and business needs",
+    ],
+    skills: ["Requirements gathering", "Web development", "Technical support", "Collaboration"],
+    forClients: "I'm used to turning a business request into a clear technical plan.",
+  },
+  {
+    slug: "scaleneworks-web-development-intern",
+    title: "Web Development Intern",
+    org: "ScaleneWorks",
+    dates: "May 2025 to July 2025",
+    place: "India",
+    summary: "An eight-week internship building responsive web applications with database integration.",
+    did: [
+      "Built several web applications with HTML, CSS, JavaScript and back-end technologies",
+      "Made responsive interfaces and interactions with JavaScript and the DOM",
+      "Integrated MySQL databases",
+      "Collaborated, debugged and followed structured development practices",
+    ],
+    skills: ["HTML", "CSS", "JavaScript", "MySQL", "Responsive design"],
+    forClients: "The basics done properly: layouts that adapt and data that is stored correctly.",
+  },
+];
+
+export const roleBySlug = (slug: string) => ROLES.find((r) => r.slug === slug);
+
+export const EDUCATION = [
+  {
+    school: "Poornima University",
+    course: "B.Tech, Computer Science Engineering (AI & Data Science)",
+    dates: "2023 to 2027",
+    place: "India",
+  },
+] as const;
+
+export const STRENGTHS = ["Problem solving", "Learning fast", "Collaboration"] as const;
+
+export const SKILLS = [
+  { group: "SEO", items: ["Technical SEO", "On-page SEO", "Search Console", "Google Business Profile", "Sourced content"] },
+  { group: "Front end", items: ["React.js", "Next.js", "Responsive design", "DOM"] },
+  { group: "Back end", items: ["Node.js", "REST APIs", "Socket.IO", "JWT"] },
+  { group: "Languages", items: ["JavaScript", "TypeScript", "Python", "HTML5", "CSS3"] },
+  { group: "Data", items: ["MongoDB", "MySQL", "Supabase", "Database fundamentals"] },
+  { group: "AI", items: ["AI API integration", "AI fundamentals", "Data science fundamentals"] },
+  { group: "Tools", items: ["Git", "GitHub", "Vercel", "Cloudinary", "Resend"] },
+] as const;
 
 export type Project = {
   slug: string;
-  number: string;
   title: string;
-  category: string;
+  kind: string;
   summary: string;
-  description: string;
-  highlights: string[];
+  problem: string;
+  features: string[];
+  build: { part: string; detail: string }[];
   stack: string[];
-  repo: string;
-  hue: string;
+  // Add a public repository link here once the repository is public.
+  repo?: string;
+  services: ServiceSlug[];
 };
 
 export const PROJECTS: Project[] = [
   {
     slug: "enterprise-web-platform",
-    number: "01",
     title: "Enterprise Web Platform",
-    category: "Full-stack platform",
-    summary: "Careers management, EOR and HRO calculators and AI-assisted blog generation in one platform.",
-    description:
-      "One platform for careers management, EOR and HRO calculators, and AI-assisted blog generation. A JWT-protected admin dashboard brings CRM, content management, and automated email workflows together.",
-    highlights: [
-      "Careers area with open roles, applications and an interview pipeline",
-      "EOR and HRO cost calculators that break down estimated costs",
-      "AI-assisted blog drafting with review before publishing",
-      "JWT-protected admin dashboard with CRM, content management and email workflows",
+    kind: "SaaS-style platform",
+    summary: "Careers, EOR and HRO calculators and AI-assisted blog writing, run from one admin dashboard.",
+    problem:
+      "Hiring, cost estimates, blog content, customer records and emails usually live in separate tools. This platform brings them into one place with a protected dashboard.",
+    features: [
+      "Careers management for open roles and applications",
+      "EOR and HRO cost calculators",
+      "AI-assisted blog generation",
+      "Admin dashboard with JWT sign-in",
+      "CRM and content management",
+      "Automated email workflows",
+    ],
+    build: [
+      { part: "Interface and server", detail: "Next.js and TypeScript" },
+      { part: "Data", detail: "Supabase" },
+      { part: "AI drafting", detail: "Groq running LLaMA 3.3 70B" },
+      { part: "Sign-in", detail: "JWT-protected admin" },
+      { part: "Email", detail: "Resend" },
+      { part: "Hosting", detail: "Vercel" },
     ],
     stack: ["Next.js", "TypeScript", "Supabase", "Vercel", "Groq", "JWT", "Resend"],
-    repo: "https://github.com/samridhichakravarty/Enterprise",
-    hue: "from-pink to-fuchsia",
+    services: ["saas", "ai-integration", "websites"],
   },
   {
     slug: "real-time-chat-application",
-    number: "02",
     title: "Real-Time Chat Application",
-    category: "Real-time messaging",
-    summary: "Direct and group chat with live presence, typing and delivery indicators and file sharing.",
-    description:
-      "Direct and group conversations with live presence, typing and delivery indicators, and file sharing. JWT authentication, role-based authorization, and persistent chat history support both conversation types.",
-    highlights: [
+    kind: "Messaging app",
+    summary: "Direct and group chat with live presence, typing and delivery indicators, and file sharing.",
+    problem:
+      "Chat feels broken when messages arrive late or nobody can tell who is online. This app keeps both one-to-one and group conversations live and saved.",
+    features: [
       "Direct and group conversations",
-      "Live presence, typing and delivery indicators",
-      "File sharing with Cloudinary",
-      "JWT authentication, role-based authorization and saved chat history",
+      "Online presence, typing and delivery status",
+      "Saved chat history",
+      "File uploads",
+      "JWT sign-in with role-based permissions",
+    ],
+    build: [
+      { part: "Server", detail: "Node.js" },
+      { part: "Live messaging", detail: "Socket.IO" },
+      { part: "Data", detail: "MongoDB" },
+      { part: "Files", detail: "Cloudinary" },
+      { part: "Sign-in", detail: "JWT with role checks" },
     ],
     stack: ["JavaScript", "Node.js", "Socket.IO", "MongoDB", "JWT", "Cloudinary"],
-    repo: "https://github.com/samridhichakravarty/Real-Time",
-    hue: "from-fuchsia to-pink-soft",
+    services: ["saas", "websites"],
   },
 ];
 
-export type Role = {
-  org: string;
-  title: string;
-  dates: string;
-  place: string;
-  text: string;
-  kind: "work" | "study";
-};
-
-export const JOURNEY: Role[] = [
-  {
-    org: "Poornima University",
-    title: "B.Tech, Computer Science Engineering (AI & Data Science)",
-    dates: "2023 – 2027",
-    place: "Jaipur",
-    text: "Studying computer science with a focus on AI and data science while building real web products on the side.",
-    kind: "study",
-  },
-  {
-    org: "ScaleneWorks",
-    title: "Web Development Intern",
-    dates: "May 2025 – July 2025",
-    place: "Eight-week internship",
-    text: "Built responsive interfaces and JavaScript interactions. Integrated MySQL data storage and helped develop and debug several web applications.",
-    kind: "work",
-  },
-  {
-    org: "Atlass Partners",
-    title: "Forward Deployment Engineer",
-    dates: "May 2026 – Present",
-    place: "Jaipur",
-    text: "Work with clients to understand their requirements and with cross-functional teams to turn them into product features. Maintain and improve company websites across UI, content and functionality.",
-    kind: "work",
-  },
-  {
-    org: "Atlass Partners",
-    title: "AI Engineer",
-    dates: "Present",
-    place: "Jaipur",
-    text: "Building AI-powered features and integrations into web products.",
-    kind: "work",
-  },
-];
-
-export const SKILL_GROUPS = [
-  { name: "Languages", items: ["Python", "JavaScript", "HTML5", "CSS3"] },
-  { name: "Frontend", items: ["React.js", "Next.js", "Responsive Web Design", "DOM Manipulation"] },
-  { name: "Backend & data", items: ["Node.js", "REST APIs", "Backend Integration", "MongoDB", "MySQL", "Database Fundamentals"] },
-  { name: "AI & tools", items: ["AI Fundamentals", "Data Science Fundamentals", "AI API Integration", "Git", "GitHub", "Vercel", "Cloudinary"] },
-] as const;
-
-export const ABOUT = {
-  lead: "I'm a Computer Science Engineering student specializing in AI and Data Science at Poornima University in Jaipur, and I work as a Forward Deployment Engineer at Atlass Partners.",
-  body: "I like turning messy problems into web products people can use. My work spans full-stack development, AI integrations, and building features around what clients and users need.",
-};
+export const projectBySlug = (slug: string) => PROJECTS.find((p) => p.slug === slug);
