@@ -1,0 +1,62 @@
+import { h, note, ol, p, ul, type Post } from "../types";
+
+export const peopleFirst: Post = {
+  slug: "people-first-content-checklist",
+  title: "A people-first content checklist you can use today",
+  description: "The questions Google suggests you ask before publishing, the warning signs of writing for search engines, and who, how and why.",
+  topic: "Content",
+  service: "blog-writing",
+  date: "2026-12-25",
+  accessed: "2026-12-25",
+  sources: [
+    {
+      id: 1,
+      title: "Creating helpful, reliable, people-first content",
+      publisher: "Google Search Central",
+      url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+    },
+  ],
+  body: [
+    p("Google publishes a page of questions to help you judge your own writing before it goes live [1]. Here is the short version in plain words."),
+    h("Trust comes first"),
+    p("Google talks about E-E-A-T: experience, expertise, authoritativeness and trustworthiness. Of these, trust matters most. E-E-A-T is not a specific ranking factor, and Google gives it extra weight on topics that can affect health, money, safety or society [1]."),
+    h("Who, how and why"),
+    ul(
+      "Who wrote it? Add a byline and make the author's background easy to find [1].",
+      "How was it made? If automation or AI played a part, say so where readers would reasonably expect to know [1].",
+      "Why does it exist? It should be written to help people, not mainly to attract visits from search engines [1].",
+    ),
+    h("Warning signs to watch for"),
+    ul(
+      "Writing to hit a word count. Google says it has no preferred word count [1].",
+      "Changing the date so a page looks fresh when nothing has changed [1].",
+      "Adding or deleting pages just to look active. Google says this will not help [1].",
+      "Automated or mass-produced pages with no oversight, which Google's raters treat as showing little or no effort [1].",
+    ),
+    h("Never fake the author"),
+    p("Made-up names, invented credentials and AI-generated headshots presented as real people count as deception [1]."),
+    h("What about quality raters?"),
+    p("Google uses search quality raters to judge results, but raters have no control over how any page ranks [1]. Their questions are still a useful mirror for your own work."),
+    h("A five-minute check before you publish"),
+    ol(
+      "Is every claim accurate, and can a reader check it [1]?",
+      "Is it clear who wrote it and why they know the subject [1]?",
+      "If AI helped, is that said where readers would expect it [1]?",
+      "Is it written for the reader first and the search engine second [1]?",
+      "Did you avoid padding it to reach a length [1]?",
+    ),
+    note("SEO still has a place: Google describes it as helpful when it is applied to people-first content [1]."),
+  ],
+  faqs: [
+    { q: "What does people-first content mean?", a: "Content made mainly to help readers, rather than to attract visits from search engines [1]." },
+    { q: "Is there an ideal word count for SEO?", a: "No. Google says it has no preferred word count [1]." },
+    { q: "What is E-E-A-T?", a: "Experience, expertise, authoritativeness and trustworthiness. Google says trust is the most important of them [1]." },
+    { q: "Is E-E-A-T a ranking factor?", a: "Google says it is not a specific ranking factor [1]." },
+    { q: "Does changing a page's date help it rank?", a: "Not if nothing else changed. Google lists that as a warning sign of writing for search engines [1]." },
+    { q: "Should I say when AI helped write something?", a: "Yes, where readers would reasonably expect to know how it was made [1]." },
+    { q: "Is using automation against Google's rules?", a: "Using automation mainly to manipulate rankings breaks Google's spam policy on scaled content [1]." },
+    { q: "Do Google's quality raters decide my ranking?", a: "No. Raters have no control over how pages rank [1]." },
+    { q: "Why does an author byline matter?", a: "It answers the 'who' question so readers can judge the source. Invented author profiles are treated as deception [1]." },
+    { q: "Which topics need the most care?", a: "Topics that can affect health, money, safety or society, often called Your Money or Your Life [1]." },
+  ],
+};

@@ -1,0 +1,15 @@
+{
+  "me": {
+    "src": "/media/world/me.webp",
+    "w": 313,
+    "h": 900
+  },
+  "walk": null,
+  "wave": null,
+  "plane": null,
+  "house": {
+    "src": "/media/world/house.webp",
+    "w": 850,
+    "h": 756
+  }
+}

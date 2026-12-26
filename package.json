@@ -2,30 +2,30 @@
   "name": "samridhi-portfolio",
   "version": "1.0.0",
   "private": true,
+  "description": "Portfolio of Samridhi Chakravarty, freelance web developer and SEO manager, working with clients worldwide.",
+  "author": "Samridhi Chakravarty",
   "scripts": {
-    "dev": "next dev --webpack",
-    "build": "next build --webpack",
-    "start": "serve out --listen tcp://127.0.0.1:3000",
-    "typecheck": "tsc --noEmit"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit",
+    "check:links": "node scripts/check-links.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/dm-sans": "^5.2.0",
-    "@fontsource-variable/space-grotesk": "^5.2.0",
-    "gsap": "^3.13.0",
-    "lenis": "^1.3.0",
-    "lucide-react": "^0.468.0",
-    "motion": "^12.0.0",
-    "next": "^16.0.0",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "@gsap/react": "^2.1.2",
+    "framer-motion": "^13.2.0",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.26",
+    "next": "16.5.3",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.1.0",
-    "@types/node": "^22.0.0",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
-    "serve": "^14.2.0",
-    "tailwindcss": "^4.1.0",
-    "typescript": "^5.9.0"
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tailwindcss": "^4",
+    "typescript": "^5"
   }
 }

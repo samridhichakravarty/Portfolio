@@ -1,0 +1,46 @@
+import { h, p, ul, type Post } from "../types";
+
+export const serverComponents: Post = {
+  slug: "why-server-components-ship-less-javascript",
+  title: "Why Server Components ship less JavaScript",
+  description: "What React Server Components are, when you need a Client Component, and why it matters for speed, explained from the Next.js and React docs.",
+  topic: "Web development",
+  service: "websites",
+  date: "2026-12-25",
+  accessed: "2026-12-25",
+  sources: [
+    { id: 1, title: "Server and Client Components", publisher: "Next.js", url: "https://nextjs.org/docs/app/getting-started/server-and-client-components" },
+    { id: 2, title: "Server Components", publisher: "React", url: "https://react.dev/reference/rsc/server-components" },
+  ],
+  body: [
+    p("In the Next.js App Router, pages and layouts are Server Components unless you say otherwise [1]. They render on a server or at build time, and their code is not sent to the browser [2]."),
+    h("What that buys you"),
+    ul(
+      "Less JavaScript for visitors to download [1].",
+      "Data fetched close to where it lives [1].",
+      "API keys and other secrets that stay on the server [1].",
+      "Content that can stream in as it is ready, which helps First Contentful Paint [1].",
+    ),
+    p("React's documentation has a clear example: turning markdown into a page with two libraries would add about 75 KB (gzipped) to the browser download if done in the browser. In a Server Component, visitors download none of it [2]."),
+    h("When you need a Client Component"),
+    p("Add 'use client' at the top of a file when you need state, click or change handlers, effects, browser-only features such as localStorage or window, or custom hooks [1]. Whatever that file imports joins the browser bundle, so keep the boundary around the small interactive piece rather than the whole page [1]."),
+    h("Mixing the two"),
+    p("A Server Component can be passed as children into a Client Component, so a pop-up can be interactive while its contents stay on the server. Data passed from server to client must be serialisable, so pass only the fields you need [1]."),
+    h("A naming trap"),
+    p("There is no special directive for Server Components. 'use server' marks Server Functions, which is a different thing [2]."),
+    h("A simple rule"),
+    p("Start every component on the server, then move only the interactive parts to the client. This site follows that rule: its pages are prerendered, and only interactive pieces such as the quote builder and the X-ray lens are Client Components."),
+  ],
+  faqs: [
+    { q: "What are React Server Components?", a: "Components that render ahead of time, on a server or at build time, separately from the app running in the browser [2]." },
+    { q: "Are Next.js pages Server Components by default?", a: "Yes, in the App Router [1]." },
+    { q: "Do Server Components need a running server?", a: "Not always. They can run once at build time, for example on a build server [2]." },
+    { q: "When should I add 'use client'?", a: "When a component needs state, event handlers, effects, browser APIs or custom hooks [1]." },
+    { q: "What is the RSC Payload?", a: "The data React produces from Server Components, used with Client Components to build the HTML and update the page as you move around [1]." },
+    { q: "Can a Server Component use useState?", a: "No. Its code never reaches the browser, so interactive features are not available to it [2]." },
+    { q: "Does React context work in Server Components?", a: "No. Create a provider in a Client Component and pass server-rendered content into it [1]." },
+    { q: "How does Next.js keep secrets out of the browser?", a: "Only environment variables starting with NEXT_PUBLIC_ reach the client, and the server-only package turns a wrong import into a build error [1]." },
+    { q: "Can Server Components be async?", a: "Yes. They can wait for data while they render [2]." },
+    { q: "Are Server Components stable to use?", a: "They are stable in React 19, although the lower-level APIs that frameworks use can change between minor versions [2]." },
+  ],
+};

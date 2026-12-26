@@ -1,0 +1,63 @@
+import { h, note, p, ul, type Post } from "../types";
+
+export const aiAnswers: Post = {
+  slug: "how-to-appear-in-google-ai-answers",
+  title: "How to get your site into Google's AI answers",
+  description: "Google says there is no special trick for AI Overviews. Here is what its guide does ask for, what it says you can skip, and how to measure it.",
+  topic: "SEO",
+  service: "seo-management",
+  date: "2026-12-25",
+  accessed: "2026-12-25",
+  sources: [
+    {
+      id: 1,
+      title: "Optimizing your website for generative AI features on Google Search",
+      publisher: "Google Search Central",
+      url: "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+    },
+    { id: 2, title: "Latest documentation updates", publisher: "Google Search Central", url: "https://developers.google.com/search/updates" },
+  ],
+  body: [
+    p("Google's generative AI features, such as AI Overviews, sit on top of the same search systems as the ordinary links. Google's guide says SEO basics still apply, because these features are built on its core ranking and quality systems [1]."),
+    h("How the answers are built"),
+    p("The guide describes two ideas. Retrieval-augmented generation, or grounding, means the answer is written using pages Google retrieves. Query fan-out means one question can set off several related searches behind the scenes [1]. So a page that clearly answers one part of a bigger question still has a chance to be used."),
+    h("What you need to be eligible"),
+    ul(
+      "The page is indexed and allowed to show a snippet in ordinary search [1].",
+      "Your site is included in Search generative AI features in Search Console [1].",
+    ),
+    p("Meeting these requirements does not guarantee that a page will be indexed or shown [1]."),
+    h("What Google asks for"),
+    ul(
+      "Content of your own, with a first-hand point of view, rather than a rewrite of what everyone else says [1].",
+      "Accurate, up-to-date information with clear headings, plus good images and video where they help [1].",
+      "Pages that can be crawled, work well for visitors and do not duplicate each other [1].",
+      "For shops and local businesses, current details in Merchant Center and Google Business Profile [1].",
+    ),
+    h("What you can skip"),
+    ul(
+      "An llms.txt file or other AI-only files. Google Search does not use them, and they neither help nor hurt [1].",
+      "Cutting content into small chunks. Google says there is no ideal page length [1].",
+      "Rewriting pages only for AI, or chasing every long phrase people might type [1].",
+      "Chasing fake mentions of your brand around the web [1].",
+      "Special schema.org markup. Structured data is not required for AI features, although it still helps with rich results [1].",
+    ),
+    note("One warning from the same guide: publishing lots of near-identical pages to catch every version of a search breaks Google's spam policy on scaled content abuse [1]."),
+    h("Measuring it"),
+    p("Search Console now has reporting for generative AI features, including click-through rate, query groups and impression share [1]. Google added guidance on using these reports in December 2026, and the same week folded its older page about AI features into this guide [2]."),
+    h("The short version"),
+    p("Write something worth citing, make sure Google can read it, keep your facts current and check the reports. If someone sells you a secret format for AI search, compare the promise with Google's guide before you pay for it [1]."),
+  ],
+  faqs: [
+    { q: "What are Google's generative AI features?", a: "Search features such as AI Overviews that write an answer using pages Google retrieves, which the guide calls retrieval-augmented generation [1]." },
+    { q: "Is SEO still worth it now that Google writes AI answers?", a: "Google says yes. Its AI features are built on the same core ranking and quality systems, so ordinary SEO practice still applies [1]." },
+    { q: "Do I need an llms.txt file for Google?", a: "No. Google Search does not use it, and having one neither helps nor hurts [1]." },
+    { q: "Do I need special schema markup to appear in AI Overviews?", a: "No. Structured data is not required for generative AI search, although it still helps pages qualify for rich results [1]." },
+    { q: "Are AEO and GEO different from SEO?", a: "From Google's point of view they are still SEO [1]." },
+    { q: "What is query fan-out?", a: "Google's name for running several related searches to answer one question [1]." },
+    { q: "Is there an ideal page length for AI answers?", a: "No. Google says there is no ideal length and no need to cut content into chunks [1]." },
+    { q: "Will every eligible page appear in AI answers?", a: "No. Even pages that meet the requirements are not guaranteed to be indexed or shown [1]." },
+    { q: "How can I measure traffic from AI features?", a: "Search Console has generative AI reporting with click-through rate, query groups and impression share [1]." },
+    { q: "Can I use AI tools to write content for Google?", a: "Yes, but the content still has to meet Google Search Essentials and its spam policies [1]." },
+  ],
+};

@@ -1,0 +1,50 @@
+import { h, ol, p, ul, type Post } from "../types";
+
+export const wcag22: Post = {
+  slug: "wcag-2-2-nine-new-accessibility-checks",
+  title: "WCAG 2.2: the nine new accessibility checks",
+  description: "What the W3C added in WCAG 2.2, with the level and a plain explanation of each, so you can check your own website.",
+  topic: "Accessibility",
+  service: "websites",
+  date: "2026-12-25",
+  accessed: "2026-12-25",
+  sources: [
+    { id: 1, title: "What's New in WCAG 2.2", publisher: "W3C Web Accessibility Initiative", url: "https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/" },
+  ],
+  body: [
+    p("The Web Content Accessibility Guidelines (WCAG) are the W3C's standard for making web content usable by people with disabilities. Version 2.2 became a W3C Recommendation on 5 October 2023 and adds nine success criteria to version 2.1 [1]. One older criterion, 4.1.1 Parsing, was removed [1]."),
+    p("Each criterion is marked with a level: A, AA or AAA [1]."),
+    h("The nine, in plain words"),
+    ul(
+      "2.4.11 Focus Not Obscured (Minimum), AA: when someone tabs to an item, it is not completely hidden behind other content such as a sticky bar [1].",
+      "2.4.12 Focus Not Obscured (Enhanced), AAA: no part of the focused item is hidden [1].",
+      "2.4.13 Focus Appearance, AAA: the focus indicator is at least as large as a 2 pixel outline and has 3:1 contrast between focused and unfocused states [1].",
+      "2.5.7 Dragging Movements, AA: anything done by dragging can also be done with a single tap or click, unless dragging is essential [1].",
+      "2.5.8 Target Size (Minimum), AA: buttons and links are at least 24 by 24 CSS pixels, with exceptions such as enough spacing or links inside a sentence [1].",
+      "3.2.6 Consistent Help, A: help such as a contact link keeps the same relative order across pages [1].",
+      "3.3.7 Redundant Entry, A: people do not have to type the same information twice in one process [1].",
+      "3.3.8 Accessible Authentication (Minimum), AA: signing in does not depend on memory or puzzles alone, and tools such as password managers and copy and paste help meet it [1].",
+      "3.3.9 Accessible Authentication (Enhanced), AAA: the same idea with fewer exceptions [1].",
+    ),
+    h("A ten-minute test"),
+    ol(
+      "Press Tab through a page and make sure you can always see where you are [1].",
+      "Open it on a phone and check small icons are not tiny or crammed together [1].",
+      "For anything you can drag, try doing it with taps [1].",
+      "Paste a password into your sign-in form. It should work [1].",
+    ),
+    p("These catch common problems, but they are not a full accessibility audit."),
+  ],
+  faqs: [
+    { q: "What is WCAG 2.2?", a: "Version 2.2 of the W3C's Web Content Accessibility Guidelines, published as a Recommendation on 5 October 2023 [1]." },
+    { q: "How many new success criteria does WCAG 2.2 add?", a: "Nine [1]." },
+    { q: "What was removed in WCAG 2.2?", a: "4.1.1 Parsing is obsolete and was removed [1]." },
+    { q: "What is the minimum button size for accessibility?", a: "24 by 24 CSS pixels at level AA, with a few listed exceptions [1]." },
+    { q: "Do drag-and-drop features need an alternative?", a: "At level AA, yes. Anything done by dragging needs a single-pointer way too, unless dragging is essential [1]." },
+    { q: "Are login puzzles allowed under WCAG 2.2?", a: "A login step that relies on a mental test needs an alternative or help, unless an exception such as recognising objects applies [1]." },
+    { q: "What is the Consistent Help criterion?", a: "Help options that repeat across pages should appear in the same relative order [1]." },
+    { q: "What does Redundant Entry mean in WCAG?", a: "Information already entered should be filled in or offered for selection, with a few exceptions such as security [1]." },
+    { q: "What do the A, AA and AAA levels mean?", a: "They are conformance levels, from the basic to the most demanding. The new criteria include some at each level [1]." },
+    { q: "Does WCAG 2.2 require a visible keyboard focus?", a: "Level AA requires that a focused item is not completely hidden, and AAA sets stricter rules for the focus indicator [1]." },
+  ],
+};

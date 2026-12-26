@@ -1,0 +1,50 @@
+import { h, ol, p, ul, type Post } from "../types";
+
+export const passkeys: Post = {
+  slug: "passkeys-should-your-app-drop-passwords",
+  title: "Passkeys: should your app drop passwords?",
+  description: "How passkeys work, why they resist phishing, the difference between synced and device-bound passkeys, and what to plan before adding them.",
+  topic: "Security",
+  service: "saas",
+  date: "2026-12-25",
+  accessed: "2026-12-25",
+  sources: [
+    { id: 1, title: "FIDO Passkeys: Passwordless Authentication", publisher: "FIDO Alliance", url: "https://fidoalliance.org/passkeys/" },
+    { id: 2, title: "Passkeys", publisher: "Google for Developers", url: "https://developers.google.com/identity/passkeys" },
+  ],
+  body: [
+    p("A passkey lets someone sign in the way they unlock their phone, with a fingerprint, face or PIN, instead of typing a password [1][2]. Passkeys are built on FIDO standards [1]."),
+    h("How it works"),
+    p("When a passkey is created, the device makes a pair of keys. Your server stores only the public key, and the private key stays with the user [2]. Fingerprints and face data never leave the user's device [1][2]."),
+    h("Why phishing struggles"),
+    p("A passkey only works on the website or app it was made for. The browser or operating system checks this, so a look-alike site cannot collect it [2]. There is also no shared password sitting in your database to steal [1]."),
+    h("Synced or device-bound"),
+    ul(
+      "Synced passkeys follow the user across devices through a password manager, such as Google Password Manager or iCloud Keychain [1][2].",
+      "Device-bound passkeys never leave one device, for example a hardware security key [1].",
+    ),
+    p("A passkey on a phone can also sign in on a nearby laptop, once the user approves it on the phone [2]."),
+    h("Should you remove passwords completely?"),
+    p("Start by offering passkeys alongside your current sign-in. Google's flow has people sign in the usual way first and then create a passkey [2]. Keep a safe way back in for people who lose their devices."),
+    h("What to build"),
+    ol(
+      "A button to create a passkey in account settings, after a normal sign-in [2].",
+      "Sign-in that offers the passkey from the account name field's autofill list [2].",
+      "A short note that biometrics stay on the device, because users may think they are sent to you [2].",
+      "An account recovery path that is as careful as sign-in itself.",
+    ),
+    p("In a 2024 survey commissioned by the FIDO Alliance, 53% of people said they had enabled a passkey on at least one account [1]."),
+  ],
+  faqs: [
+    { q: "What is a passkey?", a: "A sign-in credential tied to your account and a particular website or app, unlocked with your device's fingerprint, face, PIN or pattern [1][2]." },
+    { q: "Does a website receive my fingerprint when I use a passkey?", a: "No. Biometric data stays on your device [1][2]." },
+    { q: "Can passkeys be phished?", a: "They only work on the site they were created for, which stops look-alike pages from using them [2]." },
+    { q: "What does the server keep for a passkey?", a: "Only the public key [2]." },
+    { q: "Are passkeys available on my other devices?", a: "Synced ones can be. For example, Google Password Manager shares them across devices signed in to the same Google account [2]." },
+    { q: "Can I use my phone's passkey to sign in on a laptop?", a: "Yes. A nearby phone can sign you in once you approve it there [2]." },
+    { q: "What is a device-bound passkey?", a: "A passkey that never leaves a single device, such as one stored on a security key [1]." },
+    { q: "Can passkeys replace SMS one-time codes?", a: "They can remove the need for them at sign-in [2], and FIDO says passkeys are safer than a password plus a code [1]." },
+    { q: "Which standards are passkeys built on?", a: "FIDO2, using the WebAuthn browser API and the CTAP protocol [1]." },
+    { q: "How many people use passkeys?", a: "In a 2024 FIDO-commissioned survey, 53% had enabled one on at least one account [1]." },
+  ],
+};

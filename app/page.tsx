@@ -1,24 +1,18 @@
-﻿import Cinema from './cinema';
-import ChapterNav from './chapter-nav';
-import Chapters from './chapters';
-import './chapters.css';
+import type { Metadata } from "next";
+import { JsonLd } from "@/components/site/JsonLd";
+import { PageTransition } from "@/components/site/PageTransition";
+import { World } from "@/components/world/World";
+import { profilePageLd } from "@/lib/schema";
+import { pageMeta } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 
-export default function Portfolio() {
+export const metadata: Metadata = pageMeta({ title: SITE.title, description: SITE.description, path: "/", absolute: true });
+
+export default function Home() {
   return (
-    <>
-      <a className="skip-link" href="#about">Skip to portfolio</a>
-      <ChapterNav />
-      <main>
-        <Cinema />
-        <div className="marquee" aria-hidden="true">
-          <div>
-            {Array.from({ length: 4 }, (_, index) => (
-              <span className="marquee-group" key={index}>BUILD <b>✦</b> MAKE <b>✿</b> BREAK <b>✦</b> REPEAT <b>✿</b></span>
-            ))}
-          </div>
-        </div>
-        <Chapters />
-      </main>
-    </>
+    <PageTransition>
+      <JsonLd data={profilePageLd("/")} />
+      <World />
+    </PageTransition>
   );
 }

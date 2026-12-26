@@ -1,9 +1,29 @@
-﻿import type { NextConfig } from 'next';
+import type { NextConfig } from "next";
 
-const config: NextConfig = {
-  output: 'export',
+// Addresses from the earlier site at samridhichakravarty.tech, so links people already have keep working.
+const MOVED: [string, string][] = [
+  ["/freelance", "/services"],
+  ["/freelance/start", "/quote"],
+  ["/freelance/web-apps", "/services/saas"],
+  ["/freelance/ai-features", "/services/ai-integration"],
+  ["/freelance/apis-backends", "/services/saas"],
+  ["/freelance/sites-dashboards", "/services/websites"],
+  ["/freelance/:path*", "/services"],
+  ["/recruiters", "/experience"],
+  ["/play", "/"],
+  ["/media/Samridhi-Chakravarty-Resume.pdf", "/resume"],
+];
+
+const nextConfig: NextConfig = {
+  reactStrictMode: true,
   devIndicators: false,
   agentRules: false,
+  compiler: {
+    removeConsole: process.env.NODE_ENV === "production",
+  },
+  async redirects() {
+    return MOVED.map(([source, destination]) => ({ source, destination, permanent: true }));
+  },
 };
 
-export default config;
+export default nextConfig;
