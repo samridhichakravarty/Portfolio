@@ -9,7 +9,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
   title: "Privacy",
-  description: "What this site does with your details: nothing saved on a server, no analytics, no advertising cookies. Here is what happens when you get in touch.",
+  description: "How this site handles your details: what you type stays in your browser, visits are recorded by Microsoft Clarity without cookies, and you can opt out.",
   path: "/privacy",
 });
 
@@ -21,15 +21,15 @@ export default function Privacy() {
         crumbs={[{ name: "Privacy", path: "/privacy" }]}
         eyebrow="Privacy"
         title="What happens to your details"
-        lead="The short version: this site doesn't collect them."
+        lead="The short version: what you type stays with you. Visits are recorded, without cookies, to improve the site."
       />
       <section className="section !pt-14">
         <div className="wrap">
           <div className="prose">
-            <h2 className="!mt-0">The quote builder</h2>
+            <h2 className="!mt-0">The quote builder and the letter box</h2>
             <p>
-              Everything you choose or type stays in your browser. It is not sent to a server or saved. When you press WhatsApp or email, your own app opens with the
-              message written, and nothing leaves your device until you send it.
+              What you type stays in your browser. It is not sent to a server or saved, and it is hidden from the visit recordings described below, although those do
+              show which buttons you press. When you press WhatsApp or email, your own app opens with the message written, ready for you to send.
             </p>
             <h2>Booking a call</h2>
             <p>
@@ -38,13 +38,35 @@ export default function Privacy() {
             </p>
             <h2>Stickers and switches</h2>
             <p>
-              The sticker book, rose tinted and calm mode are remembered in your browser&apos;s local storage, so they are still there next time. That information never
-              leaves your device, and clearing your browser data removes it.
+              The sticker book, rose tinted and calm mode are remembered in your browser&apos;s local storage, so they are still there next time. That saved list stays
+              on your device, and clearing your browser data removes it.
             </p>
-            <h2>No tracking</h2>
-            <p>This site has no analytics scripts, no advertising cookies and no tracking pixels. The fonts are served from this site.</p>
+            <h2>Visit recordings</h2>
+            <p>
+              I use Microsoft Clarity to see how people use the site, so I can fix what confuses and improve what works. It records the pages you open, what you
+              click, how far you scroll and how your pointer or finger moves, and it can replay a visit like a video. It also notes your device, browser, screen size
+              and country, which it works out from your IP address. Text typed into fields is hidden before anything leaves your browser.
+            </p>
+            <p>
+              Clarity is set to use no cookies here, so each page is recorded on its own. Microsoft keeps recordings for 30 days, and a small sample for up to nine
+              months.
+            </p>
+            <p>
+              Microsoft receives this data and may use it for its own purposes, including to provide Microsoft Advertising. The{" "}
+              <a href="https://privacy.microsoft.com/en-us/privacystatement" className="link" target="_blank" rel="noopener noreferrer">
+                Microsoft Privacy Statement
+              </a>{" "}
+              explains how.
+            </p>
+            <p>
+              To opt out, switch on Global Privacy Control or Do Not Track in your browser and Clarity will not load. Blocking clarity.ms with a content blocker
+              also works.
+            </p>
             <h2>Hosting</h2>
-            <p>The site is hosted on Vercel, which processes technical request data, such as your IP address, to deliver pages and keep the service secure.</p>
+            <p>
+              The site is hosted on Vercel, which processes technical request data, such as your IP address, to deliver pages and keep the service secure. The fonts
+              are served from this site.
+            </p>
             <h2>When you contact me</h2>
             <p>
               Email, WhatsApp, phone calls and bookings are run by their own providers and follow their privacy terms. I use what you send to reply and to do the work

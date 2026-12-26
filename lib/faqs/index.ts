@@ -317,16 +317,16 @@ export const FAQS: Record<string, Faq[]> = {
   ],
 
   "/privacy": [
-    q("Does this site use cookies?", "It sets no advertising or analytics cookies. The booking window, which opens only when you ask for it, is Cal.com's and may set its own."),
-    q("Is there any analytics or tracking?", "No analytics scripts and no tracking pixels."),
+    q("Does this site use cookies?", "It sets no advertising or analytics cookies, and Microsoft Clarity is set to run without them. The booking window, which opens only when you ask for it, is Cal.com's and may set its own."),
+    q("Is there any analytics or tracking?", "Yes. Microsoft Clarity records clicks, scrolling and replays of visits, without cookies. What you type into fields is hidden from it."),
     q("Does this site store my name or project details?", "No. The quote builder works inside your browser, and nothing you type is stored on a server."),
     q("What data does the hosting company collect?", "Vercel processes technical request data, such as your IP address, to serve pages and keep them secure."),
-    q("Do the fonts load from Google?", "No. They are served from this site, so your browser doesn't request them from Google."),
+    q("Can I opt out of the visit recordings?", "Yes. Switch on Global Privacy Control or Do Not Track in your browser, or block clarity.ms with a content blocker. The rest of the site works the same."),
     q("What happens when I tap WhatsApp?", "WhatsApp opens with a message written for you. Its own privacy terms apply once you use it."),
     q("What happens when I book a time?", "A Cal.com calendar opens. Cal.com handles the name, email and time you enter under its own privacy terms."),
     q("What does the site remember on my device?", "Your sticker book and your display switches, kept in your browser's local storage. Clearing site data removes them."),
     q("How can I ask you to delete my messages?", "Email me and ask. I'll delete what you sent unless the law requires me to keep it."),
-    q("Do you sell or share personal data?", "No. I don't sell it, and I don't share it for marketing."),
+    q("Do you sell or share personal data?", "I don't sell it. Visit recordings go to Microsoft through Clarity, and Microsoft may use that data for advertising, as its privacy statement explains."),
   ],
 
   "/cities": [
