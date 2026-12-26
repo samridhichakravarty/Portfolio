@@ -42,6 +42,12 @@ export default function Privacy() {
               If the site can&apos;t send a note, or you choose WhatsApp or your own email app, that app opens with the message written, ready for you to send.
               Typed text is hidden from the visit recordings described below, although those do show which buttons you press.
             </p>
+            <h2>The post box in the corner</h2>
+            <p>
+              The pink envelope opens a short script, not a person. It writes your first message and opens WhatsApp with it, and nothing goes to me until you press
+              send there. The site keeps none of it, and the conversation is hidden from the visit recordings described below, although those do show which buttons you
+              press.
+            </p>
             <h2>Booking a call</h2>
             <p>
               The booking window shows a calendar run by Cal.com. It loads only when you press the button, and Cal.com may set cookies and handles the details you
@@ -49,8 +55,9 @@ export default function Privacy() {
             </p>
             <h2>Stickers, switches and the cookie note</h2>
             <p>
-              The sticker book, rose tinted, calm mode and the fact that you closed the cookie note are remembered in your browser&apos;s local storage, so they are
-              still that way next time. This stays on your device, is not a cookie, and clearing your browser data removes it.
+              The sticker book, rose tinted, calm mode, the fact that you closed the cookie note and whether the post box has said hello are remembered in your
+              browser&apos;s local storage, so they are still that way next time. This stays on your device, is not a cookie, and clearing your browser data removes
+              it.
             </p>
             <h2>Visit recordings</h2>
             <p>

@@ -1,12 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { moving } from "@/components/scenes/useScene";
+import { useEffect, useRef, useState } from "react";
+import { moving } from "@/lib/motion";
 
 // The site sets no cookies and this note asks for nothing, so there is nothing to decline.
 // If analytics or advertising cookies are ever added, it needs a real choice before they are set.
 const KEY = "sc-cookie-note";
+
+function remember() {
+  try {
+    localStorage.setItem(KEY, "1");
+  } catch {
+    /* nothing to remember it with */
+  }
+}
 
 function Cookie() {
   return (
@@ -60,44 +68,75 @@ function Cookie() {
 
 export function CookieNote() {
   const [stage, setStage] = useState<"away" | "here" | "leaving">("away");
+  const note = useRef<HTMLDialogElement>(null);
+  const yum = useRef<HTMLButtonElement>(null);
 
+  // a few seconds in, on the first visit only, and never on top of the open map
   useEffect(() => {
     try {
       if (localStorage.getItem(KEY)) return;
     } catch {
       // storage is blocked: show it, it will simply come back next time
     }
-    const soon = setTimeout(() => setStage("here"), 3000);
-    return () => clearTimeout(soon);
+    let timer = 0;
+    const pop = () => {
+      if (document.querySelector("dialog[open]")) timer = window.setTimeout(pop, 2000);
+      else setStage("here");
+    };
+    timer = window.setTimeout(pop, 3000);
+    return () => clearTimeout(timer);
   }, []);
 
+  useEffect(() => {
+    if (stage !== "here" || !note.current || note.current.open) return;
+    note.current.showModal();
+    yum.current?.focus();
+  }, [stage]);
+
   const close = () => {
-    try {
-      localStorage.setItem(KEY, "1");
-    } catch {
-      /* nothing to remember it with */
-    }
-    if (!moving()) return setStage("away");
+    remember();
+    if (!moving()) return note.current?.close();
     setStage("leaving");
-    setTimeout(() => setStage("away"), 1400);
+    setTimeout(() => note.current?.close(), 1400);
   };
 
   if (stage === "away") return null;
   return (
-    <section className="cookie no-print" aria-label="About cookies" data-bye={stage === "leaving"}>
+    <dialog
+      ref={note}
+      className="cookie no-print"
+      aria-labelledby="cookie-title"
+      data-bye={stage === "leaving"}
+      onClose={() => setStage("away")}
+      onCancel={(e) => {
+        e.preventDefault();
+        close();
+      }}
+      // a tap on the dimmed page around the note closes it too
+      onClick={(e) => e.target === e.currentTarget && close()}
+    >
       <Cookie />
       <div className="cookie-say">
-        <strong>No cookies here. I checked the jar twice.</strong>
+        <strong id="cookie-title">
+          <span>No cookies here.</span> <span>I checked the jar twice.</span>
+        </strong>
         <p>
           I do watch how pages get used, so I can fix the boring bits.{" "}
-          <Link href="/privacy" className="underline">
+          <Link
+            href="/privacy"
+            className="underline"
+            onClick={() => {
+              remember();
+              note.current?.close();
+            }}
+          >
             Privacy
           </Link>
         </p>
-        <button type="button" className="btn btn-pink" onClick={close}>
+        <button ref={yum} type="button" className="btn btn-pink" onClick={close}>
           Yum, got it
         </button>
       </div>
-    </section>
+    </dialog>
   );
 }

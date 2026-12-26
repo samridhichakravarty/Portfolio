@@ -7,12 +7,12 @@ import { useEffect, useId, useRef, useState } from "react";
 import { BookCall } from "@/components/BookCall";
 import { Envelope } from "@/components/scenes/Envelope";
 import { fold } from "@/components/scenes/fold";
-import { moving } from "@/components/scenes/useScene";
 import { CallButton } from "@/components/ui/CallButton";
 import { Check, Copy, Mail, Mark, WhatsApp } from "@/components/ui/Icons";
 import { useDeferredPoster } from "@/components/useDeferredPoster";
 import { useSegmentVideo } from "@/components/useSegmentVideo";
 import { Defs } from "@/components/world/art";
+import { moving } from "@/lib/motion";
 import {
   ACTIONS,
   AUDIENCE,

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Seal } from "@/components/scenes/Envelope";
+import { Seal } from "@/components/scenes/Seal";
 import { Mail, WhatsApp } from "@/components/ui/Icons";
 import { LIMITS, validEmail } from "@/lib/note";
 import { openEmail, openWhatsApp } from "@/lib/send";

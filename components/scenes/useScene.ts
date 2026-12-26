@@ -4,12 +4,10 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useSyncExternalStore, type RefObject } from "react";
+import { moving } from "@/lib/motion";
 import { prefs } from "@/lib/prefs";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
-
-// Whether things on this device should move right now.
-export const moving = () => !prefs.get().calm && !matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Runs a page's scroll scene only when movement is wanted, and starts it again if the calm switch changes.
 export function useScene(scope: RefObject<HTMLElement | null>, setup: (root: HTMLElement) => void | (() => void)) {
