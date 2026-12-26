@@ -6,29 +6,14 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { useSyncExternalStore } from "react";
 import { prefs } from "@/lib/prefs";
+import { setUpInTurn, type Effect } from "./inTurn";
 import type { Sheet } from "./manifest";
+import { curveThrough, pathOf, surveyRoad } from "./road";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
 const STRIDE = 150; // pixels of road in one walk cycle
-const SAMPLES = 700;
 const GREETING = 1.9; // seconds of the first film that play on their own
-
-type Point = { x: number; y: number };
-
-// A smooth curve through the points that never turns back uphill.
-function curveThrough(points: Point[]) {
-  let d = `M${points[0].x} ${points[0].y}`;
-  for (let i = 0; i < points.length - 1; i++) {
-    const a = points[i - 1] ?? points[i];
-    const b = points[i];
-    const c = points[i + 1];
-    const e = points[i + 2] ?? c;
-    const hold = (y: number) => Math.min(c.y, Math.max(b.y, y));
-    d += ` C${b.x + (c.x - a.x) / 6} ${hold(b.y + (c.y - a.y) / 6)} ${c.x - (e.x - b.x) / 6} ${hold(c.y - (e.y - b.y) / 6)} ${c.x} ${c.y}`;
-  }
-  return d;
-}
 
 // One player for each canvas of frames on the page.
 function players(root: HTMLElement) {
@@ -80,7 +65,7 @@ export function WorldMotion() {
   const calm = useSyncExternalStore(prefs.subscribe, () => prefs.get().calm, () => false);
 
   useGSAP(
-    () => {
+    (_context, contextSafe) => {
       const world = document.querySelector<HTMLElement>("[data-world]");
       if (!world) return;
       // the first render still says "not calm", so ask the saved setting as well
@@ -104,12 +89,14 @@ export function WorldMotion() {
       /* ---------- the road ---------- */
 
       let total = 0;
-      let heights: number[] = [];
+      let lengthAt: (y: number) => number = () => 0; // how far along the road the point at this height is
       let landTop = 0;
       let landHeight = 0;
+      let builtFor = ""; // the land's size when the road was last drawn
       let drawn = 0;
       let dirty = true;
 
+      const size = () => `${land.offsetWidth}x${land.offsetHeight}`;
       const build = () => {
         const box = land.getBoundingClientRect();
         const points = $$("[data-way]").map((el) => {
@@ -117,36 +104,24 @@ export function WorldMotion() {
           return { x: Math.round(r.left - box.left), y: Math.round(r.top - box.top) };
         });
         road.setAttribute("viewBox", `0 0 ${Math.round(box.width)} ${Math.round(box.height)}`);
-        const d = curveThrough(points);
+        const bends = curveThrough(points);
+        const d = pathOf(points[0], bends);
         paths.forEach((p) => p.setAttribute("d", d));
         total = line.getTotalLength();
-        heights = [];
-        for (let i = 0; i <= SAMPLES; i++) heights.push(Math.max(heights[i - 1] ?? 0, line.getPointAtLength((total * i) / SAMPLES).y));
+        lengthAt = surveyRoad(points[0], bends, total);
         landTop = box.top + scrollY;
         landHeight = box.height;
+        builtFor = size();
         drawn = 0;
         dirty = true;
-      };
-
-      // how far along the road the point at this height is
-      const lengthAt = (y: number) => {
-        let low = 0;
-        let high = SAMPLES;
-        while (low < high) {
-          const mid = (low + high) >> 1;
-          if (heights[mid] < y) low = mid + 1;
-          else high = mid;
-        }
-        if (low === 0) return 0;
-        const span = heights[low] - heights[low - 1];
-        const part = span ? gsap.utils.clamp(0, 1, (y - heights[low - 1]) / span) : 1;
-        return (total * (low - 1 + part)) / SAMPLES;
       };
 
       build();
       // opening an answer moves everything below it, so the road and the scroll points are measured again
       let settle: gsap.core.Tween | null = null;
       const resized = new ResizeObserver(() => {
+        // watching reports the size once straight away, and that size is already measured
+        if (size() === builtFor) return;
         build();
         settle?.kill();
         settle = gsap.delayedCall(0.25, () => ScrollTrigger.refresh());
@@ -317,71 +292,89 @@ export function WorldMotion() {
         .set(stage, { autoAlpha: 0 }, 15.95)
         .set({}, {}, 16);
 
+      // everything further down the page, each with the element that decides how soon it is needed
+      const effects: Effect[] = [];
+      const later = (el: Element, make: () => void) => effects.push([el, make]);
+
       /* ---------- things that spring up as you arrive ---------- */
 
       $$("[data-pop]").forEach((el, i) => {
-        gsap.from(el, {
-          autoAlpha: 0,
-          y: 80,
-          scale: 0.55,
-          rotation: i % 2 ? 9 : -9,
-          duration: 0.85,
-          ease: "back.out(1.8)",
-          scrollTrigger: { trigger: el, start: "top 90%", toggleActions: "play none none reverse" },
+        later(el, () => {
+          gsap.from(el, {
+            autoAlpha: 0,
+            y: 80,
+            scale: 0.55,
+            rotation: i % 2 ? 9 : -9,
+            duration: 0.85,
+            ease: "back.out(1.8)",
+            scrollTrigger: { trigger: el, start: "top 90%", toggleActions: "play none none reverse" },
+          });
         });
       });
 
       $$("[data-flag]").forEach((el) => {
-        gsap
-          .timeline({ scrollTrigger: { trigger: el, start: "top 82%", toggleActions: "play none none reverse" } })
-          .from(el.querySelector(".pole"), { scaleY: 0, duration: 0.3, ease: "power2.out" })
-          .from(el.querySelector(".cloth"), { scaleX: 0, autoAlpha: 0, duration: 0.9, ease: "elastic.out(1, 0.55)" }, 0.18);
-      });
-
-      $$("[data-split]").forEach((el) => {
-        SplitText.create(el, {
-          type: "words,chars",
-          autoSplit: true,
-          onSplit: (self) =>
-            gsap.from(self.chars, {
-              yPercent: 130,
-              rotation: () => gsap.utils.random(-35, 35),
-              autoAlpha: 0,
-              duration: 0.6,
-              stagger: 0.022,
-              ease: "back.out(2)",
-              scrollTrigger: { trigger: el, start: "top 85%", toggleActions: "play none none reverse" },
-            }),
+        later(el, () => {
+          gsap
+            .timeline({ scrollTrigger: { trigger: el, start: "top 82%", toggleActions: "play none none reverse" } })
+            .from(el.querySelector(".pole"), { scaleY: 0, duration: 0.3, ease: "power2.out" })
+            .from(el.querySelector(".cloth"), { scaleX: 0, autoAlpha: 0, duration: 0.9, ease: "elastic.out(1, 0.55)" }, 0.18);
         });
       });
 
-      gsap.from($("[data-house]"), {
-        yPercent: 30,
-        scale: 0.65,
-        autoAlpha: 0,
-        duration: 1.2,
-        ease: "elastic.out(1, 0.7)",
-        transformOrigin: "50% 100%",
-        scrollTrigger: { trigger: $("[data-house]"), start: "top 78%", toggleActions: "play none none reverse" },
+      $$("[data-split]").forEach((el) => {
+        later(el, () => {
+          SplitText.create(el, {
+            type: "words,chars",
+            autoSplit: true,
+            onSplit: (self) =>
+              gsap.from(self.chars, {
+                yPercent: 130,
+                rotation: () => gsap.utils.random(-35, 35),
+                autoAlpha: 0,
+                duration: 0.6,
+                stagger: 0.022,
+                ease: "back.out(2)",
+                scrollTrigger: { trigger: el, start: "top 85%", toggleActions: "play none none reverse" },
+              }),
+          });
+        });
+      });
+
+      const house = $("[data-house]");
+      later(house, () => {
+        gsap.from(house, {
+          yPercent: 30,
+          scale: 0.65,
+          autoAlpha: 0,
+          duration: 1.2,
+          ease: "elastic.out(1, 0.7)",
+          transformOrigin: "50% 100%",
+          scrollTrigger: { trigger: house, start: "top 78%", toggleActions: "play none none reverse" },
+        });
       });
 
       $$("[data-float]").forEach((el) => {
-        gsap.fromTo(
-          el.firstElementChild,
-          { y: () => innerHeight * 0.3, rotation: -6 },
-          {
-            y: () => -innerHeight * 0.45,
-            rotation: 6,
-            ease: "none",
-            scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.6, invalidateOnRefresh: true },
-          },
-        );
+        later(el, () => {
+          gsap.fromTo(
+            el.firstElementChild,
+            { y: () => innerHeight * 0.3, rotation: -6 },
+            {
+              y: () => -innerHeight * 0.45,
+              rotation: 6,
+              ease: "none",
+              scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.6, invalidateOnRefresh: true },
+            },
+          );
+        });
       });
 
-      gsap.to($(".horizon"), {
-        y: 90,
-        ease: "none",
-        scrollTrigger: { trigger: $(".road-scene"), start: "top top", end: "bottom top", scrub: true },
+      const firstScene = $(".road-scene");
+      later(firstScene, () => {
+        gsap.to($(".horizon"), {
+          y: 90,
+          ease: "none",
+          scrollTrigger: { trigger: firstScene, start: "top top", end: "bottom top", scrub: true },
+        });
       });
 
       /* ---------- the lands after the house ---------- */
@@ -389,68 +382,85 @@ export function WorldMotion() {
       // the conveyor carries the gadgets past as you scroll
       const belt = $("[data-belt]");
       const track = $("[data-track]");
-      gsap.fromTo(track, { x: 0 }, {
-        x: () => -Math.max(0, track.offsetWidth - belt.clientWidth),
-        ease: "none",
-        scrollTrigger: { trigger: belt, start: "top 70%", end: "bottom 30%", scrub: 0.5, invalidateOnRefresh: true },
+      later(belt, () => {
+        gsap.fromTo(track, { x: 0 }, {
+          x: () => -Math.max(0, track.offsetWidth - belt.clientWidth),
+          ease: "none",
+          scrollTrigger: { trigger: belt, start: "top 70%", end: "bottom 30%", scrub: 0.5, invalidateOnRefresh: true },
+        });
       });
 
       // the giant book opens as you reach it (side by side pages only)
       if (innerWidth > 820) {
         const book = $("[data-book]");
-        gsap
-          .timeline({ scrollTrigger: { trigger: book, start: "top 90%", end: "top 30%", scrub: 0.6 } })
-          .fromTo(book.querySelector(".leaf-left"), { rotationY: 80, transformPerspective: 1800, transformOrigin: "100% 50%" }, { rotationY: 0, ease: "none" }, 0)
-          .fromTo(book.querySelector(".leaf-right"), { rotationY: -80, transformPerspective: 1800, transformOrigin: "0% 50%" }, { rotationY: 0, ease: "none" }, 0);
+        later(book, () => {
+          gsap
+            .timeline({ scrollTrigger: { trigger: book, start: "top 90%", end: "top 30%", scrub: 0.6 } })
+            .fromTo(book.querySelector(".leaf-left"), { rotationY: 80, transformPerspective: 1800, transformOrigin: "100% 50%" }, { rotationY: 0, ease: "none" }, 0)
+            .fromTo(book.querySelector(".leaf-right"), { rotationY: -80, transformPerspective: 1800, transformOrigin: "0% 50%" }, { rotationY: 0, ease: "none" }, 0);
+        });
       }
 
       // each flower grows: stem, head, then its sign
       $$("[data-grow]").forEach((el, i) => {
-        gsap
-          .timeline({ delay: (i % 5) * 0.09, scrollTrigger: { trigger: el, start: "top 90%", toggleActions: "play none none reverse" } })
-          .from(el.querySelector("[data-stem]"), { scaleY: 0, svgOrigin: "50 186", duration: 0.5, ease: "power2.out" })
-          .from(el.querySelector("[data-head]"), { scale: 0, svgOrigin: "50 56", duration: 0.7, ease: "back.out(2)" }, 0.3)
-          .from(el.querySelector(".stake"), { autoAlpha: 0, y: 24, duration: 0.4 }, 0.4);
+        later(el, () => {
+          gsap
+            .timeline({ delay: (i % 5) * 0.09, scrollTrigger: { trigger: el, start: "top 90%", toggleActions: "play none none reverse" } })
+            .from(el.querySelector("[data-stem]"), { scaleY: 0, svgOrigin: "50 186", duration: 0.5, ease: "power2.out" })
+            .from(el.querySelector("[data-head]"), { scale: 0, svgOrigin: "50 56", duration: 0.7, ease: "back.out(2)" }, 0.3)
+            .from(el.querySelector(".stake"), { autoAlpha: 0, y: 24, duration: 0.4 }, 0.4);
+        });
       });
 
       // the trail climbs the mountain, one camp after another
       const mountain = $("[data-mountain]");
-      const trail = mountain.querySelector<SVGPathElement>("[data-trail]")!;
-      const length = trail.getTotalLength();
-      gsap
-        .timeline({ scrollTrigger: { trigger: mountain, start: "top 65%", toggleActions: "play none none reverse" } })
-        .fromTo(trail, { strokeDasharray: length, strokeDashoffset: length }, { strokeDashoffset: 0, duration: 2.4, ease: "none" })
-        .from(mountain.querySelectorAll(".camp"), { autoAlpha: 0, scale: 0.3, duration: 0.45, ease: "back.out(2)", stagger: 0.42 }, 0)
-        .from(mountain.querySelector("[data-peak-flag]"), { scaleX: 0, svgOrigin: "403 20", duration: 0.5 }, ">-0.3");
+      later(mountain, () => {
+        const trail = mountain.querySelector<SVGPathElement>("[data-trail]")!;
+        const length = trail.getTotalLength();
+        gsap
+          .timeline({ scrollTrigger: { trigger: mountain, start: "top 65%", toggleActions: "play none none reverse" } })
+          .fromTo(trail, { strokeDasharray: length, strokeDashoffset: length }, { strokeDashoffset: 0, duration: 2.4, ease: "none" })
+          .from(mountain.querySelectorAll(".camp"), { autoAlpha: 0, scale: 0.3, duration: 0.45, ease: "back.out(2)", stagger: 0.42 }, 0)
+          .from(mountain.querySelector("[data-peak-flag]"), { scaleX: 0, svgOrigin: "403 20", duration: 0.5 }, ">-0.3");
+      });
 
       // billboards swing up from their posts, and a car drives by
       $$(".bill").forEach((el) => {
-        gsap.from(el.querySelector(".poster"), {
-          rotationX: -85,
-          autoAlpha: 0,
-          transformOrigin: "50% 100%",
-          transformPerspective: 900,
-          duration: 0.9,
-          ease: "back.out(1.5)",
-          scrollTrigger: { trigger: el, start: "top 80%", toggleActions: "play none none reverse" },
+        later(el, () => {
+          gsap.from(el.querySelector(".poster"), {
+            rotationX: -85,
+            autoAlpha: 0,
+            transformOrigin: "50% 100%",
+            transformPerspective: 900,
+            duration: 0.9,
+            ease: "back.out(1.5)",
+            scrollTrigger: { trigger: el, start: "top 80%", toggleActions: "play none none reverse" },
+          });
         });
       });
       const car = $("[data-car]");
-      gsap.fromTo(car, { x: () => -car.offsetWidth }, {
-        x: () => car.parentElement!.clientWidth,
-        ease: "none",
-        scrollTrigger: { trigger: car.parentElement, start: "top bottom", end: "top 15%", scrub: 0.4, invalidateOnRefresh: true },
+      later(car.parentElement!, () => {
+        gsap.fromTo(car, { x: () => -car.offsetWidth }, {
+          x: () => car.parentElement!.clientWidth,
+          ease: "none",
+          scrollTrigger: { trigger: car.parentElement, start: "top bottom", end: "top 15%", scrub: 0.4, invalidateOnRefresh: true },
+        });
       });
 
       // the envelope opens and the letter slides out
       const envelope = $("[data-envelope]");
-      const flap = envelope.querySelector("[data-flap]");
-      gsap.set(flap, { zIndex: 4 });
-      gsap
-        .timeline({ scrollTrigger: { trigger: envelope, start: "top 85%", end: "top 30%", scrub: 0.5 } })
-        .fromTo(flap, { rotationX: 180, transformOrigin: "50% 100%" }, { rotationX: 0, duration: 1, ease: "none" }, 0)
-        .set(flap, { zIndex: 0 }, 0.5)
-        .fromTo(envelope.querySelector(".letter"), { y: 90, clipPath: "inset(-40px -40px 90px -40px)" }, { y: 0, clipPath: "inset(-40px -40px 0px -40px)", duration: 1, ease: "none" }, 0.6);
+      later(envelope, () => {
+        const flap = envelope.querySelector("[data-flap]");
+        gsap.set(flap, { zIndex: 4 });
+        gsap
+          .timeline({ scrollTrigger: { trigger: envelope, start: "top 85%", end: "top 30%", scrub: 0.5 } })
+          .fromTo(flap, { rotationX: 180, transformOrigin: "50% 100%" }, { rotationX: 0, duration: 1, ease: "none" }, 0)
+          .set(flap, { zIndex: 0 }, 0.5)
+          .fromTo(envelope.querySelector(".letter"), { y: 90, clipPath: "inset(-40px -40px 90px -40px)" }, { y: 0, clipPath: "inset(-40px -40px 0px -40px)", duration: 1, ease: "none" }, 0.6);
+      });
+
+      // Once they are all in place the scroll points are measured together, when the page is not moving.
+      const stopSettingUp = setUpInTurn(effects, contextSafe!((work: () => void) => work()), () => ScrollTrigger.refresh(true));
 
       /* ---------- the walk ---------- */
 
@@ -515,9 +525,11 @@ export function WorldMotion() {
       $$("[data-scene], [data-takeoff]").forEach((el) => seen.observe(el));
 
       ScrollTrigger.addEventListener("refresh", build);
-      document.fonts.ready.then(() => ScrollTrigger.refresh());
+      // text moves once the fonts arrive; if they are already here there is nothing to measure again
+      if (document.fonts.status !== "loaded") document.fonts.ready.then(() => ScrollTrigger.refresh());
 
       return () => {
+        stopSettingUp();
         gsap.ticker.remove(tick);
         ScrollTrigger.removeEventListener("refresh", build);
         settle?.kill();

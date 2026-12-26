@@ -802,6 +802,27 @@
     pointer-events: none;
   }
 
+  .grab {
+    display: block;
+    transition:
+      translate 0.5s var(--ease-pop),
+      scale 0.25s var(--ease-pop),
+      rotate 0.25s var(--ease-pop);
+  }
+
+  @media (hover: hover) {
+    .sticker:hover .grab {
+      scale: 1.08;
+    }
+  }
+
+  /* while it is held it follows the pointer exactly */
+  .sticker[data-held] .grab {
+    scale: 1.18;
+    rotate: 8deg;
+    transition-property: scale, rotate;
+  }
+
   .float {
     animation: float 7s ease-in-out infinite;
   }
