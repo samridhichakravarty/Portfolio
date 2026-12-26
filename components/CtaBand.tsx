@@ -16,7 +16,7 @@ export function CtaBand({ title = "Have something in mind?", text = "Tell me wha
           </h2>
           <p className="lead mt-4">{text}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/quote" className="btn btn-pink">
+            <Link href="/contact#note" className="btn btn-pink">
               Get a quote
             </Link>
             <BookCall className="btn btn-line" />

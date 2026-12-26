@@ -18,7 +18,6 @@ const STOPS = [
   { href: "/process", label: "How I work" },
   { href: "/resume", label: "Résumé" },
   { href: "/cities", label: "Cities" },
-  { href: "/quote", label: "Get a quote" },
   { href: "/contact", label: "Say hello" },
 ];
 

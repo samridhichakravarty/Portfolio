@@ -10,8 +10,7 @@ export type Route = { path: string; priority: number; changed: string };
 const fixed: [string, number][] = [
   ["/", 1],
   ["/services", 0.9],
-  ["/quote", 0.9],
-  ["/contact", 0.8],
+  ["/contact", 0.9],
   ["/work", 0.8],
   ["/blog", 0.8],
   ["/about", 0.7],

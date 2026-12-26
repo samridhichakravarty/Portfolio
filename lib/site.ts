@@ -32,7 +32,7 @@ export const SITE = {
   base: "India",
   country: "IN",
   timeZone: "Asia/Kolkata",
-  contentDate: "2026-12-26",
+  contentDate: "2026-12-27",
   // Proves ownership to Google Search Console. Keep it, or Google removes the access.
   googleVerification: "B9nFmgf8fBK8uKdQl2NrksGNqJmFIbu35Uy8Vn9EhGo",
   // Microsoft Clarity project that receives the visit recordings (see lib/clarity.ts).

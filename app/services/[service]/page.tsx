@@ -169,7 +169,7 @@ export default async function ServicePage({ params }: Props) {
           </h2>
           <p className="lead mt-4">Already set to {service.name}. Add what you need and send it.</p>
           <div className="mt-10">
-            <QuoteBuilder preselect={service.slug} />
+            <QuoteBuilder preselect={service.slug} canSend={Boolean(process.env.RESEND_API_KEY)} />
           </div>
         </div>
       </section>

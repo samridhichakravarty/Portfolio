@@ -3,6 +3,7 @@
 @import "./transition-shape.css";
 @import "./world.css";
 @import "./lands.css";
+@import "./hello.css";
 
 @theme {
   --color-bg: #fff9f1;

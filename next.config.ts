@@ -3,7 +3,8 @@ import type { NextConfig } from "next";
 // Addresses from the earlier site at samridhichakravarty.tech, so links people already have keep working.
 const MOVED: [string, string][] = [
   ["/freelance", "/services"],
-  ["/freelance/start", "/quote"],
+  ["/freelance/start", "/contact#note"],
+  ["/quote", "/contact#note"],
   ["/freelance/web-apps", "/services/saas"],
   ["/freelance/ai-features", "/services/ai-integration"],
   ["/freelance/apis-backends", "/services/saas"],
@@ -19,7 +20,8 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   agentRules: false,
   compiler: {
-    removeConsole: process.env.NODE_ENV === "production",
+    // errors stay, so a mail that fails to send shows up in the server's log
+    removeConsole: process.env.NODE_ENV === "production" ? { exclude: ["error"] } : false,
   },
   async redirects() {
     return MOVED.map(([source, destination]) => ({ source, destination, permanent: true }));

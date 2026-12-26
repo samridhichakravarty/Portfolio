@@ -143,7 +143,7 @@ export function FreelanceCamp() {
         {FREELANCE.dates} of freelance work. Client names stay private.
       </p>
       <div className="zone-go" data-pop>
-        <Link href="/quote" className="toy toy-pink">
+        <Link href="/contact#note" className="toy toy-pink">
           Start a project
         </Link>
         <Link href="/experience/freelance" className="toy toy-white">
@@ -157,6 +157,7 @@ export function FreelanceCamp() {
 }
 
 export function PostOffice() {
+  const canSend = Boolean(process.env.RESEND_API_KEY);
   return (
     <section className="scene zone post-office" data-scene aria-labelledby="post-h" id="post-office">
       <Way at="po0" />
@@ -164,13 +165,13 @@ export function PostOffice() {
         <h2 id="post-h" className="ribbon ribbon-blue">
           <span>The post office</span>
         </h2>
-        <p className="zone-sum">Write a line. It opens in WhatsApp or your email, ready to send.</p>
+        <p className="zone-sum">{canSend ? "Write a line, add your email and send it." : "Write a line. It opens in WhatsApp or your email, ready to send."}</p>
       </div>
       <Way at="po1" />
       <div className="envelope" data-envelope>
         <span className="env-back" aria-hidden />
         <span className="env-flap" data-flap aria-hidden />
-        <Letter />
+        <Letter canSend={canSend} />
         <span className="env-front" aria-hidden />
       </div>
       <Way at="po2" />

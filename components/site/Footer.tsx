@@ -30,7 +30,7 @@ export function Footer() {
           <p className="mag-title back-title">Let&apos;s make something that pops.</p>
           <Sticker art="wink" size={170} delay={0.6} className="!absolute right-0 top-2 max-lg:!hidden" />
           <div className="back-acts">
-            <Link href="/quote" className="burst">
+            <Link href="/contact#note" className="burst">
               Get a quote
             </Link>
             <a href={mailLink("Project enquiry", "Hi Samridhi,\n\n")} className="act" data-burst>

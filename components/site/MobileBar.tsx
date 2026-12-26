@@ -12,7 +12,7 @@ export function MobileBar() {
       <a href={waLink("Hi Samridhi, I'd like to talk about a project.")} target="_blank" rel="noopener noreferrer" data-burst>
         <WhatsApp className="h-4 w-4" /> WhatsApp
       </a>
-      <Link href="/quote" className="go">
+      <Link href="/contact#note" className="go">
         Get a quote
       </Link>
     </nav>

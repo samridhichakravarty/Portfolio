@@ -130,7 +130,7 @@ export function TakeOff() {
 
         <div className="takeoff-cta" data-cta>
           <BookCall className="toy toy-pink" label="Free first call" />
-          <Link href="/quote" className="toy toy-lemon">
+          <Link href="/contact#note" className="toy toy-lemon">
             Get a quote
           </Link>
         </div>

@@ -46,7 +46,7 @@ export default function Services() {
           </div>
         }
       >
-        <Link href="/quote" className="btn btn-pink">
+        <Link href="/contact#note" className="btn btn-pink">
           Get a quote
         </Link>
       </PageHero>
