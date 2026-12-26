@@ -35,6 +35,8 @@ export const SITE = {
   contentDate: "2026-12-26",
   // Proves ownership to Google Search Console. Keep it, or Google removes the access.
   googleVerification: "B9nFmgf8fBK8uKdQl2NrksGNqJmFIbu35Uy8Vn9EhGo",
+  // Microsoft Clarity project that receives the visit recordings (see lib/clarity.ts).
+  clarityId: "zz8mimkzx9",
   keywords: [
     "freelance web developer",
     "hire freelance web developer",

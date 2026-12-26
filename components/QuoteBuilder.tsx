@@ -5,8 +5,9 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { BookCall } from "@/components/BookCall";
 import { CallButton } from "@/components/ui/CallButton";
 import { Check, Copy, Mail, Mark, WhatsApp } from "@/components/ui/Icons";
+import { openEmail, openWhatsApp } from "@/lib/send";
 import { SERVICES, type ServiceSlug } from "@/lib/services";
-import { SITE, mailLink, waLink } from "@/lib/site";
+import { SITE } from "@/lib/site";
 import { TERM_LINES, TIMINGS } from "@/lib/terms";
 import { useDeferredPoster } from "@/components/useDeferredPoster";
 import { useSegmentVideo } from "@/components/useSegmentVideo";
@@ -121,6 +122,7 @@ export function QuoteBuilder({ preselect }: { preselect?: ServiceSlug }) {
           <label className="block" htmlFor={`${id}-about`}>
             <span className="mb-2 block font-medium">The project in a sentence or two</span>
             <textarea
+              data-clarity-mask="true"
               id={`${id}-about`}
               rows={3}
               value={about}
@@ -132,6 +134,7 @@ export function QuoteBuilder({ preselect }: { preselect?: ServiceSlug }) {
           <label className="block" htmlFor={`${id}-name`}>
             <span className="mb-2 block font-medium">Your name</span>
             <input
+              data-clarity-mask="true"
               id={`${id}-name`}
               value={name}
               autoComplete="name"
@@ -196,12 +199,12 @@ export function QuoteBuilder({ preselect }: { preselect?: ServiceSlug }) {
             <div className="mt-6 grid gap-2.5 sm:grid-cols-2">
               <BookCall className="btn btn-pink sm:col-span-2" />
               <CallButton />
-              <a href={waLink(brief)} target="_blank" rel="noopener noreferrer" className="btn btn-line" data-burst>
+              <button type="button" onClick={() => openWhatsApp(brief)} className="btn btn-line" data-burst>
                 <WhatsApp /> WhatsApp
-              </a>
-              <a href={mailLink(subject, brief)} className="btn btn-line" data-burst>
+              </button>
+              <button type="button" onClick={() => openEmail(subject, brief)} className="btn btn-line" data-burst>
                 <Mail /> Email
-              </a>
+              </button>
               <button type="button" onClick={copy} className="btn btn-line">
                 {copied ? <Check /> : <Copy />} <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
               </button>

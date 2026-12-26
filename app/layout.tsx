@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Shrikhand } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { Extras } from "@/components/fun/Extras";
 import { Footer } from "@/components/site/Footer";
@@ -7,6 +8,7 @@ import { Header } from "@/components/site/Header";
 import { JsonLd } from "@/components/site/JsonLd";
 import { MobileBar } from "@/components/site/MobileBar";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
+import { CLARITY_SCRIPT } from "@/lib/clarity";
 import { assertContent } from "@/lib/content-check";
 import { PREFS_SCRIPT } from "@/lib/prefs";
 import { personLd, websiteLd } from "@/lib/schema";
@@ -56,6 +58,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <MobileBar />
         <Extras />
         <SmoothScroll />
+        {/* Loads once the page has finished, so it doesn't slow the first view. The id must not be "clarity":
+            browsers expose ids as window properties, and the script would mistake its own tag for Clarity. */}
+        <Script id="ms-clarity" strategy="lazyOnload">
+          {CLARITY_SCRIPT}
+        </Script>
       </body>
     </html>
   );
