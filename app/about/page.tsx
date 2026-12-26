@@ -15,7 +15,8 @@ import { SITE } from "@/lib/site";
 import { TERM_LINES } from "@/lib/terms";
 
 export const metadata: Metadata = pageMeta({
-  title: "About: Freelance Developer and SEO Manager",
+  title: "About Samridhi Chakravarty (Sam), Freelance Developer",
+  absolute: true,
   description:
     "Samridhi Chakravarty is a freelance web developer and SEO manager based in India, working with clients anywhere. AI Product & Support Engineer at Atlass Partners.",
   path: "/about",
@@ -33,15 +34,15 @@ export default function About() {
         eyebrow="About me"
         title={
           <>
-            I turn messy problems into <span className="hl">web products.</span>
+            I&apos;m Samridhi <span className="hl">Chakravarty.</span>
           </>
         }
-        lead={`I'm a freelance web developer and SEO manager based in ${SITE.base}, an AI Product & Support Engineer at Atlass Partners, and I work with clients anywhere in the world.`}
+        lead={`Call me ${SITE.nickname}. I turn messy problems into web products. I'm a freelance web developer and SEO manager based in ${SITE.base}, an AI Product & Support Engineer at Atlass Partners, and I work with clients anywhere.`}
         media={
           <figure className="portrait-mount mx-auto w-full max-w-[22rem]">
             <Image
               src={SITE.photo}
-              alt="Samridhi Chakravarty, freelance web developer, in a white blazer"
+              alt="Samridhi Chakravarty (Sam), freelance web developer, in a white blazer"
               width={1086}
               height={1448}
               preload

@@ -3,8 +3,13 @@
 export const SITE = {
   name: "Samridhi Chakravarty",
   short: "Samridhi",
+  givenName: "Samridhi",
+  familyName: "Chakravarty",
+  nickname: "Sam",
+  // Other spellings people type. Used in the data for search engines and in one About question.
+  alsoWritten: ["Samriddhi Chakravarty", "Samridhi Chakraborty", "Samridhi Chakrabarty", "Samridhi Chakravarthy", "Samridhi Chakravarti"],
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.samridhichakravarty.tech").replace(/\/$/, ""),
-  title: "Freelance Web Developer Worldwide | Samridhi Chakravarty",
+  title: "Samridhi Chakravarty (Sam) | Freelance Web Developer & SEO",
   description:
     "Freelance web developer for clients anywhere: websites, SaaS apps, source-backed blogs and SEO management. Free first call. Request a quote.",
   role: "Freelance web developer & SEO manager",

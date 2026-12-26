@@ -10,7 +10,7 @@ import { faqsFor } from "@/lib/faqs";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Work: SaaS Platform and Real-Time Chat",
+  title: "Work: SaaS Platform and Chat App",
   description: "Projects by Samridhi Chakravarty: an enterprise web platform with calculators and AI drafting, and a real-time chat app with Socket.IO.",
   path: "/work",
 });

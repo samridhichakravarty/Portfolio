@@ -13,7 +13,7 @@ import { pageMeta } from "@/lib/seo";
 import { SITE, mailLink, waLink } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "Contact: Email, WhatsApp, Call or Book",
+  title: "Contact: Email, WhatsApp or a Call",
   description: "Contact Samridhi Chakravarty, freelance web developer and SEO manager, by email, WhatsApp, phone or a free booked call, wherever you are.",
   path: "/contact",
 });

@@ -31,15 +31,15 @@ export const FAQS: Record<string, Faq[]> = {
   ],
 
   "/about": [
+    q("Who is Samridhi Chakravarty?", "That's me: a freelance web developer and SEO manager based in India, working with clients anywhere, and an AI Product & Support Engineer at Atlass Partners."),
+    q("How is your name spelt?", "Samridhi Chakravarty, or Sam for short. People also write it Samriddhi, Chakraborty, Chakrabarty, Chakravarthy or Chakravarti."),
     q("Where are you based?", "In India. I work with clients remotely, wherever they are."),
     q("What are you studying?", "A B.Tech in Computer Science Engineering, specialising in AI and Data Science, at Poornima University (2023 to 2027)."),
     q("Will your studies or job affect my deadline?", "I freelance alongside my role at Atlass Partners and my degree, so we agree a realistic timeline in your quote before you commit."),
     q("Are you a developer or a marketer?", "Both sides of it. I build websites and apps, and I manage SEO and write sourced content, so the person spotting an SEO problem can also fix the code."),
     q("What kind of clients suit you?", "Founders and businesses who want to talk straight to the person doing the work, see progress every week and own what they pay for."),
     q("What makes your way of working different?", "Written quotes, a live preview every week, blog claims linked to their sources and full ownership for you after final payment."),
-    q("Have you worked in a team before?", "Yes. At Atlass Partners I have built features with cross-functional teams, and during my internship at ScaleneWorks I collaborated on web applications."),
     q("Can you explain technical choices in plain language?", "That is part of the job. At Atlass Partners I have turned client requirements into technical plans, and I write your quote and weekly notes in plain words."),
-    q("What are your strongest skills?", "Problem solving, learning fast and collaboration, on top of React, Next.js, Node.js and SEO."),
     q("How can I check your background?", "My LinkedIn and GitHub are linked at the bottom of every page, and the experience and résumé pages list each role."),
   ],
 

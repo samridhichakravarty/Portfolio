@@ -7,5 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${SITE.url}${r.path === "/" ? "" : r.path}`,
     lastModified: r.changed,
     priority: r.priority,
+    // Lists the photograph for image search.
+    images: r.path === "/about" ? [`${SITE.url}${SITE.photo}`] : undefined,
   }));
 }
