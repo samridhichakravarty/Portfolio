@@ -1,0 +1,365 @@
+/* The pink envelope in the corner and the little chat it opens. */
+
+@layer components {
+  .post {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 38;
+  }
+
+  /* ---------- the envelope ---------- */
+
+  .post-env {
+    position: relative;
+    display: block;
+    width: 4.75rem;
+    cursor: pointer;
+    filter: drop-shadow(0 7px 9px rgb(90 10 60 / 0.28));
+    transition:
+      translate 0.3s var(--ease-pop),
+      scale 0.3s var(--ease-pop);
+  }
+
+  .post-env:hover {
+    translate: 0 -4px;
+  }
+
+  .post-env:active {
+    scale: 0.93;
+  }
+
+  .post-env[data-open="false"] {
+    animation: post-wiggle 4.5s ease-in-out infinite;
+  }
+
+  .post-art {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .post-env[data-open="false"] .post-flap,
+  .post-env[data-open="true"] .post-shut,
+  .post-env[data-open="true"] .post-seal {
+    display: none;
+  }
+
+  .post-seal {
+    position: absolute;
+    top: 66%;
+    left: 50%;
+    width: 34%;
+    translate: -50% -50%;
+  }
+
+  .post-dot {
+    position: absolute;
+    top: -0.35rem;
+    right: -0.4rem;
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: var(--color-yellow);
+    color: var(--color-ink);
+    font-size: 0.8rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .post-psst {
+    position: absolute;
+    right: 0.25rem;
+    bottom: calc(100% + 0.75rem);
+    width: max-content;
+    border-radius: 18px 18px 6px 18px;
+    background: #fff;
+    padding: 0.65rem 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow:
+      0 4px 0 #d8cdf3,
+      0 12px 22px rgb(40 10 90 / 0.18);
+    animation: pop-in 0.45s var(--ease-pop) both;
+  }
+
+  /* ---------- the chat ---------- */
+
+  .post-box {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 0.9rem);
+    display: flex;
+    flex-direction: column;
+    width: min(23rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 11rem);
+    overflow: hidden;
+    border-radius: 28px;
+    background: var(--color-bg);
+    box-shadow:
+      0 7px 0 #efc0d9,
+      0 24px 44px rgb(90 10 60 / 0.26);
+    transform-origin: bottom right;
+    animation: post-open 0.4s var(--ease-pop) both;
+  }
+
+  .post-head {
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.65rem;
+    background: linear-gradient(180deg, #ff5fa9, #ff2d8d);
+    padding: 0.85rem 0.8rem;
+    color: #fff;
+  }
+
+  .post-face {
+    width: 3rem;
+    height: 3rem;
+    flex: none;
+    border: 3px solid #fff;
+    border-radius: 50%;
+  }
+
+  .post-head h2 {
+    padding-right: 2.25rem;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  .post-head p {
+    display: inline-block;
+    margin-top: 0.25rem;
+    border-radius: 12px;
+    background: #fff;
+    padding: 0.1rem 0.55rem;
+    color: var(--color-pink-deep);
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  /* in the corner, so the line under the name has the whole width */
+  .post-x {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.22);
+    cursor: pointer;
+  }
+
+  .post-x:hover {
+    background: rgb(255 255 255 / 0.38);
+  }
+
+  .post-body {
+    display: grid;
+    gap: 0.9rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.9rem 0.9rem 1rem;
+  }
+
+  .post-log {
+    display: grid;
+    justify-items: start;
+    gap: 0.6rem;
+  }
+
+  .post-them,
+  .post-me {
+    max-width: 88%;
+    padding: 0.6rem 0.85rem;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    animation: pop-in 0.35s var(--ease-pop) both;
+  }
+
+  .post-them {
+    border-radius: 18px 18px 18px 6px;
+    background: #fff;
+    box-shadow: 0 3px 0 #e6dcf7;
+  }
+
+  .post-me {
+    justify-self: end;
+    border-radius: 18px 18px 6px 18px;
+    background: var(--color-yellow);
+    font-weight: 700;
+    box-shadow: 0 3px 0 #e2c24a;
+  }
+
+  .post-me + .post-them {
+    animation-delay: 0.25s;
+  }
+
+  /* the message as it will arrive, with an airmail edge */
+  .post-letter {
+    justify-self: stretch;
+    border: 5px solid transparent;
+    border-radius: 16px;
+    background:
+      linear-gradient(#fff, #fff) padding-box,
+      repeating-linear-gradient(45deg, #ff2d8d 0 9px, #fff 9px 15px, #4561ff 15px 24px, #fff 24px 30px) border-box;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.93rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    animation: pop-in 0.35s var(--ease-pop) 0.45s both;
+  }
+
+  .post-letter b {
+    display: block;
+    color: var(--color-dim);
+    font-size: 0.75rem;
+  }
+
+  .post-picks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem 0.5rem;
+  }
+
+  .post-picks .chip {
+    min-height: 2.4rem;
+    padding-inline: 0.85rem;
+    font-size: 0.9rem;
+  }
+
+  .post-write {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  /* 16px keeps phones from zooming in when the box is tapped */
+  .post-write .field {
+    min-width: 0;
+    border-radius: 999px;
+    padding: 0.55rem 1rem;
+    font-size: 1rem;
+  }
+
+  .post-send {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #ff5fa9, #ff2d8d);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #b80f62;
+  }
+
+  .post-send:active {
+    translate: 0 3px;
+    box-shadow: 0 1px 0 #b80f62;
+  }
+
+  .post-next {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+  }
+
+  .post-again {
+    color: var(--color-blue-deep);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  @media (max-width: 767px) {
+    /* above the bottom bar */
+    .post {
+      right: 0.75rem;
+      bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
+
+    .post-env {
+      width: 3.9rem;
+    }
+
+    .post-box {
+      position: fixed;
+      right: 0.75rem;
+      bottom: calc(5rem + env(safe-area-inset-bottom));
+      left: 0.75rem;
+      width: auto;
+      max-height: calc(100dvh - 10rem);
+    }
+
+    /* the open chat has its own way out, so the envelope steps aside */
+    .post-env[data-open="true"] {
+      visibility: hidden;
+    }
+  }
+
+  /* the end of the footer leaves the corner free for the envelope and, on wide screens, the glasses */
+  @media (max-width: 767px) {
+    .back-foot:last-child {
+      padding-right: 4.75rem;
+    }
+  }
+
+  @media (min-width: 1101px) and (max-width: 1420px) {
+    .back-foot {
+      padding-right: 3.5rem;
+    }
+  }
+
+  @keyframes post-wiggle {
+    0%,
+    86%,
+    100% {
+      rotate: 0deg;
+    }
+    89% {
+      rotate: -11deg;
+    }
+    92% {
+      rotate: 9deg;
+    }
+    95% {
+      rotate: -5deg;
+    }
+  }
+
+  @keyframes post-open {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.85);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .post,
+    .post * {
+      animation: none;
+      transition: none;
+    }
+  }
+
+  html.calm .post,
+  html.calm .post *,
+  html.calm .post .post-env {
+    animation: none;
+    transition: none;
+  }
+}

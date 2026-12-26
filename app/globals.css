@@ -4,6 +4,7 @@
 @import "./world.css";
 @import "./lands.css";
 @import "./hello.css";
+@import "./postbox.css";
 
 @theme {
   --color-bg: #fff9f1;
@@ -900,7 +901,7 @@
   .peek {
     position: fixed;
     right: -1.6rem;
-    bottom: 0.5rem;
+    bottom: 9.5rem; /* above the envelope and its hello */
     z-index: 30;
     width: 5.5rem;
     rotate: -14deg;

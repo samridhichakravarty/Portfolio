@@ -311,7 +311,7 @@ export const FAQS: Record<string, Faq[]> = {
     q("Can I opt out of the visit recordings?", "Yes. Switch on Global Privacy Control or Do Not Track in your browser, or block clarity.ms with a content blocker. The rest of the site works the same."),
     q("What happens when I tap WhatsApp?", "WhatsApp opens with a message written for you. Its own privacy terms apply once you use it."),
     q("What happens when I book a time?", "A Cal.com calendar opens. Cal.com handles the name, email and time you enter under its own privacy terms."),
-    q("What does the site remember on my device?", "Your sticker book, your display switches and whether you closed the cookie note, kept in your browser's local storage. Clearing site data removes them."),
+    q("What does the site remember on my device?", "Your sticker book, your display switches, whether you closed the cookie note and whether the post box has said hello, kept in your browser's local storage. Clearing site data removes them."),
     q("How can I ask you to delete my messages?", "Email me and ask. I'll delete what you sent unless the law requires me to keep it."),
     q("Do you sell or share personal data?", "I don't sell it. Visit recordings go to Microsoft through Clarity, and Microsoft may use that data for advertising, as its privacy statement explains."),
   ],

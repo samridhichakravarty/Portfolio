@@ -4,6 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import { CookieNote } from "@/components/CookieNote";
 import { Extras } from "@/components/fun/Extras";
+import { PostBox } from "@/components/PostBox";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { JsonLd } from "@/components/site/JsonLd";
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <MobileBar />
         <CookieNote />
+        <PostBox />
         <Extras />
         <SmoothScroll />
         {/* Loads once the page has finished, so it doesn't slow the first view. The id must not be "clarity":

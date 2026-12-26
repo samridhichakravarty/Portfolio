@@ -7,8 +7,9 @@ import { useEffect, useRef } from "react";
 import { Defs, PlaneBack, PlaneFront } from "@/components/world/art";
 import { curveThrough, pathOf, surveyRoad, type Point } from "@/components/world/road";
 import { STEPS } from "@/lib/process";
-import { Envelope, Seal } from "./Envelope";
+import { Envelope } from "./Envelope";
 import { fold } from "./fold";
+import { Seal } from "./Seal";
 import { useScene } from "./useScene";
 
 // Where an element sits inside the map, ignoring any movement it is in the middle of.
