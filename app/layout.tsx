@@ -28,6 +28,7 @@ export const metadata: Metadata = {
   publisher: SITE.name,
   keywords: SITE.keywords,
   category: "technology",
+  verification: { google: SITE.googleVerification },
   formatDetection: { telephone: false },
   robots: {
     index: true,
