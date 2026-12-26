@@ -67,10 +67,9 @@ export function TakeOff() {
                   </span>
                 </span>
               ))}
-            </span>{" "}
-            <span className="ribbon ribbon-name" data-ribbon>
-              <span>Chakravarty, freelance web developer &amp; SEO manager</span>
             </span>
+            {/* not shown, but part of the heading for search engines and screen readers */}
+            <span className="sr-only"> Chakravarty, freelance web developer and SEO manager</span>
           </h1>
         </div>
 
@@ -136,10 +135,6 @@ export function TakeOff() {
           </Link>
         </div>
 
-        <p className="hint" data-hint aria-hidden>
-          <span />
-          Scroll to play
-        </p>
         <a className="skip-intro" data-skip href="#road-h">
           Skip intro
         </a>

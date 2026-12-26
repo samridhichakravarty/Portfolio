@@ -14,58 +14,42 @@ export type Role = {
   forClients: string;
 };
 
+// Jobs and internships, newest first.
 export const ROLES: Role[] = [
   {
-    slug: "freelance",
-    title: "Freelance Developer & SEO Manager",
-    org: "Independent",
-    dates: "1+ year",
-    place: "India and remote",
-    summary: "Websites, SaaS applications, source-backed blogs, AI features and SEO management for clients.",
-    did: [
-      "Build websites and SaaS applications for clients",
-      "Write blog articles from sources, with citations",
-      "Manage SEO, from technical fixes to content and local search",
-      "Add AI features to websites and apps",
-      "Agree terms up front: free first call, 50/50 payment, weekly previews, client ownership",
-    ],
-    skills: ["Next.js", "React", "Node.js", "SEO", "Content research", "AI API integration"],
-    forClients: "This is the role you hire me in. You talk to the person who does the work.",
-  },
-  {
-    slug: "atlass-ai-engineer",
-    title: "AI Engineer",
+    slug: "atlass-ai-product-support-engineer",
+    title: "AI Product & Support Engineer",
     org: "Atlass Partners",
     dates: "Aug 2026 to present",
     place: "India",
-    summary: "Building AI-powered features and integrations into web products.",
-    did: ["Build AI-powered features for web products", "Integrate AI services through their APIs"],
-    skills: ["AI API integration", "JavaScript", "Node.js", "Next.js"],
+    summary: "Building AI features into web products and giving technical support.",
+    did: ["Build AI-powered features for web products", "Integrate AI services through their APIs", "Give technical support across products and clients"],
+    skills: ["AI API integration", "Technical support", "Node.js", "Next.js"],
     forClients: "If you want an AI feature in your product, this is work I already do.",
   },
   {
-    slug: "atlass-forward-deployment-engineer",
-    title: "Forward Deployment Engineer",
+    slug: "atlass-trainee-forward-deployment-engineer",
+    title: "Trainee Forward Deployment Engineer",
     org: "Atlass Partners",
-    dates: "May 2026 to present",
+    dates: "May to July 2026",
     place: "India",
     summary: "Turning client requirements into product features and keeping company websites healthy.",
     did: [
-      "Work with clients to understand requirements and identify technical needs",
-      "Develop features with cross-functional teams",
-      "Maintain and improve company websites: interface, content and functionality",
-      "Give technical support across products and clients, covering development and business needs",
+      "Worked with clients to understand requirements and identify technical needs",
+      "Developed features with cross-functional teams",
+      "Maintained and improved company websites: interface, content and functionality",
+      "Gave technical support across products and clients, covering development and business needs",
     ],
     skills: ["Requirements gathering", "Web development", "Technical support", "Collaboration"],
     forClients: "I'm used to turning a business request into a clear technical plan.",
   },
   {
-    slug: "scaleneworks-web-development-intern",
-    title: "Web Development Intern",
+    slug: "scaleneworks-intern",
+    title: "Intern",
     org: "ScaleneWorks",
-    dates: "May 2025 to July 2025",
-    place: "India",
-    summary: "An eight-week internship building responsive web applications with database integration.",
+    dates: "May to June 2025",
+    place: "Remote",
+    summary: "A two-month internship building responsive web applications with database integration.",
     did: [
       "Built several web applications with HTML, CSS, JavaScript and back-end technologies",
       "Made responsive interfaces and interactions with JavaScript and the DOM",
@@ -75,9 +59,42 @@ export const ROLES: Role[] = [
     skills: ["HTML", "CSS", "JavaScript", "MySQL", "Responsive design"],
     forClients: "The basics done properly: layouts that adapt and data that is stored correctly.",
   },
+  {
+    slug: "hranker-web-content-writer",
+    title: "Web Content Writer",
+    org: "HRanker",
+    dates: "Apr 2024 to Sep 2025",
+    place: "Remote",
+    summary: "An internship of a year and a half writing web content.",
+    did: ["Wrote web content for HRanker as a remote intern", "Kept at it for a year and a half, alongside my degree"],
+    skills: ["Web content writing", "Remote work"],
+    forClients: "A website needs words as well as code, and writing for the web is work I have done before.",
+  },
 ];
 
-export const roleBySlug = (slug: string) => ROLES.find((r) => r.slug === slug);
+// Freelance work is described on its own, and no client is ever named.
+export const FREELANCE: Role = {
+  slug: "freelance",
+  title: "Freelance Developer & SEO Manager",
+  org: "Independent",
+  dates: "1+ year",
+  place: "India and remote",
+  summary: "Websites, SaaS applications, source-backed blogs, AI features and SEO management for clients.",
+  did: [
+    "Build websites and SaaS applications for clients",
+    "Write blog articles from sources, with citations",
+    "Manage SEO, from technical fixes to content and local search",
+    "Add AI features to websites and apps",
+    "Agree terms up front: free first call, 50/50 payment, weekly previews, client ownership",
+  ],
+  skills: ["Next.js", "React", "Node.js", "SEO", "Content research", "AI API integration"],
+  forClients: "This is the work you hire me for. You talk to the person who does it.",
+};
+
+// Every entry that has a page of its own under /experience.
+export const ROLE_PAGES = [...ROLES, FREELANCE];
+
+export const roleBySlug = (slug: string) => ROLE_PAGES.find((r) => r.slug === slug);
 
 export const EDUCATION = [
   {

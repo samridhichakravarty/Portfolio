@@ -4,8 +4,8 @@ The portfolio of a freelance web developer and SEO manager in India, working wit
 
 ## What is in it
 
-- **Home:** one continuous world that plays as you scroll. Two opening films, a paper-plane flight, a balloon jump, then a road the character walks past how it works, websites, tools, the blog shelf and a question tree.
-- **Pages:** about, experience (one page per role), services (five), work (one page per project), blog, quote, contact, process, skills, résumé, privacy, cities, and one page for each of 8 countries and 50 cities.
+- **Home:** one continuous world that plays as you scroll. Two opening films, a paper-plane flight and a balloon jump, then a road the character walks past five lands (a websites house, a gadget factory, a giant book, a robot garden and an SEO mountain), the reading room, work street, the climb through each job, freelance work, a toolbox, a question tree and a post office.
+- **Pages:** about, experience (one page per job, plus one for freelance work), services (five), work (one page per project), blog, quote, contact, process, skills, résumé, privacy, cities, and one page for each of 8 countries and 50 cities.
 - **Reading:** every post lists its sources and cites them beside the sentence. The blog page has topic filters and search, and new posts appear on their own.
 - **Quote and booking:** visitors build a brief and send it on WhatsApp or email, call, copy it, or book a time on Cal.com. There is no server and nothing they type is stored.
 - **Small things:** a sticker book, a sparkle trail, and "rose tinted" and "calm" switches.
@@ -50,9 +50,8 @@ The build stops if a page is missing its FAQs, a question is repeated, a blog po
 | Payment, ownership and other terms, timing choices | `lib/terms.ts` |
 | Process steps | `lib/process.ts` |
 | FAQs for every page except blog posts and place pages | `lib/faqs/index.ts` |
-| Brands you have worked with | `lib/brands.ts` |
 | Country and city pages, and their sources | `lib/places/` |
-| Home page scenes and their layout | `components/world/`, `app/world.css` |
+| Home page scenes and their layout | `components/world/`, `app/world.css`, `app/lands.css` |
 
 The phone number is used only inside call and WhatsApp links and is never printed as page text.
 

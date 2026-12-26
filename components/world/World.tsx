@@ -1,7 +1,9 @@
 import { Actor, Sprite } from "./Actor";
 import { Defs } from "./art";
-import { NextStop, QuestionTree, ReadingRoom, RoadScene, Toolbox, WebsitesLand } from "./Land";
+import { QuestionTree, ReadingRoom, RoadScene, Toolbox, WebsitesLand } from "./Land";
+import { ClimbLand, FreelanceCamp, PostOffice, WorkStreet } from "./LifeLands";
 import { ART } from "./manifest";
+import { BookLand, FactoryLand, GardenLand, SummitLand } from "./ServiceLands";
 import { TakeOff } from "./TakeOff";
 import { WorldMotion } from "./WorldMotion";
 
@@ -19,10 +21,17 @@ export function World() {
         </svg>
         <RoadScene />
         <WebsitesLand />
-        <Toolbox />
+        <FactoryLand />
+        <BookLand />
         <ReadingRoom />
+        <GardenLand />
+        <SummitLand />
+        <WorkStreet />
+        <ClimbLand />
+        <FreelanceCamp />
+        <Toolbox />
         <QuestionTree />
-        <NextStop />
+        <PostOffice />
         <div className="traveller" data-traveller aria-hidden>
           <span className="flip" data-flip>
             <Actor pose="walk" />

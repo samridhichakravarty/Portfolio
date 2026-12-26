@@ -17,7 +17,7 @@ import { TERM_LINES } from "@/lib/terms";
 export const metadata: Metadata = pageMeta({
   title: "About: Freelance Developer and SEO Manager",
   description:
-    "Samridhi Chakravarty is a freelance web developer and SEO manager based in India, working with clients anywhere. AI Engineer at Atlass Partners.",
+    "Samridhi Chakravarty is a freelance web developer and SEO manager based in India, working with clients anywhere. AI Product & Support Engineer at Atlass Partners.",
   path: "/about",
 });
 
@@ -36,7 +36,7 @@ export default function About() {
             I turn messy problems into <span className="hl">web products.</span>
           </>
         }
-        lead={`I'm a freelance web developer and SEO manager based in ${SITE.base}, an AI Engineer and Forward Deployment Engineer at Atlass Partners, and I work with clients anywhere in the world.`}
+        lead={`I'm a freelance web developer and SEO manager based in ${SITE.base}, an AI Product & Support Engineer at Atlass Partners, and I work with clients anywhere in the world.`}
         media={
           <figure className="portrait-mount mx-auto w-full max-w-[22rem]">
             <Image
@@ -68,9 +68,9 @@ export default function About() {
           <div className="prose">
             <p>I like taking one problem from the first conversation all the way to the search results, and that is what I do for the people who hire me.</p>
             <p>
-              In 2025 I spent eight weeks at ScaleneWorks building web applications and wiring them to MySQL databases. Since May 2026 I&apos;ve worked at Atlass
-              Partners, where I sit between clients and the product: I learn what they need, build features, look after company websites and give technical support.
-              Since August 2026 I also work there as an AI Engineer, adding AI features to web products.
+              I started by writing web content at HRanker, from April 2024 to September 2025, and in 2025 I spent two months at ScaleneWorks building web applications
+              and wiring them to MySQL databases. In May 2026 I joined Atlass Partners as a trainee Forward Deployment Engineer, working out what clients need,
+              building features and looking after company websites. Since August 2026 I&apos;ve been an AI Product &amp; Support Engineer there.
             </p>
             <p>
               As a freelancer, for more than a year, I&apos;ve been building websites and SaaS applications, writing blog articles from sources you can open and

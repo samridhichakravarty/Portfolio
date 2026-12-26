@@ -26,7 +26,7 @@ export default function Privacy() {
       <section className="section !pt-14">
         <div className="wrap">
           <div className="prose">
-            <h2 className="!mt-0">The quote builder and the try-me preview</h2>
+            <h2 className="!mt-0">The quote builder</h2>
             <p>
               Everything you choose or type stays in your browser. It is not sent to a server or saved. When you press WhatsApp or email, your own app opens with the
               message written, and nothing leaves your device until you send it.

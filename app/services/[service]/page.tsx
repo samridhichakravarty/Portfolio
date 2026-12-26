@@ -70,7 +70,7 @@ export default async function ServicePage({ params }: Props) {
             <ul className="mt-8 grid gap-3 sm:grid-cols-2">
               {service.deliverables.map((d) => (
                 <li key={d} className="card rise flex gap-3 p-5">
-                  <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 border-ink bg-pink">
+                  <span className="tick mt-0.5">
                     <Check />
                   </span>
                   <span>{d}</span>

@@ -1,8 +1,8 @@
 @import "tailwindcss";
 @import "lenis/dist/lenis.css";
 @import "./transition-shape.css";
-@import "./magazine.css";
 @import "./world.css";
+@import "./lands.css";
 
 @theme {
   --color-bg: #fff9f1;
@@ -41,8 +41,6 @@
 
   body {
     color: var(--color-text);
-    background-image: radial-gradient(rgba(24, 24, 24, 0.07) 1px, transparent 1.4px);
-    background-size: 22px 22px;
     font-family: var(--font-sans);
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
@@ -93,15 +91,63 @@
     padding-block: clamp(4.5rem, 9vw, 8rem);
   }
 
+  /* page headers are skies: a colour, a sun, and clouds rising from the page below */
   .band {
-    border-block: 2px solid var(--color-ink);
+    isolation: isolate;
+    overflow: clip;
   }
 
-  /* each page sits on the same dotted paper, so a page change has something solid to reveal */
+  .band::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 5.5rem;
+    right: 4%;
+    width: clamp(64px, 8vw, 108px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 36% 32%, #fffdf0, #ffe166 58%, #ffc400);
+    box-shadow: 0 0 60px 20px rgb(255 230 109 / 0.5);
+  }
+
+  .band::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    right: 0;
+    bottom: -2px;
+    left: 0;
+    height: 4.5rem;
+    background:
+      radial-gradient(7rem 3.8rem at 3% 100%, #fff9f1 68%, #fff9f100 70%),
+      radial-gradient(5rem 2.8rem at 13% 100%, #fff9f1 68%, #fff9f100 70%),
+      radial-gradient(10rem 3.4rem at 29% 106%, #fff9f1 68%, #fff9f100 70%),
+      radial-gradient(6rem 2.6rem at 46% 104%, #fff9f1 68%, #fff9f100 70%),
+      radial-gradient(9rem 4.4rem at 62% 106%, #fff9f1 68%, #fff9f100 70%),
+      radial-gradient(5rem 3rem at 77% 100%, #fff9f1 68%, #fff9f100 70%),
+      radial-gradient(11rem 3.8rem at 95% 106%, #fff9f1 68%, #fff9f100 70%),
+      linear-gradient(#fff9f100 80%, #fff9f1 96%);
+  }
+
+  .tone-sky {
+    background: linear-gradient(180deg, #8fc7ff 0%, #dbeeff 100%);
+  }
+
+  .tone-blush {
+    background: linear-gradient(180deg, #ffc2de 0%, #ffedf5 100%);
+  }
+
+  .tone-butter {
+    background: linear-gradient(180deg, #ffe680 0%, #fff8d2 100%);
+  }
+
+  .tone-lilac {
+    background: linear-gradient(180deg, #d3beff 0%, #f2ebff 100%);
+  }
+
+  /* each page fades from cream to lilac, where the footer's sky picks it up */
   .paper {
-    background-color: var(--color-bg);
-    background-image: radial-gradient(rgba(24, 24, 24, 0.07) 1px, transparent 1.4px);
-    background-size: 22px 22px;
+    background: linear-gradient(180deg, #fff9f1 0%, #fff1f7 40%, #f3edff 100%);
   }
 
   /* ---------- type ---------- */
@@ -124,32 +170,20 @@
     letter-spacing: -0.005em;
   }
 
-  /* two-colour headlines */
-  .hl {
-    color: var(--color-blue);
-  }
-
+  /* two-colour headlines: the second colour stands up like the name in the sky */
+  .hl,
   .hl-pink {
     color: var(--color-pink);
+    text-shadow: 0 0.05em 0 var(--color-pink-deep);
   }
 
-  /* a little sticker tag above headings */
+  /* the small line above a heading, as on the lands */
   .eyebrow {
-    display: inline-flex;
     width: fit-content;
-    align-items: center;
-    gap: 0.45rem;
-    border: 2px solid var(--color-ink);
-    border-radius: 999px;
-    background: var(--color-yellow);
-    padding: 0.25rem 0.85rem;
-    color: var(--color-ink);
-    font-family: var(--font-display);
-    font-size: 0.9rem;
-    font-weight: 700;
+    color: var(--color-pink-deep);
+    font-size: 1.02rem;
+    font-weight: 800;
     line-height: 1.35;
-    box-shadow: 3px 3px 0 var(--color-ink);
-    rotate: -2deg;
   }
 
   .lead {
@@ -158,60 +192,66 @@
     color: var(--color-muted);
   }
 
-  /* ---------- controls ---------- */
+  /* ---------- controls: toys with a thick edge that really go down ---------- */
 
   .btn {
+    --edge: #cfc4e6;
     position: relative;
     display: inline-flex;
     min-height: 3.1rem;
     align-items: center;
     justify-content: center;
     gap: 0.55rem;
-    border: 2px solid var(--color-ink);
+    border: 0;
     border-radius: 999px;
-    padding: 0.65rem 1.35rem;
+    padding: 0.65rem 1.4rem;
     background: var(--color-surface);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-weight: 700;
+    font-size: 1.17rem;
+    font-weight: 800;
     line-height: 1.2;
     white-space: nowrap;
     cursor: pointer;
-    box-shadow: 4px 4px 0 var(--color-ink);
+    box-shadow:
+      0 6px 0 var(--edge),
+      0 14px 22px rgb(40 10 90 / 0.14);
     transition:
-      transform 0.3s var(--ease-pop),
-      box-shadow 0.25s var(--ease-soft),
+      translate 0.2s var(--ease-pop),
+      box-shadow 0.2s var(--ease-pop),
       background-color 0.2s;
   }
 
   .btn:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0 var(--color-ink);
+    translate: 0 -3px;
+    box-shadow:
+      0 9px 0 var(--edge),
+      0 18px 26px rgb(40 10 90 / 0.16);
   }
 
   .btn:active {
-    transform: translate(3px, 3px);
-    box-shadow: 1px 1px 0 var(--color-ink);
+    translate: 0 5px;
+    box-shadow: 0 1px 0 var(--edge);
   }
 
   .btn-pink {
-    background: var(--color-pink);
-  }
-
-  .btn-pink:hover {
-    background: #ff4c9e;
+    --edge: #b80f62;
+    background: linear-gradient(180deg, #ff5fa9, #ff2d8d);
+    color: #fff;
   }
 
   .btn-line:hover {
-    background: var(--color-yellow);
+    background: #fff7c2;
   }
 
   .btn-yellow {
-    background: var(--color-yellow);
+    --edge: #dcab1c;
+    background: linear-gradient(180deg, #fff29d, #ffdd4d);
   }
 
   .btn-blue {
-    background: var(--color-blue);
+    --edge: #253fc7;
+    background: linear-gradient(180deg, #6e83ff, #4561ff);
     color: #fff;
   }
 
@@ -220,16 +260,19 @@
     min-height: 2.5rem;
     align-items: center;
     gap: 0.45rem;
-    border: 1.5px solid var(--color-ink);
+    border: 0;
     border-radius: 999px;
-    padding: 0.35rem 0.95rem;
+    padding: 0.35rem 1rem;
     background: var(--color-surface);
     color: var(--color-ink);
-    font-size: 0.92rem;
-    font-weight: 500;
+    font-size: 0.95rem;
+    font-weight: 700;
     line-height: 1.3;
+    box-shadow:
+      0 3px 0 #d3c8ef,
+      0 6px 14px rgb(40 10 90 / 0.08);
     transition:
-      transform 0.3s var(--ease-pop),
+      translate 0.25s var(--ease-pop),
       box-shadow 0.2s,
       background-color 0.2s;
   }
@@ -241,16 +284,16 @@
 
   button.chip:hover,
   a.chip:hover {
-    background: var(--color-yellow);
-    box-shadow: 2px 2px 0 var(--color-ink);
-    transform: translateY(-2px) rotate(-1deg);
+    translate: 0 -2px;
+    background: #fff7c2;
+    box-shadow: 0 5px 0 #e2c24a;
   }
 
   .chip[aria-pressed="true"],
   button.chip[aria-pressed="true"]:hover {
-    background: var(--color-pink);
-    font-weight: 700;
-    box-shadow: 2px 2px 0 var(--color-ink);
+    background: linear-gradient(180deg, #ff5fa9, #ff2d8d);
+    color: #fff;
+    box-shadow: 0 3px 0 #b80f62;
   }
 
   .link {
@@ -269,10 +312,10 @@
 
   .field {
     width: 100%;
-    border: 2px solid var(--color-ink);
-    border-radius: 16px;
+    border: 2px solid #d3c8ef;
+    border-radius: 18px;
     background: var(--color-surface);
-    padding: 0.75rem 1rem;
+    padding: 0.75rem 1.1rem;
     color: var(--color-ink);
   }
 
@@ -281,52 +324,170 @@
   }
 
   .field:focus {
-    box-shadow: 3px 3px 0 var(--color-blue);
+    border-color: var(--color-blue);
+    box-shadow: 0 4px 0 rgb(69 97 255 / 0.3);
     outline: none;
   }
 
-  /* ---------- surfaces ---------- */
+  /* ---------- surfaces: clay tiles, frames and painted signs ---------- */
 
   .card {
-    border: 2px solid var(--color-ink);
-    border-radius: 24px;
+    --edge: #d8cdf3;
+    border-radius: 34px 26px 38px 28px;
     background: var(--color-surface);
-    box-shadow: 6px 6px 0 var(--color-ink);
+    box-shadow:
+      0 8px 0 var(--edge),
+      0 22px 34px rgb(40 10 90 / 0.1);
+  }
+
+  .card[class*="bg-blush"] {
+    --edge: #f3b3d0;
+  }
+
+  .card[class*="bg-sky"] {
+    --edge: #b7cdf4;
+  }
+
+  .card[class*="bg-butter"] {
+    --edge: #ecd15f;
+  }
+
+  .card[class*="bg-lilac"] {
+    --edge: #c6b0f2;
+  }
+
+  /* tiles in a list sit a little askew, like toys on a table */
+  li.card:nth-child(odd),
+  li:nth-child(odd) > .card {
+    rotate: -0.7deg;
+  }
+
+  li.card:nth-child(even),
+  li:nth-child(even) > .card {
+    rotate: 0.7deg;
   }
 
   .card-lift {
     transition:
-      transform 0.35s var(--ease-pop),
+      translate 0.35s var(--ease-pop),
+      rotate 0.35s var(--ease-pop),
       box-shadow 0.3s var(--ease-soft);
   }
 
-  .card-lift:hover {
-    transform: translate(-3px, -3px);
-    box-shadow: 9px 9px 0 var(--color-ink);
+  .card-lift:hover,
+  li:nth-child(n) > .card-lift:hover {
+    translate: 0 -6px;
+    rotate: 0deg;
+    box-shadow:
+      0 14px 0 var(--edge),
+      0 30px 40px rgb(40 10 90 / 0.14);
   }
 
-  /* a framed picture with a pink shadow */
+  /* a thick white frame, for pictures and for the big panels */
   .rim {
-    border: 2px solid var(--color-ink);
+    border: 10px solid #fff;
     background: var(--color-surface);
-    box-shadow: 8px 8px 0 var(--color-pink);
+    box-shadow:
+      0 9px 0 #cdbff3,
+      0 26px 44px rgb(40 10 90 / 0.14);
   }
 
   /* a formal white mount for the real photograph */
   .portrait-mount {
-    border: 2px solid var(--color-ink);
-    border-radius: 22px;
+    border-radius: 36px;
     background: #fff;
     padding: 12px;
-    box-shadow: 10px 12px 0 var(--color-blush);
+    box-shadow:
+      0 9px 0 #f3b3d0,
+      0 22px 36px rgb(40 10 90 / 0.14);
   }
 
   .sticky-note {
-    border: 2px solid var(--color-ink);
-    border-radius: 8px 22px 8px 22px;
-    background: var(--color-butter);
-    box-shadow: 5px 5px 0 var(--color-ink);
-    rotate: 1deg;
+    border-radius: 44px 20px 50px 24px / 26px 46px 22px 42px;
+    background: linear-gradient(180deg, #fff29d, #ffdd4d);
+    box-shadow:
+      0 9px 0 #dcab1c,
+      0 22px 28px rgb(40 10 90 / 0.14);
+    rotate: -2deg;
+  }
+
+  /* numbered balls and ticks */
+  .ball {
+    --edge: #b80f62;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #ff6cb2, #ff2d8d);
+    color: #fff;
+    font-family: var(--font-display);
+    box-shadow: 0 5px 0 var(--edge);
+  }
+
+  .ball-blue {
+    --edge: #253fc7;
+    background: linear-gradient(180deg, #7a8dff, #4561ff);
+  }
+
+  .ball-lemon {
+    --edge: #c99a10;
+    background: linear-gradient(180deg, #fff29d, #ffd438);
+    color: var(--color-ink);
+  }
+
+  .ball-lilac {
+    --edge: #6f3fd1;
+    background: linear-gradient(180deg, #c3a2ff, #9d6bff);
+  }
+
+  .tick {
+    display: grid;
+    width: 1.9rem;
+    height: 1.9rem;
+    flex: none;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #ff6cb2, #ff2d8d);
+    color: #fff;
+    box-shadow: 0 3px 0 #b80f62;
+  }
+
+  /* the work history, as the same road that runs through the home page */
+  .trail {
+    position: relative;
+    margin-left: 0.25rem;
+    padding-left: 4.5rem;
+  }
+
+  .trail::before {
+    content: "";
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.6rem;
+    width: 1.7rem;
+    border-radius: 999px;
+    background: #8291ff;
+    box-shadow: 0 0 0 5px #fff;
+  }
+
+  .trail::after {
+    content: "";
+    position: absolute;
+    top: 1.5rem;
+    bottom: 1.5rem;
+    left: calc(1.45rem - 2px);
+    width: 4px;
+    background: repeating-linear-gradient(#fff 0 14px, transparent 14px 30px);
+  }
+
+  .trail-stop {
+    position: absolute;
+    z-index: 1;
+    top: 1.7rem;
+    left: -4.55rem;
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.3rem;
   }
 
   /* ---------- scroll reveals (no JavaScript, content is never hidden without support) ---------- */
@@ -419,22 +580,42 @@
 
   /* ---------- FAQ ---------- */
 
+  /* questions and answers as a chat: bubbles that take turns */
   .faq {
     display: grid;
-    gap: 0.9rem;
+    gap: 1.15rem;
   }
 
   .faq details {
+    --edge: #d8cdf3;
     interpolate-size: allow-keywords;
-    border: 2px solid var(--color-ink);
-    border-radius: 18px;
+    border-radius: 30px 30px 30px 8px;
     background: var(--color-surface);
-    box-shadow: 4px 4px 0 var(--color-ink);
-    transition: box-shadow 0.3s;
+    box-shadow:
+      0 6px 0 var(--edge),
+      0 16px 26px rgb(40 10 90 / 0.08);
+    transition:
+      box-shadow 0.3s,
+      background-color 0.3s;
+  }
+
+  .faq li:nth-child(even) details {
+    border-radius: 30px 30px 8px 30px;
+  }
+
+  @media (min-width: 768px) {
+    .faq li:nth-child(odd) {
+      margin-right: 2rem;
+    }
+
+    .faq li:nth-child(even) {
+      margin-left: 2rem;
+    }
   }
 
   .faq details[open] {
-    box-shadow: 4px 4px 0 var(--color-pink);
+    --edge: #f3a7cb;
+    background: #fff0f7;
   }
 
   .faq summary {
@@ -442,7 +623,7 @@
     grid-template-columns: 1fr 2.1rem;
     align-items: center;
     gap: 1rem;
-    padding: 1rem 1.15rem 1rem 1.3rem;
+    padding: 1rem 1.15rem 1rem 1.4rem;
     cursor: pointer;
     list-style: none;
   }
@@ -461,12 +642,10 @@
     position: relative;
     width: 2.1rem;
     height: 2.1rem;
-    border: 2px solid var(--color-ink);
     border-radius: 999px;
-    background: var(--color-yellow);
-    transition:
-      transform 0.45s var(--ease-pop),
-      background-color 0.25s;
+    background: linear-gradient(180deg, #ff6cb2, #ff2d8d);
+    box-shadow: 0 3px 0 #b80f62;
+    transition: transform 0.45s var(--ease-pop);
   }
 
   .faq .plus::before,
@@ -475,10 +654,10 @@
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 0.8rem;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--color-ink);
+    width: 0.85rem;
+    height: 3px;
+    border-radius: 3px;
+    background: #fff;
     translate: -50% -50%;
   }
 
@@ -488,8 +667,8 @@
   }
 
   .faq details[open] .plus {
-    background: var(--color-pink);
     transform: rotate(180deg);
+    box-shadow: 0 -3px 0 #b80f62;
   }
 
   .faq details[open] .plus::after {
@@ -575,11 +754,10 @@
   }
 
   .prose .note {
-    border: 2px solid var(--color-ink);
-    border-radius: 16px;
+    border-radius: 28px 28px 28px 8px;
     background: var(--color-blush);
-    box-shadow: 4px 4px 0 var(--color-ink);
-    padding: 1rem 1.25rem;
+    box-shadow: 0 6px 0 #f5b3d1;
+    padding: 1.1rem 1.35rem;
   }
 
   .source-list li {
@@ -600,37 +778,6 @@
       radial-gradient(44% 26% at 90% 96%, #fff 0%, rgba(255, 255, 255, 0.85) 35%, transparent 72%),
       radial-gradient(22% 12% at 66% 16%, rgba(255, 255, 255, 0.6), transparent 72%),
       linear-gradient(180deg, #5697f1 0%, #86b5f7 46%, #c6ddff 100%);
-  }
-
-  .ticker {
-    position: relative;
-    z-index: 2;
-    background: var(--color-ink);
-    color: var(--color-yellow);
-    overflow: clip;
-  }
-
-  .ticker-track {
-    display: flex;
-    width: max-content;
-    animation: ticker 30s linear infinite;
-  }
-
-  .ticker-track span {
-    padding: 0.7rem 0.6em 0.55rem;
-    font-family: var(--font-display);
-    font-size: clamp(1.35rem, 2.8vw, 2.4rem);
-    white-space: nowrap;
-  }
-
-  .ticker-track b {
-    color: var(--color-pink);
-  }
-
-  @keyframes ticker {
-    to {
-      transform: translateX(-50%);
-    }
   }
 
   /* ---------- stickers and other small things ---------- */
@@ -694,14 +841,14 @@
     translate: -50% 0;
     width: max-content;
     max-width: calc(100% - 2rem);
-    border: 2px solid var(--color-ink);
     border-radius: 999px;
-    background: var(--color-yellow);
-    padding: 0.6rem 1.1rem;
+    background: linear-gradient(180deg, #fff29d, #ffdd4d);
+    padding: 0.6rem 1.2rem;
     font-family: var(--font-display);
-    font-weight: 700;
     text-align: center;
-    box-shadow: 4px 4px 0 var(--color-ink);
+    box-shadow:
+      0 6px 0 #dcab1c,
+      0 14px 22px rgb(40 10 90 / 0.18);
     animation: pop-in 0.45s var(--ease-pop) both;
   }
 
@@ -766,7 +913,6 @@
   }
 
   html.calm .float,
-  html.calm .ticker-track,
   html.calm .rise,
   html.calm .focus-in,
   html.calm .demo-pop,
@@ -778,30 +924,9 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .float,
-    .ticker-track {
+    .float {
       animation: none;
     }
-  }
-
-  /* ---------- try-me preview ---------- */
-
-  .phone {
-    width: min(290px, 100%);
-    margin-inline: auto;
-    border: 3px solid var(--color-ink);
-    border-radius: 42px;
-    background: var(--color-ink);
-    padding: 9px;
-    box-shadow: 10px 10px 0 var(--color-blue);
-  }
-
-  .phone-screen {
-    position: relative;
-    height: 540px;
-    border-radius: 32px;
-    background: #fff;
-    overflow: clip;
   }
 
   /* ---------- booking window ---------- */
@@ -813,6 +938,7 @@
     max-height: none;
     margin: auto;
     border: 0;
+    border-radius: 32px;
     background: var(--color-surface);
     padding: 0;
     overflow: clip;
@@ -957,11 +1083,11 @@
     left: 1rem;
     top: -5rem;
     z-index: 200;
-    border: 2px solid var(--color-ink);
     border-radius: 999px;
     background: var(--color-yellow);
     padding: 0.55rem 1rem;
     font-weight: 700;
+    box-shadow: 0 4px 0 #dcab1c;
   }
 
   .skip-link:focus {

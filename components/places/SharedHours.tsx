@@ -45,7 +45,7 @@ function Bar({ label, spans, tone }: { label: string; spans: number[][]; tone: s
   return (
     <div>
       <p className="mb-1.5 text-sm font-bold">{label}</p>
-      <div className="relative h-8 overflow-clip rounded-full border-2 border-ink bg-surface">
+      <div className="relative h-8 overflow-clip rounded-full bg-surface shadow-[inset_0_3px_0_rgb(40_10_90_/_0.1),0_4px_0_#d8cdf3]">
         {spans.map(([a, b]) => (
           <span key={a} className={`absolute inset-y-0 ${tone}`} style={{ left: `${(a / DAY) * 100}%`, width: `${((b - a) / DAY) * 100}%` }} />
         ))}

@@ -6,12 +6,12 @@ import { Faq } from "@/components/Faq";
 import { PageTransition } from "@/components/site/PageTransition";
 import { Check } from "@/components/ui/Icons";
 import { PageHero } from "@/components/ui/PageHero";
-import { ROLES, roleBySlug } from "@/lib/data";
+import { ROLE_PAGES, roleBySlug } from "@/lib/data";
 import { faqsFor } from "@/lib/faqs";
 import { pageMeta } from "@/lib/seo";
 
 export const dynamicParams = false;
-export const generateStaticParams = () => ROLES.map((r) => ({ role: r.slug }));
+export const generateStaticParams = () => ROLE_PAGES.map((r) => ({ role: r.slug }));
 
 type Props = { params: Promise<{ role: string }> };
 
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function RolePage({ params }: Props) {
   const role = roleBySlug((await params).role);
   if (!role) notFound();
-  const others = ROLES.filter((r) => r.slug !== role.slug);
+  const others = ROLE_PAGES.filter((r) => r.slug !== role.slug);
 
   return (
     <PageTransition>
@@ -57,7 +57,7 @@ export default async function RolePage({ params }: Props) {
             <ul className="mt-8 space-y-4">
               {role.did.map((d) => (
                 <li key={d} className="card rise flex gap-4 p-5 md:p-6">
-                  <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 border-ink bg-pink">
+                  <span className="tick mt-0.5">
                     <Check />
                   </span>
                   <span className="text-lg">{d}</span>
@@ -79,8 +79,8 @@ export default async function RolePage({ params }: Props) {
 
       <nav aria-label="Other roles" className="section !pt-0">
         <div className="wrap">
-          <h2 className="eyebrow">Other roles</h2>
-          <ul className="mt-6 grid gap-6 md:grid-cols-3">
+          <h2 className="eyebrow">More of my experience</h2>
+          <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {others.map((r) => (
               <li key={r.slug}>
                 <Link href={`/experience/${r.slug}`} className="card card-lift block h-full p-5">

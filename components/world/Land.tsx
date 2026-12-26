@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Book } from "@/components/blog/Book";
-import { BookCall } from "@/components/BookCall";
 import { stripCitations } from "@/components/Faq";
 import { JsonLd } from "@/components/site/JsonLd";
 import { Sticker } from "@/components/fun/Sticker";
@@ -12,8 +11,9 @@ import { faqsFor } from "@/lib/faqs";
 import { faqLd } from "@/lib/schema";
 import { SERVICES } from "@/lib/services";
 import { TERMS } from "@/lib/terms";
-import { BalloonArch, Cloud, Flower, Hills, HotAirBalloon, House, Tree } from "./art";
+import { BalloonArch, Hills, Tree } from "./art";
 import { ART } from "./manifest";
+import { Floater, Flowers, Way } from "./parts";
 
 /*
   Everything below the clouds. The road is drawn through the points marked data-way,
@@ -22,28 +22,10 @@ import { ART } from "./manifest";
 
 const web = SERVICES.find((s) => s.slug === "websites")!;
 
-const Way = ({ at }: { at: string }) => <i data-way className={`way ${at}`} aria-hidden />;
-
-const PETALS = ["#ff5ca8", "#8593ff", "#b98cff"];
-
-// Small flowers that pop up beside the road as it arrives.
-const Flowers = ({ count }: { count: number }) => (
-  <>
-    {Array.from({ length: count }, (_, i) => (
-      <span key={i} className={`flower fl${i}`} data-pop aria-hidden>
-        <Flower colour={PETALS[i % PETALS.length]} />
-      </span>
-    ))}
-  </>
-);
-
-// A hot-air balloon that rises as you scroll past it.
-const Floater = ({ at, body, stripe }: { at: string; body: string; stripe: string }) => (
-  <span className={`floater ${at}`} data-float aria-hidden>
-    <span>
-      <HotAirBalloon body={body} stripe={stripe} />
-    </span>
-  </span>
+const FrontDoor = () => (
+  <Link href="/services/websites" className="door">
+    <span>Step inside</span>
+  </Link>
 );
 
 function Plank({ at, tone, children }: { at: string; tone: "lemon" | "pink" | "lilac"; children: React.ReactNode }) {
@@ -101,7 +83,7 @@ export function RoadScene() {
 
 export function WebsitesLand() {
   return (
-    <section className="scene web-land" data-scene aria-labelledby="web-h">
+    <section className="scene web-land" data-scene aria-labelledby="web-h" id="websites-land">
       <div className="edge" aria-hidden>
         <Hills back="#c9e6ff" front="#e2f2ff" />
       </div>
@@ -117,20 +99,15 @@ export function WebsitesLand() {
       </p>
       <Way at="wl1" />
 
-      <div className="house" data-house>
-        {ART.house ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img className="house-art" src={ART.house.src} width={ART.house.w} height={ART.house.h} alt="" loading="lazy" />
-        ) : (
-          <House />
-        )}
-        <div className={ART.house ? "screen drive-in" : "screen in-house"}>
-          <video data-screen src="/media/pages/work.mp4" poster="/media/pages/work-start.webp" muted loop playsInline preload="none" aria-label="A browser window bursting into charts and messages" />
+      {ART.house && (
+        <div className="house" data-house>
+          <div className="facade">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="house-art" src={ART.house.src} width={ART.house.w} height={ART.house.h} alt="" loading="lazy" />
+            <FrontDoor />
+          </div>
         </div>
-        <Link href="/services/websites" className="door">
-          <span>Step inside</span>
-        </Link>
-      </div>
+      )}
 
       <ul className="flags">
         {web.deliverables.map((item, i) => (
@@ -243,7 +220,7 @@ export function ReadingRoom() {
 export function QuestionTree() {
   const items = faqsFor("/");
   return (
-    <section className="scene ask-tree" data-scene aria-labelledby="ask-h">
+    <section className="scene ask-tree" data-scene aria-labelledby="ask-h" id="questions">
       <Way at="qt0" />
       <div className="read-head" data-pop>
         <h2 id="ask-h" className="ribbon ribbon-blue">
@@ -271,32 +248,6 @@ export function QuestionTree() {
       <Way at="qt2" />
       <Flowers count={4} />
       <JsonLd data={faqLd(stripCitations(items))} />
-    </section>
-  );
-}
-
-export function NextStop() {
-  return (
-    <section className="scene next-stop" data-scene aria-label="Next stop">
-      <Way at="ns0" />
-      <Link href="/services/saas" className="next-sign" data-pop>
-        <small>Next stop</small>
-        <span>The gadget factory</span>
-        <b>SaaS applications</b>
-      </Link>
-      <div className="next-go" data-pop>
-        <Link href="/contact" className="toy toy-lemon">
-          Say hello
-        </Link>
-        <BookCall className="toy toy-pink" label="Book a free call" />
-      </div>
-      <Way at="ns1" />
-      <Floater at="h3" body="#b98cff" stripe="url(#g-pink)" />
-      <div className="bank" aria-hidden>
-        <Cloud className="c1" />
-        <Cloud className="c2" />
-        <Cloud className="c3" />
-      </div>
     </section>
   );
 }

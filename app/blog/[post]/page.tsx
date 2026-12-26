@@ -40,7 +40,7 @@ export default async function PostPage({ params }: Props) {
     <PageTransition>
       <JsonLd data={blogPostingLd(post)} />
 
-      <header className="band bg-butter pb-12 pt-28 md:pt-32">
+      <header className="band tone-butter relative pb-20 pt-28 md:pt-32">
         <div className="wrap">
           <Breadcrumbs
             items={[
@@ -74,7 +74,7 @@ export default async function PostPage({ params }: Props) {
           <div>
             <Article body={post.body} />
 
-            <section aria-labelledby="sources-title" className="mt-16 max-w-[44rem] border-t-2 border-ink pt-8">
+            <section aria-labelledby="sources-title" className="mt-16 max-w-[44rem] border-t-4 border-dotted border-pink/50 pt-8">
               <h2 id="sources-title" className="text-2xl">
                 Sources
               </h2>

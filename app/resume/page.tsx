@@ -5,14 +5,14 @@ import { Faq } from "@/components/Faq";
 import { PrintButton } from "@/components/PrintButton";
 import { PageTransition } from "@/components/site/PageTransition";
 import { Breadcrumbs } from "@/components/ui/PageHero";
-import { EDUCATION, PROJECTS, ROLES, SKILLS } from "@/lib/data";
+import { EDUCATION, FREELANCE, PROJECTS, ROLES, SKILLS } from "@/lib/data";
 import { faqsFor } from "@/lib/faqs";
 import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
   title: "Résumé",
-  description: "Résumé of Samridhi Chakravarty: freelance web developer and SEO manager, AI Engineer and Forward Deployment Engineer at Atlass Partners.",
+  description: "Résumé of Samridhi Chakravarty: freelance web developer and SEO manager, AI Product & Support Engineer at Atlass Partners.",
   path: "/resume",
 });
 
@@ -36,7 +36,7 @@ export default function Resume() {
           <header className="flex flex-wrap items-start justify-between gap-6">
             <div className="max-w-[30rem]">
               <h1 className="text-4xl md:text-5xl">{SITE.name}</h1>
-              <p className="mt-3 text-lg text-muted">Freelance web developer &amp; SEO manager. AI Engineer and Forward Deployment Engineer at Atlass Partners.</p>
+              <p className="mt-3 text-lg text-muted">Freelance web developer &amp; SEO manager. AI Product &amp; Support Engineer at Atlass Partners.</p>
               <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
                 <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
                 <span>{SITE.base}</span>
@@ -55,15 +55,26 @@ export default function Resume() {
               height={1448}
               preload
               sizes="8rem"
-              className="h-auto w-28 rounded-xl border-2 border-ink md:w-32"
+              className="h-auto w-28 rounded-2xl shadow-[0_6px_0_#d8cdf3] md:w-32"
             />
           </header>
 
           <Section title="Summary">
             <p>
-              More than a year of freelance work building websites and SaaS applications, writing source-backed content and managing SEO for clients, plus product and
-              client work at Atlass Partners.
+              More than a year of freelance work building websites and SaaS applications, writing source-backed content and managing SEO, alongside product and support
+              work at Atlass Partners.
             </p>
+          </Section>
+
+          <Section title="Freelance work">
+            <p className="text-sm text-dim">
+              <Link href="/experience/freelance">{FREELANCE.dates}</Link> · {FREELANCE.place}
+            </p>
+            <ul className="mt-2 list-disc space-y-1 pl-5">
+              {FREELANCE.did.map((d) => (
+                <li key={d}>{d}</li>
+              ))}
+            </ul>
           </Section>
 
           <Section title="Experience">
@@ -72,7 +83,7 @@ export default function Resume() {
                 <li key={r.slug}>
                   <h3 className="text-xl">
                     <Link href={`/experience/${r.slug}`}>
-                      {r.title}, {r.org === "Independent" ? "self-employed" : r.org}
+                      {r.title}, {r.org}
                     </Link>
                   </h3>
                   <p className="text-sm text-dim">

@@ -27,7 +27,7 @@ SOURCE = ROOT / "new-clips"
 OUT = ROOT / "public" / "media" / "world"
 MANIFEST = ROOT / "components" / "world" / "art.json"
 
-STILLS = {"me": 900, "house": 640}  # name: height in pixels
+STILLS = {"me": 900, "house": 800}  # name: height in pixels
 CLIPS = {"walk": 420, "wave": 420, "plane": 420}
 PICTURES = (".png", ".webp", ".jpg", ".jpeg")
 VIDEOS = (".mp4", ".webm", ".mov")
@@ -93,8 +93,16 @@ def matte(rgb, kind):
 
     colour = pixels.copy()
     if kind == "green":
-        # take the green glow off the edges
-        colour[..., 1] = np.minimum(g, np.maximum(r, b) + 8)
+        # green things inside the picture, such as leaves, are not the backdrop
+        size = max(8, rgb.shape[1] // 40)
+        backdrop = np.median(np.concatenate([rgb[:size, :size].reshape(-1, 3), rgb[:size, -size:].reshape(-1, 3)]), axis=0)
+        outline = ndimage.binary_fill_holes(ndimage.binary_closing(solid, iterations=4))
+        inside = ndimage.binary_erosion(outline, iterations=3)
+        own = inside & (np.sqrt(((pixels - backdrop) ** 2).sum(axis=-1)) > 60)
+        alpha[own] = 1
+        # take the green glow off everything else
+        leaf = own & (g - np.maximum(r, b) > 25)
+        colour[..., 1] = np.where(leaf, g, np.minimum(g, np.maximum(r, b) + 8))
     else:
         # repaint the rim with the colour just inside it, so no sky clings to it
         core = ndimage.binary_erosion(solid, iterations=3)

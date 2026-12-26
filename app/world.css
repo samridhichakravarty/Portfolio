@@ -80,6 +80,17 @@
     overflow: hidden;
   }
 
+  .lands {
+    display: flex;
+    width: min(62rem, 100% - 2rem);
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.9rem 0.8rem;
+    margin: 2svh auto 0;
+    padding: 0;
+    list-style: none;
+  }
+
   .stops {
     display: grid;
     width: min(62rem, 100% - 2.5rem);
@@ -363,28 +374,16 @@
     clip-path: polygon(0 0, 100% 0, calc(100% - 1em) 50%, 100% 100%, 0 100%, 1em 50%);
   }
 
-  .ribbon-name {
-    margin-top: calc(var(--word) * -0.02);
-    max-width: 92vw;
-    font-family: var(--font-sans);
-    font-size: clamp(0.95rem, 1.9vw, 1.55rem);
-    font-weight: 800;
-    line-height: 1.3;
-    rotate: -1.6deg;
-  }
 
-  html.motion .ribbon-name > span {
-    animation: unroll 0.8s var(--ease-lens) 0.85s both;
-  }
 
   /* ---------- the two films ---------- */
 
   /* centred with margins: GSAP moves this, so it must not carry a CSS translate */
   .film {
     position: absolute;
-    inset: calc(8% + var(--word) + 4.6rem) 0 auto;
+    inset: calc(8% + var(--word) + 1.8rem) 0 auto;
     z-index: 2;
-    width: min(62vw, calc((92svh - var(--word) - 4.6rem - 6svh) * 16 / 9));
+    width: min(68vw, calc((92svh - var(--word) - 1.8rem - 6svh) * 16 / 9));
     margin-inline: auto;
   }
 
@@ -654,42 +653,9 @@
     display: none;
   }
 
-  .hint {
-    position: absolute;
-    inset: auto 0 2.4%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.3rem;
-    font-weight: 800;
-    pointer-events: none;
-  }
 
-  html:not(.motion) .hint {
-    display: none;
-  }
 
-  /* a mouse wheel, turning */
-  .hint > span {
-    position: relative;
-    width: 1.45rem;
-    height: 2.2rem;
-    border: 3px solid var(--color-ink);
-    border-radius: 999px;
-  }
 
-  .hint > span::after {
-    content: "";
-    position: absolute;
-    top: 0.3rem;
-    left: 50%;
-    width: 4px;
-    height: 8px;
-    margin-left: -2px;
-    border-radius: 4px;
-    background: var(--color-ink);
-    animation: wheel 1.6s ease-in-out infinite;
-  }
 
   .stage .sticker {
     position: absolute;
@@ -1267,12 +1233,13 @@
     line-height: 1.45;
   }
 
+  /* the clay house and its door */
   .house {
     position: absolute;
     top: calc(var(--u) * 62);
-    right: 3%;
+    right: 5%;
     z-index: 2;
-    width: min(45vw, 640px);
+    width: min(38vw, 560px, 62svh);
   }
 
   .house-art {
@@ -1282,54 +1249,21 @@
     overflow: visible;
   }
 
-  .house-url {
-    fill: #48434e;
-    font: 700 22px var(--font-sans);
-  }
-
-  .house-flag {
-    transform-origin: 122px 22px;
-    animation: flutter 1.6s ease-in-out infinite alternate;
-  }
-
-  .screen video {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    background: #c9d3fb;
-  }
-
-  .in-house {
-    position: absolute;
-    top: 39.33%;
-    left: 8.75%;
-    width: 62.5%;
-    height: 37.5%;
-    overflow: hidden;
-    border-radius: 10px;
-  }
-
-  .drive-in {
-    width: 78%;
-    margin: -6% auto 0;
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    border: 10px solid #fff;
-    border-radius: 18px;
-    box-shadow: 0 10px 0 #c7a4ff;
+  .facade {
+    position: relative;
+    filter: drop-shadow(0 18px 18px rgb(70 30 130 / 0.18));
   }
 
   .door {
     position: absolute;
-    top: 49%;
-    left: 77%;
+    top: 59.9%;
+    left: 29.8%;
     display: flex;
-    width: 13%;
-    height: 48%;
+    width: 19.4%;
+    height: 36.1%;
     align-items: flex-end;
     justify-content: center;
-    border-radius: 999px 999px 0 0;
+    border-radius: 10px;
   }
 
   .door > span {
@@ -1588,11 +1522,6 @@
   .web-land .fl3 { top: calc(var(--u) * 168); left: 28%; }
   .web-land .fl4 { top: calc(var(--u) * 204); left: 36%; }
   .web-land .fl5 { top: calc(var(--u) * 246); left: 55%; }
-
-  .next-stop .h3 {
-    top: calc(var(--u) * 20);
-    right: 8%;
-  }
 
   /* held above the head */
   .bunch {
@@ -2260,78 +2189,7 @@
   .ask-tree .fl2 { top: 88%; left: 34%; }
   .ask-tree .fl3 { top: 92%; left: 80%; }
 
-  /* ---------- on to the next land ---------- */
-
-  .next-stop {
-    height: calc(var(--u) * 104);
-  }
-
-  .ns0 {
-    top: calc(var(--u) * 14);
-    left: 52%;
-  }
-
-  .ns1 {
-    top: calc(var(--u) * 82);
-    left: 49%;
-  }
-
-  .next-sign {
-    position: absolute;
-    top: calc(var(--u) * 18);
-    left: 60%;
-    z-index: 2;
-    display: flex;
-    width: min(340px, 34%);
-    flex-direction: column;
-    padding: 1.2rem 1.6rem 1.4rem;
-    border-radius: 24px 52px 22px 56px / 48px 24px 52px 24px;
-    background: linear-gradient(180deg, #7385ff, #4561ff);
-    box-shadow:
-      0 10px 0 #253fc7,
-      0 24px 30px rgb(40 10 90 / 0.2);
-    color: #fff;
-    text-align: center;
-    rotate: 2.5deg;
-  }
-
-  .next-sign::after {
-    content: "";
-    position: absolute;
-    top: calc(100% + 9px);
-    left: calc(50% - 7px);
-    z-index: -1;
-    width: 14px;
-    height: calc(var(--u) * 10);
-    border-radius: 7px;
-    background: linear-gradient(90deg, #fff, #c9bde4);
-  }
-
-  .next-sign small {
-    font-size: 1.05rem;
-    font-weight: 800;
-  }
-
-  .next-sign span {
-    font-family: var(--font-display);
-    font-size: clamp(1.7rem, 2.5vw, 2.3rem);
-    line-height: 1.15;
-  }
-
-  .next-sign b {
-    font-size: 1.1rem;
-  }
-
-  .next-go {
-    position: absolute;
-    top: calc(var(--u) * 30);
-    left: 14%;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.3rem;
-  }
+  /* ---------- the clouds at the end of the road ---------- */
 
   .bank {
     position: absolute;
@@ -2364,25 +2222,74 @@
     animation-delay: -7s;
   }
 
-  /* ---------- footer and phone bar, dressed for the world ---------- */
+  /* ---------- footer and phone bar ---------- */
+
+  .mag-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: 0;
+    text-wrap: balance;
+  }
+
+  /* words with a thick underline */
+  .act {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    border: 0;
+    padding: 0.3rem 0;
+    background: none;
+    color: inherit;
+    font-family: var(--font-sans);
+    font-size: clamp(1.05rem, 1.3vw, 1.25rem);
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: underline;
+    text-decoration-thickness: 0.15em;
+    text-underline-offset: 0.3em;
+    cursor: pointer;
+    transition:
+      text-underline-offset 0.35s var(--ease-pop),
+      text-decoration-thickness 0.2s;
+  }
+
+  .act:hover {
+    text-decoration-thickness: 0.3em;
+    text-underline-offset: 0.46em;
+  }
+
+  .act svg {
+    width: 1.1em;
+    height: 1.1em;
+  }
 
   .back {
+    position: relative;
+    overflow: clip;
     background: linear-gradient(180deg, #e7dcff 0, #dcecff 55%, #c9e4ff 100%);
+    padding-block: clamp(5rem, 9vw, 8rem) clamp(6.5rem, 8vw, 4rem);
+    color: var(--color-ink);
   }
 
   .back-title {
+    max-width: 12ch;
     color: #ff2d8d;
+    font-size: clamp(3.2rem, 9.5vw, 9rem);
+    line-height: 0.93;
     text-shadow: 0 0.05em 0 #b80f62;
   }
 
   .back-acts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 1.4rem 1.1rem;
+    margin-top: 2.5rem;
   }
 
   .back-acts .act,
   .back-acts .burst {
-    width: auto;
-    aspect-ratio: auto;
     display: inline-flex;
     align-items: center;
     border-radius: 999px;
@@ -2393,8 +2300,8 @@
     font-size: 1.15rem;
     font-weight: 800;
     line-height: 1.2;
-    rotate: 0deg;
     text-decoration: none;
+    transition: translate 0.2s var(--ease-pop);
   }
 
   .back-acts .burst {
@@ -2403,21 +2310,81 @@
     color: #fff;
   }
 
-  .back-acts .burst::before {
-    display: none;
-  }
-
   .back-acts .act:hover,
   .back-acts .burst:hover {
-    scale: 1;
     translate: 0 -3px;
   }
 
+  .back-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 2.75rem 2rem;
+    margin-top: clamp(4rem, 8vw, 6.5rem);
+  }
+
+  .back h2.back-head {
+    margin-bottom: 0.9rem;
+    font-size: 1.6rem;
+    line-height: 1.1;
+  }
+
+  .back-cols li {
+    padding-block: 0.2rem;
+    line-height: 1.45;
+  }
+
+  .back a:not([class]):hover {
+    text-decoration: underline;
+    text-decoration-thickness: 0.15em;
+    text-underline-offset: 0.25em;
+  }
+
+  .back-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2.5rem;
+    margin-top: 3.5rem;
+  }
+
+  /* text switches */
+  .switch {
+    border: 0;
+    padding: 0.2rem 0;
+    background: none;
+    color: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .switch b {
+    display: inline-block;
+    min-width: 2.2em;
+    font-family: var(--font-display);
+    font-weight: 400;
+  }
+
   .quick {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0.7rem 0.75rem calc(0.7rem + env(safe-area-inset-bottom));
     background: rgb(255 249 241 / 0.97);
     box-shadow: 0 -8px 22px rgb(40 10 90 / 0.14);
     color: var(--color-ink);
     font-weight: 800;
+  }
+
+  .quick a {
+    display: inline-flex;
+    min-height: 2.4rem;
+    align-items: center;
+    gap: 0.45rem;
+    padding-inline: 0.5rem;
   }
 
   .quick .go {
@@ -2429,6 +2396,12 @@
     font-family: var(--font-sans);
     font-size: 1.05rem;
     font-weight: 800;
+  }
+
+  @media (min-width: 768px) {
+    .quick {
+      display: none;
+    }
   }
 
   /* ---------- only what is on screen keeps moving ---------- */
@@ -2470,7 +2443,7 @@
     }
 
     html.motion .film {
-      top: calc(9% + var(--word) + 5.2rem);
+      top: calc(9% + var(--word) + 2.4rem);
       width: 93vw;
     }
 
@@ -2484,10 +2457,6 @@
       border-radius: 16px;
     }
 
-    .ribbon-name {
-      margin-top: 0.4rem;
-      max-width: 88vw;
-    }
 
     .ribbon > span {
       padding-inline: 1.5em;
@@ -2535,9 +2504,6 @@
       display: none;
     }
 
-    .hint {
-      inset: auto auto 6rem 9%;
-    }
 
     .skip-intro {
       bottom: 12.4rem;
@@ -2709,8 +2675,8 @@
 
     .house {
       top: calc(var(--u) * 86);
-      right: 2%;
-      width: 76%;
+      right: 4%;
+      width: 68%;
     }
 
     .door > span {
@@ -2790,10 +2756,6 @@
       left: 84%;
     }
 
-    .next-stop .h3 {
-      display: none;
-    }
-
     .flower {
       width: 24px;
     }
@@ -2816,8 +2778,7 @@
       left: 27%;
     }
 
-    .web-go .toy,
-    .next-go .toy {
+    .web-go .toy {
       font-size: 1.05rem;
     }
 
@@ -2832,16 +2793,6 @@
     .web-land .t4,
     .web-land .s6 {
       display: none;
-    }
-
-    .next-sign {
-      left: 27%;
-      width: 68%;
-    }
-
-    .next-go {
-      top: calc(var(--u) * 52);
-      left: 29%;
     }
 
     .toolbox {
@@ -2964,14 +2915,6 @@
       flex-direction: column;
       align-items: center;
     }
-
-    .ns0 {
-      left: 15%;
-    }
-
-    .ns1 {
-      left: 14%;
-    }
   }
 
   @media (max-width: 820px) {
@@ -3052,14 +2995,10 @@
       top: 3.7rem;
     }
 
-    .ribbon-name {
-      margin-top: 0.1rem;
-      font-size: 0.85rem;
-    }
 
     html.motion .film {
-      top: calc(3.7rem + var(--word) + 2.7rem);
-      width: max(200px, min(54vw, calc((100svh - 3.7rem - var(--word) - 2.7rem - var(--bar) - 1rem) * 16 / 9)));
+      top: calc(3.7rem + var(--word) + 0.9rem);
+      width: max(200px, min(58vw, calc((100svh - 3.7rem - var(--word) - 0.9rem - var(--bar) - 1rem) * 16 / 9)));
     }
 
     /* smaller and in the corner, clear of the face */
@@ -3089,7 +3028,6 @@
       bottom: var(--bar);
     }
 
-    .hint,
     .stage .sticker {
       display: none;
     }
@@ -3264,12 +3202,6 @@
   }
 }
 
-@keyframes wheel {
-  50% {
-    translate: 0 0.7rem;
-    opacity: 0.35;
-  }
-}
 
 @keyframes drop-in {
   from {
@@ -3295,11 +3227,3 @@
   }
 }
 
-@keyframes unroll {
-  from {
-    clip-path: polygon(50% 0, 50% 0, 50% 50%, 50% 100%, 50% 100%, 50% 50%);
-  }
-  to {
-    clip-path: polygon(0 0, 100% 0, calc(100% - 1em) 50%, 100% 100%, 0 100%, 1em 50%);
-  }
-}

@@ -22,6 +22,19 @@ const STOPS = [
   { href: "/contact", label: "Say hello" },
 ];
 
+// The home page is one long road, so the map can jump straight to any land on it.
+const LANDS = [
+  ["websites-land", "Websites house"],
+  ["factory-land", "Gadget factory"],
+  ["book-land", "Giant book"],
+  ["garden-land", "Robot garden"],
+  ["seo-land", "SEO mountain"],
+  ["work-street", "Work street"],
+  ["climb-land", "The climb"], ["freelance-work", "Freelance work"],
+  ["questions", "Questions"],
+  ["post-office", "Post office"],
+] as const;
+
 export function Header() {
   const pathname = usePathname();
   const menu = useRef<HTMLDialogElement>(null);
@@ -66,6 +79,19 @@ export function Header() {
             <Close /> Close
           </button>
         </div>
+        {pathname === "/" && (
+          <nav aria-label="Lands on this page">
+            <ul className="lands">
+              {LANDS.map(([id, label]) => (
+                <li key={id}>
+                  <a href={`#${id}`} className="toy toy-small" onClick={close}>
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
         <nav aria-label="All pages">
           <ul className="stops">
             {STOPS.map((stop) => (

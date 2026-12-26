@@ -33,7 +33,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
   );
 }
 
-const TONES = { sky: "bg-sky-soft", blush: "bg-blush", butter: "bg-butter", lilac: "bg-lilac" } as const;
+const TONES = { sky: "tone-sky", blush: "tone-blush", butter: "tone-butter", lilac: "tone-lilac" } as const;
 export type Tone = keyof typeof TONES;
 
 type Props = {
@@ -49,7 +49,7 @@ type Props = {
 
 export function PageHero({ crumbs, eyebrow, title, lead, media, children, tone = "blush", sticker }: Props) {
   return (
-    <header className={`band relative pb-14 pt-28 md:pb-20 md:pt-32 ${TONES[tone]}`}>
+    <header className={`band relative pb-20 pt-28 md:pb-24 md:pt-32 ${TONES[tone]}`}>
       <div className="wrap relative">
         <Breadcrumbs items={crumbs} />
         <div className={media ? "mt-10 grid items-center gap-12 lg:grid-cols-[1.15fr_1fr]" : "mt-10"}>

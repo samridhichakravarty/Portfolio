@@ -76,7 +76,7 @@ export default async function ProjectPage({ params }: Props) {
                 <Demo />
               </div>
             </ViewTransition>
-            <figcaption className="border-t-2 border-ink px-6 py-3 text-sm text-dim">
+            <figcaption className="px-4 pb-1 pt-3 text-sm text-dim">
               An illustration of the interface, not a screenshot.
             </figcaption>
           </figure>
@@ -94,7 +94,7 @@ export default async function ProjectPage({ params }: Props) {
             <ul className="mt-6 space-y-3">
               {project.features.map((f) => (
                 <li key={f} className="rise flex items-center gap-3 border-b-2 border-dashed border-ink/20 pb-3 text-lg">
-                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 border-ink bg-pink">
+                  <span className="tick">
                     <Check />
                   </span>
                   {f}

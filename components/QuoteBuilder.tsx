@@ -144,7 +144,7 @@ export function QuoteBuilder({ preselect }: { preselect?: ServiceSlug }) {
 
       <div className="lg:sticky lg:top-24 lg:self-start">
         <div className="rim overflow-clip rounded-[30px]">
-          <div className="relative aspect-[16/10] overflow-clip border-b-2 border-ink">
+          <div className="relative aspect-[16/10] overflow-clip rounded-t-[20px]">
             <video
               ref={video}
               className="h-full w-full object-cover"
@@ -154,7 +154,7 @@ export function QuoteBuilder({ preselect }: { preselect?: ServiceSlug }) {
               preload="none"
               aria-label="A 3D character of Samridhi waving and adjusting pink glasses"
             />
-            <p className="absolute bottom-3 left-3 rounded-full border-2 border-ink bg-yellow px-3 py-1 font-display text-sm font-bold">
+            <p className="absolute bottom-3 left-3 rounded-full bg-yellow px-3.5 py-1 font-display text-sm shadow-[0_4px_0_#dcab1c]">
               {ready ? "Ooh, I like this one!" : chosen.length ? "Good choice. When do you need it?" : "Pick what you need"}
             </p>
           </div>

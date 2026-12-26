@@ -2,9 +2,9 @@ import Link from "next/link";
 import { Sticker } from "@/components/fun/Sticker";
 import { StickerCount } from "@/components/fun/StickerBook";
 import { Switches } from "@/components/fun/Switches";
+import { Planet } from "@/components/site/Planet";
 import { CallButton } from "@/components/ui/CallButton";
 import { GitHub, LinkedIn, Mail, WhatsApp } from "@/components/ui/Icons";
-import { COUNTRIES, placeHref } from "@/lib/places";
 import { SERVICES } from "@/lib/services";
 import { SITE, mailLink, waLink } from "@/lib/site";
 
@@ -82,21 +82,7 @@ export function Footer() {
           </div>
         </div>
 
-        <nav aria-label="Countries and cities" className="editions">
-          <h2 className="mag-title back-head">Working with you, wherever you are</h2>
-          <ul>
-            {COUNTRIES.map((c) => (
-              <li key={c.slug}>
-                <Link href={placeHref(c)}>{c.name}</Link>
-              </li>
-            ))}
-            <li>
-              <Link href="/cities" className="act !text-base">
-                All cities
-              </Link>
-            </li>
-          </ul>
-        </nav>
+        <Planet />
 
         <div className="back-foot">
           <StickerCount />

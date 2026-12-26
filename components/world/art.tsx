@@ -22,6 +22,8 @@ export function Defs() {
         {linear("g-skin", [[0, "#ffd9c2"], [1, "#eeb08f"]])}
         {linear("g-hair", [[0, "#4a2f36"], [1, "#22141a"]])}
         {linear("g-stick", [[0, "#ffffff"], [1, "#cfc4e6"]], true)}
+        {linear("g-mount", [[0, "#c9a6ff"], [1, "#6f86ff"]])}
+        {linear("g-mint", [[0, "#b9f0cf"], [1, "#5fcf93"]])}
         <radialGradient id="g-gloss" cx="0.34" cy="0.28" r="0.62">
           <stop offset="0" stopColor="#ffffff" stopOpacity="0.95" />
           <stop offset="0.45" stopColor="#ffffff" stopOpacity="0.18" />
@@ -214,51 +216,3 @@ export function PlaneFront() {
   );
 }
 
-// The websites house: a browser window you can walk into. The big window is left
-// empty so a video can sit in it (56,236 to 456,461 in this 640 by 600 drawing).
-export function House() {
-  return (
-    <svg className="house-art" viewBox="0 0 640 600" aria-hidden focusable="false">
-      <ellipse cx="320" cy="586" rx="304" ry="13" fill="#3a1f66" opacity="0.14" />
-      <path d="M120 52V8" stroke="url(#g-stick)" strokeWidth="7" strokeLinecap="round" />
-      <path className="house-flag" d="M122 10c22-8 30 10 54 2v24c-24 8-32-10-54-2Z" fill="url(#g-pink)" />
-      <path d="M52 150h536v420c0 9-6 14-14 14H66c-8 0-14-5-14-14Z" fill="url(#g-wall)" />
-      <path d="M560 150h28v420c0 9-6 14-14 14h-14Z" fill="#dccdf7" />
-      {/* the browser bar is the roof */}
-      <path d="M32 96c0-25 20-46 46-46h484c26 0 46 21 46 46v58H32Z" fill="url(#g-blue)" />
-      <circle cx="78" cy="103" r="13" fill="#ff5ca8" />
-      <circle cx="116" cy="103" r="13" fill="#ffe66d" />
-      <circle cx="154" cy="103" r="13" fill="#fff" />
-      <rect x="192" y="82" width="376" height="43" rx="21.5" fill="#fff" />
-      <path d="M217 101v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#4561ff" strokeWidth="3.5" />
-      <rect x="214" y="100" width="20" height="15" rx="4" fill="#4561ff" />
-      <text x="248" y="111" className="house-url">
-        yourbusiness.com
-      </text>
-      {/* scalloped awning */}
-      <g>
-        {Array.from({ length: 10 }, (_, i) => (
-          <path key={i} d={`M${32 + i * 57.6} 152h57.6v34a28.8 28.8 0 0 1-57.6 0Z`} fill={i % 2 ? "#fff" : "url(#g-pink)"} />
-        ))}
-      </g>
-      {/* frame of the big window, the video covers its middle */}
-      <rect x="44" y="224" width="424" height="249" rx="22" fill="#fff" />
-      <rect x="44" y="224" width="424" height="249" rx="22" fill="none" stroke="#c7a4ff" strokeWidth="5" />
-      {/* window box with flowers */}
-      <path d="M40 486h432l-14 42H54Z" fill="url(#g-lemon)" />
-      {[74, 128, 182, 236, 290, 344, 398, 446].map((x, i) => (
-        <g key={x} transform={`translate(${x} ${i % 2 ? 480 : 486})`}>
-          {[0, 72, 144, 216, 288].map((turn) => (
-            <ellipse key={turn} cx="0" cy="-10" rx="7" ry="10" fill={i % 3 === 0 ? "#ff5ca8" : i % 3 === 1 ? "#b98cff" : "#6a80ff"} transform={`rotate(${turn})`} />
-          ))}
-          <circle r="6" fill="#fff6c2" />
-        </g>
-      ))}
-      {/* the door */}
-      <path d="M488 584V342a48 48 0 0 1 96 0v242Z" fill="#fff" />
-      <path d="M496 584V344a40 40 0 0 1 80 0v240Z" fill="url(#g-pink)" />
-      <circle cx="536" cy="358" r="22" fill="#cfe9ff" stroke="#fff" strokeWidth="6" />
-      <circle cx="560" cy="470" r="8" fill="#ffe66d" />
-    </svg>
-  );
-}

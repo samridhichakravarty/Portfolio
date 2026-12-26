@@ -96,7 +96,6 @@ export function WorldMotion() {
       const line = paths[0];
       const traveller = $("[data-traveller]");
       const flip = $("[data-flip]");
-      const videos = $$<HTMLVideoElement>("video[data-screen]");
       const hello = $<HTMLVideoElement>('video[data-intro="hello"]');
       const tech = $<HTMLVideoElement>('video[data-intro="tech"]');
       const sheets = players(world);
@@ -167,7 +166,7 @@ export function WorldMotion() {
         const restill = new ResizeObserver(still);
         restill.observe(land);
         sheets.forEach((s) => s.draw(0));
-        const all = [hello, tech, ...videos];
+        const all = [hello, tech];
         all.forEach((v) => (v.controls = true));
         return () => {
           settle?.kill();
@@ -246,7 +245,6 @@ export function WorldMotion() {
       });
 
       flight
-        .to($("[data-hint]"), { autoAlpha: 0, y: 40, duration: 0.5 }, 0)
         // film one, a flip of the screen, film two
         .to(clocks, { hello: 7.9, duration: 3.2 }, 0)
         .to(frame, { rotationY: 90, duration: 0.3, ease: "power1.in" }, 3.2)
@@ -279,7 +277,6 @@ export function WorldMotion() {
           stagger: { each: 0.08, from: "random" },
           ease: "power2.in",
         }, 9)
-        .to($("[data-ribbon]"), { y: () => height() * 0.5, rotation: 8, autoAlpha: 0, duration: 1.2, ease: "power2.in" }, 9)
         .to($(".sun"), { y: () => -height() * 0.4, duration: 4.5 }, 9.1)
         .to($$(".stage .sticker"), { y: () => -height() * 1.1, duration: 2.6, stagger: 0.3, ease: "power1.in" }, 9.1)
         .fromTo($("[data-tow]"), { clipPath: "inset(-40% 0% -40% 100%)" }, { clipPath: "inset(-40% 0% -40% 0%)", duration: 0.9 }, 9.9)
@@ -387,6 +384,74 @@ export function WorldMotion() {
         scrollTrigger: { trigger: $(".road-scene"), start: "top top", end: "bottom top", scrub: true },
       });
 
+      /* ---------- the lands after the house ---------- */
+
+      // the conveyor carries the gadgets past as you scroll
+      const belt = $("[data-belt]");
+      const track = $("[data-track]");
+      gsap.fromTo(track, { x: 0 }, {
+        x: () => -Math.max(0, track.offsetWidth - belt.clientWidth),
+        ease: "none",
+        scrollTrigger: { trigger: belt, start: "top 70%", end: "bottom 30%", scrub: 0.5, invalidateOnRefresh: true },
+      });
+
+      // the giant book opens as you reach it (side by side pages only)
+      if (innerWidth > 820) {
+        const book = $("[data-book]");
+        gsap
+          .timeline({ scrollTrigger: { trigger: book, start: "top 90%", end: "top 30%", scrub: 0.6 } })
+          .fromTo(book.querySelector(".leaf-left"), { rotationY: 80, transformPerspective: 1800, transformOrigin: "100% 50%" }, { rotationY: 0, ease: "none" }, 0)
+          .fromTo(book.querySelector(".leaf-right"), { rotationY: -80, transformPerspective: 1800, transformOrigin: "0% 50%" }, { rotationY: 0, ease: "none" }, 0);
+      }
+
+      // each flower grows: stem, head, then its sign
+      $$("[data-grow]").forEach((el, i) => {
+        gsap
+          .timeline({ delay: (i % 5) * 0.09, scrollTrigger: { trigger: el, start: "top 90%", toggleActions: "play none none reverse" } })
+          .from(el.querySelector("[data-stem]"), { scaleY: 0, svgOrigin: "50 186", duration: 0.5, ease: "power2.out" })
+          .from(el.querySelector("[data-head]"), { scale: 0, svgOrigin: "50 56", duration: 0.7, ease: "back.out(2)" }, 0.3)
+          .from(el.querySelector(".stake"), { autoAlpha: 0, y: 24, duration: 0.4 }, 0.4);
+      });
+
+      // the trail climbs the mountain, one camp after another
+      const mountain = $("[data-mountain]");
+      const trail = mountain.querySelector<SVGPathElement>("[data-trail]")!;
+      const length = trail.getTotalLength();
+      gsap
+        .timeline({ scrollTrigger: { trigger: mountain, start: "top 65%", toggleActions: "play none none reverse" } })
+        .fromTo(trail, { strokeDasharray: length, strokeDashoffset: length }, { strokeDashoffset: 0, duration: 2.4, ease: "none" })
+        .from(mountain.querySelectorAll(".camp"), { autoAlpha: 0, scale: 0.3, duration: 0.45, ease: "back.out(2)", stagger: 0.42 }, 0)
+        .from(mountain.querySelector("[data-peak-flag]"), { scaleX: 0, svgOrigin: "403 20", duration: 0.5 }, ">-0.3");
+
+      // billboards swing up from their posts, and a car drives by
+      $$(".bill").forEach((el) => {
+        gsap.from(el.querySelector(".poster"), {
+          rotationX: -85,
+          autoAlpha: 0,
+          transformOrigin: "50% 100%",
+          transformPerspective: 900,
+          duration: 0.9,
+          ease: "back.out(1.5)",
+          scrollTrigger: { trigger: el, start: "top 80%", toggleActions: "play none none reverse" },
+        });
+      });
+      const car = $("[data-car]");
+      gsap.fromTo(car, { x: () => -car.offsetWidth }, {
+        x: () => car.parentElement!.clientWidth,
+        ease: "none",
+        scrollTrigger: { trigger: car.parentElement, start: "top bottom", end: "top 15%", scrub: 0.4, invalidateOnRefresh: true },
+      });
+
+      // the envelope opens and the letter slides out
+      const envelope = $("[data-envelope]");
+      const flap = envelope.querySelector("[data-flap]");
+      gsap.set(flap, { zIndex: 4 });
+      gsap
+        .timeline({ scrollTrigger: { trigger: envelope, start: "top 85%", end: "top 30%", scrub: 0.5 } })
+        .fromTo(flap, { rotationX: 180, transformOrigin: "50% 100%" }, { rotationX: 0, duration: 1, ease: "none" }, 0)
+        .set(flap, { zIndex: 0 }, 0.5)
+        .fromTo(envelope.querySelector(".letter"), { y: 90, clipPath: "inset(-40px -40px 90px -40px)" }, { y: 0, clipPath: "inset(-40px -40px 0px -40px)", duration: 1, ease: "none" }, 0.6);
+
       /* ---------- the walk ---------- */
 
       let at = 0;
@@ -442,22 +507,12 @@ export function WorldMotion() {
       };
       gsap.ticker.add(tick);
 
-      // only the scenes on screen keep moving, and only their videos play
+      // only the scenes on screen keep moving
       const seen = new IntersectionObserver(
         (entries) => entries.forEach((e) => ((e.target as HTMLElement).dataset.awake = String(e.isIntersecting))),
         { rootMargin: "15% 0px" },
       );
       $$("[data-scene], [data-takeoff]").forEach((el) => seen.observe(el));
-      const screens = new IntersectionObserver(
-        (entries) =>
-          entries.forEach((e) => {
-            const video = e.target as HTMLVideoElement;
-            if (e.isIntersecting) video.play().catch(() => {});
-            else video.pause();
-          }),
-        { threshold: 0.35 },
-      );
-      videos.forEach((v) => screens.observe(v));
 
       ScrollTrigger.addEventListener("refresh", build);
       document.fonts.ready.then(() => ScrollTrigger.refresh());
@@ -468,8 +523,7 @@ export function WorldMotion() {
         settle?.kill();
         resized.disconnect();
         seen.disconnect();
-        screens.disconnect();
-        [hello, tech, ...videos].forEach((v) => v.pause());
+        [hello, tech].forEach((v) => v.pause());
         helloAt.off();
         techAt.off();
         traveller.classList.remove("walking", "greet");
