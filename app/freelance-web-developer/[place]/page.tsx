@@ -55,7 +55,7 @@ export default async function PlacePage({ params }: Props) {
         title={place.headline}
         lead={place.intro}
       >
-        <Link href="/quote" className="btn btn-pink">
+        <Link href="/contact#note" className="btn btn-pink">
           Get a quote
         </Link>
         <BookCall className="btn btn-line" />

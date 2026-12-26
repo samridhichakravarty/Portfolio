@@ -58,7 +58,7 @@ export default async function ProjectPage({ params }: Props) {
         title={project.title}
         lead={project.summary}
       >
-        <Link href="/quote" className="btn btn-pink">
+        <Link href="/contact#note" className="btn btn-pink">
           Build something like it
         </Link>
         {project.repo && (

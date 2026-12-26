@@ -134,7 +134,7 @@ export function WebsitesLand() {
       <Way at="wl3" />
 
       <div className="web-go" data-pop>
-        <Link href="/quote" className="toy toy-pink">
+        <Link href="/contact#note" className="toy toy-pink">
           Get a quote for your site
         </Link>
         <Link href="/services/websites" className="toy toy-white">

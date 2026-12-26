@@ -23,7 +23,7 @@ function Head({ stop, id, slug }: { stop: string; id: string; slug: ServiceSlug 
 
 const Go = ({ slug, quote, more }: { slug: ServiceSlug; quote: string; more: string }) => (
   <div className="zone-go" data-pop>
-    <Link href="/quote" className="toy toy-pink">
+    <Link href="/contact#note" className="toy toy-pink">
       {quote}
     </Link>
     <Link href={`/services/${slug}`} className="toy toy-white">

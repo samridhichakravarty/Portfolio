@@ -38,7 +38,7 @@ export default function Process() {
         }
         lead="Six steps, the same every time. You always know what happens next and what it needs from you."
       >
-        <Link href="/quote" className="btn btn-pink">
+        <Link href="/contact#note" className="btn btn-pink">
           Start with a quote
         </Link>
       </PageHero>

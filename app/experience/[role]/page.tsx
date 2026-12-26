@@ -69,7 +69,7 @@ export default async function RolePage({ params }: Props) {
             <div className="rim rounded-[30px] !bg-butter p-7 md:p-8">
               <p className="eyebrow">For your project</p>
               <p className="mt-4 font-display text-2xl font-bold leading-snug tracking-tight">{role.forClients}</p>
-              <Link href="/quote" className="btn btn-pink mt-7">
+              <Link href="/contact#note" className="btn btn-pink mt-7">
                 Get a quote
               </Link>
             </div>

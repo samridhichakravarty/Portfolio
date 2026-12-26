@@ -9,7 +9,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
   title: "Privacy",
-  description: "How this site handles your details: what you type stays in your browser, visits are recorded by Microsoft Clarity without cookies, and you can opt out.",
+  description: "How this site handles your details: what happens to a note you send, visit recordings by Microsoft Clarity without cookies, and how to opt out.",
   path: "/privacy",
 });
 
@@ -21,25 +21,36 @@ export default function Privacy() {
         crumbs={[{ name: "Privacy", path: "/privacy" }]}
         eyebrow="Privacy"
         title="What happens to your details"
-        lead="The short version: what you type stays with you. Visits are recorded, without cookies, to improve the site."
+        lead="The short version: a note is only sent when you press send, and this site keeps no copy. Visits are recorded, without cookies, to improve the site."
       />
       <section className="section !pt-14">
         <div className="wrap">
           <div className="prose">
-            <h2 className="!mt-0">The quote builder and the letter box</h2>
+            <h2 className="!mt-0">The note form and the letter box</h2>
             <p>
-              What you type stays in your browser. It is not sent to a server or saved, and it is hidden from the visit recordings described below, although those do
-              show which buttons you press. When you press WhatsApp or email, your own app opens with the message written, ready for you to send.
+              What you type stays in your browser until you press send. The note then goes to my Gmail inbox through{" "}
+              <a href="https://resend.com/legal/privacy-policy" className="link" target="_blank" rel="noopener noreferrer">
+                Resend
+              </a>
+              , an email service based in the United States, which keeps a record of each email, including what is in it, for 30 days. This site keeps no copy.
+            </p>
+            <p>
+              A short copy goes to the email address you gave. It lists only the choices you tapped, never what you typed. To stop floods of messages, the server
+              briefly counts how many notes arrive from one IP address, and forgets it again.
+            </p>
+            <p>
+              If the site can&apos;t send a note, or you choose WhatsApp or your own email app, that app opens with the message written, ready for you to send.
+              Typed text is hidden from the visit recordings described below, although those do show which buttons you press.
             </p>
             <h2>Booking a call</h2>
             <p>
               The booking window shows a calendar run by Cal.com. It loads only when you press the button, and Cal.com may set cookies and handles the details you
               enter there under its own privacy terms.
             </p>
-            <h2>Stickers and switches</h2>
+            <h2>Stickers, switches and the cookie note</h2>
             <p>
-              The sticker book, rose tinted and calm mode are remembered in your browser&apos;s local storage, so they are still there next time. That saved list stays
-              on your device, and clearing your browser data removes it.
+              The sticker book, rose tinted, calm mode and the fact that you closed the cookie note are remembered in your browser&apos;s local storage, so they are
+              still that way next time. This stays on your device, is not a cookie, and clearing your browser data removes it.
             </p>
             <h2>Visit recordings</h2>
             <p>
