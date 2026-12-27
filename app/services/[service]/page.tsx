@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ViewTransition } from "react";
+import { ViewTransition, type ReactNode } from "react";
 import { PostCard } from "@/components/blog/PostCard";
 import { Faq } from "@/components/Faq";
 import { QuoteBuilder } from "@/components/QuoteBuilder";
+import { HouseArt } from "@/components/scenes/art/HouseArt";
+import { BuildScene } from "@/components/scenes/BuildScene";
 import { JsonLd } from "@/components/site/JsonLd";
 import { PageTransition } from "@/components/site/PageTransition";
 import { Steps } from "@/components/Steps";
@@ -16,7 +18,10 @@ import { PROJECTS } from "@/lib/data";
 import { faqsFor } from "@/lib/faqs";
 import { serviceLd } from "@/lib/schema";
 import { pageMeta } from "@/lib/seo";
-import { SERVICES, serviceBySlug } from "@/lib/services";
+import { SERVICES, serviceBySlug, type ServiceSlug } from "@/lib/services";
+
+// Pages with a picture that builds itself as the list scrolls past.
+const SCENES: Partial<Record<ServiceSlug, ReactNode>> = { websites: <HouseArt /> };
 
 export const dynamicParams = false;
 export const generateStaticParams = () => SERVICES.map((s) => ({ service: s.slug }));
@@ -63,34 +68,55 @@ export default async function ServicePage({ params }: Props) {
         </Link>
       </PageHero>
 
-      <section className="section">
-        <div className="wrap grid gap-10 lg:grid-cols-[1.25fr_1fr]">
-          <div>
-            <h2 className="h-section focus-in">What you get</h2>
-            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-              {service.deliverables.map((d) => (
-                <li key={d} className="card rise flex gap-3 p-5">
-                  <span className="tick mt-0.5">
-                    <Check />
-                  </span>
-                  <span>{d}</span>
-                </li>
-              ))}
-            </ul>
+      {SCENES[service.slug] ? (
+        <>
+          <BuildScene title="What you get" items={service.deliverables} art={SCENES[service.slug]} />
+          <section className="section !pt-0" aria-labelledby="fit-title">
+            <div className="wrap">
+              <h2 id="fit-title" className="h-section focus-in">
+                Good fit if
+              </h2>
+              <ul className="fit-notes">
+                {service.fit.map((f) => (
+                  <li key={f} className="rise">
+                    {f}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-8 text-muted">Not sure? The first call is free, and I&apos;ll tell you if this isn&apos;t what you need.</p>
+            </div>
+          </section>
+        </>
+      ) : (
+        <section className="section">
+          <div className="wrap grid gap-10 lg:grid-cols-[1.25fr_1fr]">
+            <div>
+              <h2 className="h-section focus-in">What you get</h2>
+              <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+                {service.deliverables.map((d) => (
+                  <li key={d} className="card rise flex gap-3 p-5">
+                    <span className="tick mt-0.5">
+                      <Check />
+                    </span>
+                    <span>{d}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rim unroll self-start rounded-[30px] !bg-butter p-7 md:p-9 lg:sticky lg:top-28">
+              <h2 className="text-3xl">Good fit if</h2>
+              <ul className="mt-6 space-y-4">
+                {service.fit.map((f) => (
+                  <li key={f} className="border-b-2 border-dashed border-ink/20 pb-4 font-display text-xl font-bold leading-snug">
+                    {f}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 text-muted">Not sure? The first call is free, and I&apos;ll tell you if this isn&apos;t what you need.</p>
+            </div>
           </div>
-          <div className="rim unroll self-start rounded-[30px] !bg-butter p-7 md:p-9 lg:sticky lg:top-28">
-            <h2 className="text-3xl">Good fit if</h2>
-            <ul className="mt-6 space-y-4">
-              {service.fit.map((f) => (
-                <li key={f} className="border-b-2 border-dashed border-ink/20 pb-4 font-display text-xl font-bold leading-snug">
-                  {f}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-5 text-muted">Not sure? The first call is free, and I&apos;ll tell you if this isn&apos;t what you need.</p>
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {service.slug === "seo-management" && (
         <section className="section !pt-0" aria-labelledby="plans-title">

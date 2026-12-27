@@ -35,7 +35,7 @@ export default function Privacy() {
               , an email service based in the United States, which keeps a record of each email, including what is in it, for 30 days. This site keeps no copy.
             </p>
             <p>
-              A short copy goes to the email address you gave. It lists only the choices you tapped, never what you typed. To stop floods of messages, the server
+              The site may also send a short copy to the email address you gave. It lists only the choices you tapped, never what you typed. To stop floods of messages, the server
               briefly counts how many notes arrive from one IP address, and forgets it again.
             </p>
             <p>
@@ -50,7 +50,7 @@ export default function Privacy() {
             </p>
             <h2>Booking a call</h2>
             <p>
-              The booking window shows a calendar run by Cal.com. It loads only when you press the button, and Cal.com may set cookies and handles the details you
+              The calendar, in the booking window or under the form's Book a call button, is run by Cal.com. It loads only when you ask for it, and Cal.com may set cookies and handles the details you
               enter there under its own privacy terms.
             </p>
             <h2>Stickers, switches and the cookie note</h2>

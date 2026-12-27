@@ -5,6 +5,10 @@ import { visitorMail } from "@/lib/mail/visitor";
 import { readNote } from "@/lib/note";
 import { SITE } from "@/lib/site";
 
+// Resend's own test sender. It reaches only the inbox of the account's owner, so it can carry
+// notes to me, but never anything to a visitor.
+const TEST_SENDER = `${SITE.name} <onboarding@resend.dev>`;
+
 // A speed bump against floods. It lives in the running server, so it resets when the server does.
 const WINDOW = 10 * 60 * 1000;
 const hits = new Map<string, number[]>();
@@ -55,9 +59,18 @@ export async function POST(request: Request) {
   if (!allow(`ip ${visitor}`, 5) || !allow("everyone", 30)) return answer(429, { ok: false, reason: "busy" });
 
   const from = process.env.NOTE_FROM ?? `${SITE.name} <hello@${new URL(SITE.url).host.replace(/^www\./, "")}>`;
+  const owner = { to: process.env.NOTE_TO ?? SITE.email, replyTo: note.email };
 
+  // Resend refuses (403) the site's own address until the domain is verified there.
+  let verified = true;
   try {
-    await sendMail(key, { from, to: process.env.NOTE_TO ?? SITE.email, replyTo: note.email }, ownerMail(note));
+    try {
+      await sendMail(key, { from, ...owner }, ownerMail(note));
+    } catch (error) {
+      if ((error as { status?: number }).status !== 403) throw error;
+      verified = false;
+      await sendMail(key, { from: TEST_SENDER, ...owner }, ownerMail(note));
+    }
   } catch (error) {
     console.error("Note not sent:", (error as Error).message);
     return answer(502, { ok: false, reason: "send" });
@@ -65,7 +78,7 @@ export async function POST(request: Request) {
 
   // The visitor's copy is a courtesy: if it fails, the note has still arrived.
   let copy = false;
-  if (allow(`to ${note.email.toLowerCase()}`, 2)) {
+  if (verified && allow(`to ${note.email.toLowerCase()}`, 2)) {
     try {
       await sendMail(key, { from, to: note.email, replyTo: SITE.email }, visitorMail(note));
       copy = true;

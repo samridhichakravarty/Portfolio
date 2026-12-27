@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
-import { ServiceRows } from "@/components/ServiceRows";
+import { ShopStreet } from "@/components/scenes/ShopStreet";
 import { JsonLd } from "@/components/site/JsonLd";
 import { PageTransition } from "@/components/site/PageTransition";
 import { Steps } from "@/components/Steps";
@@ -51,10 +51,8 @@ export default function Services() {
         </Link>
       </PageHero>
 
-      <section className="section">
-        <div className="wrap">
-          <ServiceRows heading="h2" />
-        </div>
+      <section className="section" aria-label="The five services">
+        <ShopStreet />
       </section>
 
       <section className="section !pt-0">

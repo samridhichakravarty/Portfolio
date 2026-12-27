@@ -70,6 +70,7 @@ export type Note = Choices & {
   email: string;
   phone: string;
   about: string;
+  message: string; // the note's words as the visitor saw them in the compose window
 };
 
 export const NO_CHOICES: Choices = {
@@ -84,7 +85,7 @@ export const NO_CHOICES: Choices = {
   timeOfDay: "",
 };
 
-export const LIMITS = { name: 60, email: 254, phone: 24, about: 1500 };
+export const LIMITS = { name: 60, email: 254, phone: 24, about: 1500, message: 3000 };
 
 const pick = (list: Option[], id: string) => list.find((o) => o.id === id);
 const labels = (list: Option[], ids: string[]) => list.filter((o) => ids.includes(o.id));
@@ -163,12 +164,12 @@ export function firstName(name: string): string {
   return /^[\p{L}\p{M}'’-]{1,20}$/u.test(first) ? first : "";
 }
 
-// The plain-text version, used for WhatsApp, the mail app and copying.
-export function plainNote(n: Pick<Note, keyof Choices | "name" | "about">): string {
-  const body = sentences(n).map((s) => s.text).join(" ");
-  return ["Hi Samridhi,", "", [body, n.about.trim()].filter(Boolean).join("\n\n") || "I'd like to talk about a project.", n.name.trim() ? `\n${n.name.trim()}` : ""]
-    .join("\n")
-    .trim();
+// The note's words as the taps write them, before the visitor changes anything.
+export const written = (c: Choices) => sentences(c).map((s) => s.text).join(" ");
+
+// The plain-text version, used for WhatsApp and the visitor's own email app.
+export function plainNote(c: Choices, name: string, message: string): string {
+  return ["Hi Samridhi,", "", message.trim() || written(c) || "I'd like to talk about a project.", name.trim() ? `\n${name.trim()}` : ""].join("\n").trim();
 }
 
 export const validEmail = (email: string) => email.length <= LIMITS.email && /^[^\s@,;:<>()"[\]\\]+@[^\s@,;:<>()"[\]\\]+\.[^\s@,;:<>()"[\]\\.]{2,}$/.test(email);
@@ -216,10 +217,11 @@ export function readNote(input: unknown): { note: Note } | { error: string } {
     email: text("email", LIMITS.email),
     phone: text("phone", LIMITS.phone),
     about: text("about", LIMITS.about),
+    message: text("message", LIMITS.message),
   };
 
   if (!validEmail(note.email)) return { error: "email" };
   if (note.replyBy !== "email" && !validPhone(note.phone)) return { error: "phone" };
-  if (!note.about && !sentences(note).length) return { error: "empty" };
+  if (!note.message && !note.about && !sentences(note).length) return { error: "empty" };
   return { note };
 }
