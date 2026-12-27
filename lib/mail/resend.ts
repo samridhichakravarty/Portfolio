@@ -12,6 +12,6 @@ export async function sendMail(key: string, { from, to, replyTo }: Envelope, mai
   });
   if (!response.ok) {
     const problem = (await response.json().catch(() => ({}))) as { name?: string };
-    throw new Error(`Resend answered ${response.status} ${problem.name ?? ""}`);
+    throw Object.assign(new Error(`Resend answered ${response.status} ${problem.name ?? ""}`), { status: response.status });
   }
 }

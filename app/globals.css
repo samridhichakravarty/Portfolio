@@ -5,6 +5,7 @@
 @import "./lands.css";
 @import "./hello.css";
 @import "./postbox.css";
+@import "./scenes.css";
 
 @theme {
   --color-bg: #fff9f1;

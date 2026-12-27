@@ -8,7 +8,8 @@ export function ownerMail(note: Note, base?: string): Mail {
   const who = first || "them";
   const letter = note.kind === "letter";
   const subject = letter ? `New letter${first ? ` from ${first}` : " from your site"}` : `New note${first ? ` from ${first}` : ""}: ${summary(note)}`;
-  const said = letter ? "" : sentences(note).map((s) => s.text).join(" ");
+  // the words the visitor saw on the page; without them, what their taps say
+  const said = note.message || (letter ? "" : sentences(note).map((s) => s.text).join(" "));
   const how = [REPLY_BY.find((r) => r.id === note.replyBy)?.label, TIME_OF_DAY.find((t) => t.id === note.timeOfDay)?.label.toLowerCase()].filter(Boolean).join(", ");
   const digits = note.phone.replace(/\D/g, "");
   const answer = `mailto:${note.email}?subject=${encodeURIComponent("Re: your note")}&body=${encodeURIComponent(`Hi ${first || "there"},\n\n`)}`;
@@ -20,7 +21,10 @@ export function ownerMail(note: Note, base?: string): Mail {
     ["Reply by", letter ? "" : how],
   ].filter(([, value]) => value);
 
-  const written = [said && para(escape(said)), note.about && para(escape(note.about).replace(/\n/g, "<br>"))].filter(Boolean).join("");
+  const written = [said, note.about]
+    .filter(Boolean)
+    .map((words) => para(escape(words).replace(/\n/g, "<br>")))
+    .join("");
 
   const body = [
     title(letter ? `A letter${first ? ` from ${first}` : ""}` : first ? `${first} sent you a note` : "Someone sent you a note"),
@@ -46,7 +50,7 @@ export function ownerMail(note: Note, base?: string): Mail {
     text,
     html: frame({
       subject,
-      preheader: said || note.about.slice(0, 120),
+      preheader: (said || note.about).slice(0, 120),
       header: "new-note",
       alt: "New note!",
       body,

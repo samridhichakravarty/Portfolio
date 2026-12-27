@@ -1,0 +1,564 @@
+/* Scroll scenes for the inner pages: the street of services and the pictures that build themselves. */
+
+@layer components {
+  /* ---------- the street of services ---------- */
+
+  .avenue-stage {
+    position: relative;
+    overflow: clip;
+    padding: 1.5rem 0 2.5rem;
+    background: linear-gradient(180deg, rgb(220 234 255 / 0), #dceaff 18%, #dceaff 86%, rgb(220 234 255 / 0));
+  }
+
+  .avenue-track {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 3.5rem 2.5rem;
+    padding: 0.5rem 1.25rem 0;
+  }
+
+  .avenue-cloud {
+    position: absolute;
+    width: clamp(6rem, 12vw, 11rem);
+    opacity: 0.9;
+  }
+
+  .avenue-cloud-1 {
+    top: 1rem;
+    left: 3%;
+  }
+
+  .avenue-cloud-2 {
+    top: 4rem;
+    right: 4%;
+  }
+
+  .shop {
+    --wall: var(--color-blush);
+    --trim: #ff2d8d;
+    --edge: #f3b3d0;
+    position: relative;
+    display: flex;
+    width: min(19rem, 100%);
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .shop-saas {
+    --wall: #dcebff;
+    --trim: #4561ff;
+    --edge: #b7cdf4;
+  }
+
+  .shop-blog-writing {
+    --wall: var(--color-butter);
+    --trim: #eaa800;
+    --edge: #ecd15f;
+  }
+
+  .shop-ai-integration {
+    --wall: var(--color-lilac);
+    --trim: #8b55f5;
+    --edge: #c6b0f2;
+  }
+
+  .shop-seo-management {
+    --wall: #dcf5e6;
+    --trim: #2f9e68;
+    --edge: #a9dcc0;
+  }
+
+  /* not positioned, and never moved: the link's cover must stay the size of the whole shop */
+  .shop-sign {
+    z-index: 2;
+    max-width: 100%;
+    margin-bottom: -0.9rem;
+    border-radius: 20px;
+    background: #fff;
+    padding: 0.55rem 1.1rem 0.65rem;
+    font-size: clamp(1.2rem, 1.7vw, 1.45rem);
+    line-height: 1.2;
+    white-space: nowrap;
+    box-shadow:
+      0 6px 0 var(--edge),
+      0 12px 20px rgb(40 10 90 / 0.14);
+    transition: color 0.2s;
+  }
+
+  .shop:hover .shop-sign {
+    color: var(--color-pink-deep);
+  }
+
+  .shop-front {
+    width: 100%;
+    border-radius: 30px 30px 6px 6px;
+    background: var(--wall);
+    padding: 1.5rem 0.9rem 0;
+    box-shadow:
+      0 8px 0 var(--edge),
+      0 20px 30px rgb(40 10 90 / 0.12);
+  }
+
+  .shop-awning {
+    display: block;
+    width: calc(100% + 2.6rem);
+    height: 2.4rem;
+    margin: 0 -1.3rem 0.8rem;
+    filter: drop-shadow(0 6px 4px rgb(40 10 90 / 0.14));
+  }
+
+  .awning-a {
+    fill: var(--trim);
+  }
+
+  .awning-b {
+    fill: #fff;
+  }
+
+  .shop-room {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.6rem;
+  }
+
+  .shop-window {
+    position: relative;
+    height: clamp(8rem, 23vh, 13rem);
+    flex: 1;
+    overflow: hidden;
+    border: 8px solid #fff;
+    border-radius: 20px 20px 6px 6px;
+    background: linear-gradient(180deg, #fff, #fbefff);
+  }
+
+  .shop-window svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transition: translate 0.35s var(--ease-pop);
+  }
+
+  .shop:hover .shop-window svg {
+    translate: 0 -5px;
+  }
+
+  /* the shutter only exists when there is a scroll to lift it */
+  .shutter {
+    position: absolute;
+    inset: 0;
+    display: none;
+    background: repeating-linear-gradient(180deg, #efe8ff 0 13px, #cdbff3 13px 16px);
+  }
+
+  .shutter::after {
+    content: "";
+    position: absolute;
+    bottom: 0.45rem;
+    left: 50%;
+    width: 2.6rem;
+    height: 0.5rem;
+    translate: -50% 0;
+    border-radius: 99px;
+    background: #8e7bc4;
+  }
+
+  .is-live .shutter {
+    display: block;
+  }
+
+  .shop-door {
+    position: relative;
+    width: 3.6rem;
+    height: clamp(6.5rem, 18vh, 10rem);
+    flex: none;
+    border: 6px solid #fff;
+    border-bottom: 0;
+    border-radius: 999px 999px 0 0;
+    background: var(--trim);
+  }
+
+  .shop-door::before {
+    content: "";
+    position: absolute;
+    top: 0.55rem;
+    left: 50%;
+    width: 1.5rem;
+    height: 1.5rem;
+    translate: -50% 0;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: #cfe6ff;
+  }
+
+  .shop-door i {
+    position: absolute;
+    top: 58%;
+    right: 0.4rem;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: #ffe66d;
+  }
+
+  .shop-summary {
+    max-width: 17rem;
+    margin-top: 1.5rem;
+    color: var(--color-muted);
+    font-size: 0.97rem;
+    line-height: 1.5;
+  }
+
+  .shop-more {
+    margin-top: 0.8rem;
+  }
+
+  .avenue-ground {
+    display: none;
+  }
+
+  /* the street proper: held on screen while it slides by */
+  .is-walking .avenue-stage {
+    display: flex;
+    height: calc(100vh - 68px);
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0.75rem 0 0;
+  }
+
+  .is-walking .avenue-track {
+    width: max-content;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    margin-block: auto;
+    padding: 0 10rem 0 max(2rem, calc((100vw - 76rem) / 2));
+  }
+
+  .is-walking .avenue-ground {
+    position: relative;
+    display: block;
+    height: clamp(6.5rem, 19vh, 11rem);
+    flex: none;
+  }
+
+  .avenue-ground::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 2.6rem;
+    border-top: 6px solid #fff;
+    background: repeating-linear-gradient(105deg, #dcd2f5 0 5.5rem, #cbbeee 5.5rem 5.8rem);
+  }
+
+  .avenue-scenery {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 200%;
+  }
+
+  .avenue-tree {
+    --tree: clamp(3rem, 8vh, 4.5rem);
+    bottom: 1.6rem;
+  }
+
+  .avenue-tree-1 {
+    left: 14%;
+  }
+
+  .avenue-tree-2 {
+    left: 31%;
+  }
+
+  .avenue-tree-3 {
+    left: 47%;
+  }
+
+  .avenue-tree-4 {
+    left: 63%;
+  }
+
+  .avenue-walker {
+    position: absolute;
+    bottom: 0.9rem;
+    left: clamp(1rem, 7vw, 7rem);
+    z-index: 3;
+    height: calc(100% - 0.5rem);
+    transform-origin: 50% 100%;
+  }
+
+  .avenue-walker img {
+    width: auto;
+    height: 100%;
+    filter: drop-shadow(0 10px 8px rgb(40 10 90 / 0.25));
+  }
+
+  /* ---------- a picture that builds itself beside its list ---------- */
+
+  .build-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "stage" "steps";
+  }
+
+  .build-grid > h2 {
+    grid-area: head;
+  }
+
+  .build-stage {
+    grid-area: stage;
+    position: sticky;
+    top: 4.25rem;
+    z-index: 3;
+    display: grid;
+    height: min(40vh, 21rem);
+    place-items: center;
+    background: var(--color-bg);
+    padding-block: 0.25rem;
+  }
+
+  .build-stage svg.blueprint {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 14px 16px rgb(40 10 90 / 0.2));
+  }
+
+  .build-steps {
+    grid-area: steps;
+  }
+
+  .build-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding-bottom: 1.6rem;
+  }
+
+  .is-live .build-step {
+    min-height: 8.5rem;
+  }
+
+  .build-num {
+    display: grid;
+    width: 2.8rem;
+    height: 2.8rem;
+    flex: none;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #ff5fa9, #ff2d8d);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    box-shadow: 0 5px 0 #b80f62;
+    transition:
+      background-color 0.3s,
+      scale 0.35s var(--ease-pop);
+  }
+
+  .build-step p {
+    padding-top: 0.45rem;
+    font-size: clamp(1.1rem, 1.7vw, 1.4rem);
+    font-weight: 700;
+    line-height: 1.45;
+    transition: color 0.3s;
+  }
+
+  /* lines still to come wait quietly */
+  .is-live .build-step:not(.is-on) .build-num {
+    background: #fff;
+    color: var(--color-dim);
+    box-shadow: 0 5px 0 #d8cdf3;
+    scale: 0.9;
+  }
+
+  .is-live .build-step:not(.is-on) p {
+    color: var(--color-dim);
+  }
+
+  .bp-glass {
+    fill: #ffe66d;
+    transition: fill 0.5s;
+  }
+
+  .is-live:not(.is-done) .bp-glass {
+    fill: #bfe0ff;
+  }
+
+  /* the plan is only there while there is still something to build */
+  .bp-plan {
+    transition: opacity 0.5s;
+  }
+
+  .build:not(.is-live) .bp-plan,
+  .build.is-done .bp-plan {
+    opacity: 0;
+  }
+
+  .bp-live {
+    fill: var(--color-pink-deep);
+    font-family: var(--font-display);
+    font-size: 24px;
+  }
+
+  @media (min-width: 900px) {
+    .build-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      grid-template-areas: "head stage" "steps stage";
+      grid-template-rows: auto 1fr;
+      column-gap: 3rem;
+    }
+
+    .build-stage {
+      top: 6.5rem;
+      height: min(33rem, calc(100vh - 8rem));
+      align-self: start;
+      background: transparent;
+    }
+
+    .build-steps {
+      padding-top: 1rem;
+    }
+
+    .is-live .build-step {
+      min-height: 10.5rem;
+    }
+
+    /* room for the last piece to land while the picture is still in view */
+    .is-live .build-steps {
+      padding-bottom: 14vh;
+    }
+  }
+
+  /* ---------- three sticky notes ---------- */
+
+  .fit-notes {
+    display: grid;
+    gap: 2rem;
+    margin-top: 2.75rem;
+  }
+
+  .fit-notes li {
+    position: relative;
+    border-radius: 6px 6px 30px 6px;
+    background: var(--color-butter);
+    padding: 2.1rem 1.6rem 1.7rem;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    line-height: 1.4;
+    rotate: -1.6deg;
+    box-shadow: 0 14px 20px rgb(40 10 90 / 0.13);
+  }
+
+  .fit-notes li::before {
+    content: "";
+    position: absolute;
+    top: -0.75rem;
+    left: 50%;
+    width: 5.5rem;
+    height: 1.5rem;
+    translate: -50% 0;
+    rotate: -3deg;
+    background: rgb(255 255 255 / 0.7);
+    box-shadow: 0 2px 6px rgb(40 10 90 / 0.14);
+  }
+
+  .fit-notes li:nth-child(2) {
+    background: #ffd9eb;
+    rotate: 1.4deg;
+  }
+
+  .fit-notes li:nth-child(3) {
+    background: #dcebff;
+    rotate: -0.8deg;
+  }
+
+  @media (min-width: 768px) {
+    .fit-notes {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* ---------- taking my glasses off ---------- */
+
+  .peek-switch {
+    cursor: pointer;
+  }
+
+  .peek-switch:focus-visible {
+    translate: -1.4rem 0;
+  }
+
+  .peek-frames {
+    transition: transform 0.45s var(--ease-pop);
+    transform-origin: 60px 34px;
+  }
+
+  .peek-switch[data-off="true"] .peek-frames {
+    transform: translateY(-22px) rotate(-9deg);
+  }
+
+  /* everything under the veil goes soft; the header and the buttons stay sharp */
+  .blur-veil {
+    position: fixed;
+    inset: 0;
+    z-index: 29;
+    pointer-events: none;
+    backdrop-filter: blur(3px) saturate(0.85);
+    animation: veil-in 0.5s ease both;
+  }
+
+  .peek-say {
+    position: fixed;
+    right: 5.5rem;
+    bottom: 10rem;
+    z-index: 31;
+    border-radius: 18px 18px 6px 18px;
+    background: #fff;
+    padding: 0.6rem 1rem;
+    font-weight: 700;
+    box-shadow:
+      0 4px 0 #d8cdf3,
+      0 12px 22px rgb(40 10 90 / 0.18);
+    animation: pop-in 0.4s var(--ease-pop) both;
+  }
+
+  @keyframes veil-in {
+    from {
+      backdrop-filter: blur(0);
+    }
+  }
+
+  @media (max-width: 1100px) {
+    .blur-veil,
+    .peek-say {
+      display: none;
+    }
+  }
+
+  html.calm .shop-sign,
+  html.calm .shop-window svg,
+  html.calm .build-num {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blur-veil,
+    .peek-say {
+      animation: none;
+    }
+
+    .peek-frames,
+    .shop-sign,
+    .shop-window svg,
+    .build-num,
+    .build-step p {
+      transition: none;
+    }
+  }
+}

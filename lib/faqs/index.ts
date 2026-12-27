@@ -253,12 +253,12 @@ export const FAQS: Record<string, Faq[]> = {
 
   "/contact": [
     q("Is getting a quote free?", `Yes. Asking costs nothing. ${TERMS.firstCall}`),
-    q("Do I have to write a long message?", "No. Tap what fits, add your name and where to reply, and use the last box only if you want to."),
+    q("Do I have to write a long message?", "No. Tap what fits and the message writes itself. Add your name, and change the words only if you want to."),
     q("How do I book the free call?", bookingAnswer),
     q("Should I email or message you?", "WhatsApp suits quick questions. Email is best for details, files and longer briefs."),
     q("When is a good time to call?", callTimeAnswer),
     q("What happens to the details I type in the form?", "They are only sent when you press send. The note is emailed to me through Resend, an email service, or opens in your own email or WhatsApp. This site keeps no copy."),
-    q("Will I get a copy of my note?", "When the site sends it, you get a short email listing what you tapped. If your own email app sends it, the copy is in your Sent folder."),
+    q("Will I get a copy of my note?", "The site may email you a short list of what you tapped. Either way your note reaches me and I reply myself. If your own email app sends it, the copy is in your Sent folder."),
     q("Am I committed once I ask for a quote?", "No. Nothing starts until you agree to the written quote, and half is paid to start after that."),
     q("Can recruiters contact you?", "You're welcome to get in touch by email or LinkedIn and say what the role is."),
     q("Do you work with clients in other time zones?", "Remote work is fine. We agree call times that suit both of us."),
@@ -304,7 +304,7 @@ export const FAQS: Record<string, Faq[]> = {
   ],
 
   "/privacy": [
-    q("Does this site use cookies?", "It sets no advertising or analytics cookies, and Microsoft Clarity is set to run without them. The booking window, which opens only when you ask for it, is Cal.com's and may set its own."),
+    q("Does this site use cookies?", "It sets no advertising or analytics cookies, and Microsoft Clarity is set to run without them. The booking calendar, which loads only when you ask for it, is Cal.com's and may set its own."),
     q("Is there any analytics or tracking?", "Yes. Microsoft Clarity records clicks, scrolling and replays of visits, without cookies. What you type into fields is hidden from it."),
     q("Does this site store my name or project details?", "No. A note you send is emailed to me through Resend or from your own app, and the site keeps no copy of it."),
     q("What data does the hosting company collect?", "Vercel processes technical request data, such as your IP address, to serve pages and keep them secure."),
