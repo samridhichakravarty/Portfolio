@@ -1,55 +1,56 @@
-// The copy the visitor gets. It holds the service they asked about, never anything they typed,
-// so the form can't be used to send someone else's message to a stranger.
-import { firstName, tags, type Note } from "../note";
+// The copy the sender gets: my reply, then their own words. Anyone can type someone else's
+// address into the form, so links, addresses and long numbers are taken out of this copy and
+// long messages are cut short.
+import { REPLY, cut, greetingName, tags, withoutLinks, words, type Note } from "../note";
 import { SITE } from "../site";
-import { button, escape, frame, heading, para, tagRow, title, type Mail } from "./shell";
+import { header } from "./header";
+import { card, escape, frame, linkLines, links, para, tagRow, type Mail } from "./shell";
 
-export function visitorMail(note: Note, base?: string): Mail {
-  const first = firstName(note.name);
+const COPY_LIMIT = 1500;
+
+export async function visitorMail(note: Note, base: string = SITE.url): Promise<Mail> {
+  const first = greetingName(note.name);
   const subject = `Got your note${first ? `, ${first}` : ""}!`;
   const picked = note.kind === "letter" ? [] : tags(note);
-  const next = [
-    "I read your note and get back to you by email.",
-    "We talk through what you need on a free first call.",
-    "You get a written quote. Nothing starts until you agree.",
-  ];
+  const said = cut(withoutLinks(words(note)), COPY_LIMIT);
+  const sign = withoutLinks(note.name);
+  const hello = first ? `Dear ${first},` : "Hello,";
   const host = new URL(SITE.url).host.replace(/^www\./, "");
 
   const body = [
-    title(first ? `Thanks, ${first}!` : "Thanks!"),
-    para(picked.length ? "Your note has landed in my inbox. You asked about:" : "Your note has landed in my inbox."),
+    card("My reply", hello, REPLY, "Samridhi", "pink"),
     tagRow(picked),
-    heading("What happens next"),
-    ...next.map((line, i) => `<p style="margin:0 0 6px"><span style="color:${["#ff2d8d", "#4561ff", "#b80f62"][i]}">&#10047;</span> ${escape(line)}</p>`),
-    `<p style="margin:18px 0 0">${button("Book a free call", SITE.bookingUrl)}</p>`,
+    card("You wrote", "Dear Samridhi,", said, sign),
+    links("pink"),
     para("Something to add? Just reply to this email."),
   ].join("");
 
   const text = [
-    first ? `Thanks, ${first}!` : "Thanks!",
-    "",
-    "Your note has landed in my inbox.",
-    picked.length ? `You asked about: ${picked.join(", ")}` : "",
-    "",
-    "What happens next",
-    ...next.map((line) => `- ${line}`),
-    "",
-    `Book a free call: ${SITE.bookingUrl}`,
-    "",
+    "My reply:",
+    hello,
+    REPLY,
     "Samridhi",
-    SITE.url,
-  ]
-    .filter((line, i, all) => line || all[i - 1])
-    .join("\n");
+    "",
+    "You wrote:",
+    "Dear Samridhi,",
+    said,
+    ...(sign ? [sign] : []),
+    "",
+    ...linkLines,
+    "",
+    "Something to add? Just reply to this email.",
+  ].join("\n");
+
+  const top = await header("theirs", first, base);
 
   return {
     subject,
     text,
+    inline: top.inline,
     html: frame({
       subject,
-      preheader: "Your note is in my inbox. Here's what happens next.",
-      header: "got-note",
-      alt: "Got your note!",
+      preheader: "Your note is in my inbox. Here's my reply.",
+      header: top,
       body,
       footer: `${escape(SITE.name)}, ${escape(SITE.role.toLowerCase().replace("seo", "SEO"))}<br><a href="${SITE.url}" style="color:#253fc7">${host}</a><br><br>You're getting this because this address was entered in the form on ${host}. If that wasn't you, ignore it and nothing else will arrive.`,
       base,

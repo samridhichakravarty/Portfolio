@@ -64,12 +64,13 @@ export async function POST(request: Request) {
   // Resend refuses (403) the site's own address until the domain is verified there.
   let verified = true;
   try {
+    const mine = await ownerMail(note);
     try {
-      await sendMail(key, { from, ...owner }, ownerMail(note));
+      await sendMail(key, { from, ...owner }, mine);
     } catch (error) {
       if ((error as { status?: number }).status !== 403) throw error;
       verified = false;
-      await sendMail(key, { from: TEST_SENDER, ...owner }, ownerMail(note));
+      await sendMail(key, { from: TEST_SENDER, ...owner }, mine);
     }
   } catch (error) {
     console.error("Note not sent:", (error as Error).message);
@@ -80,7 +81,7 @@ export async function POST(request: Request) {
   let copy = false;
   if (verified && allow(`to ${note.email.toLowerCase()}`, 2)) {
     try {
-      await sendMail(key, { from, to: note.email, replyTo: SITE.email }, visitorMail(note));
+      await sendMail(key, { from, to: note.email, replyTo: SITE.email }, await visitorMail(note));
       copy = true;
     } catch (error) {
       console.error("Copy not sent:", (error as Error).message);
