@@ -33,6 +33,35 @@ export function firstName(name: string): string {
   return /^[\p{L}\p{M}'’-]{1,20}$/u.test(first) ? first : "";
 }
 
+// The first name as a greeting writes it, with a capital.
+export function greetingName(name: string): string {
+  const first = firstName(name);
+  return first.charAt(0).toLocaleUpperCase("en") + first.slice(1);
+}
+
+// My answer to every note. The same words go to everyone, and both emails show them.
+export const REPLY = "Thank you for your note. I'll read it and reply by email. If you'd like to talk sooner, pick a time for a free call below.";
+
+// What the sender said: the words from the mail window or the letter box, or, if they cleared
+// them, the line their page had written for them.
+export function words(note: Note): string {
+  const said = note.message || (note.kind === "letter" ? "" : opening(note.services[0]));
+  return [said, note.about].filter(Boolean).join("\n\n");
+}
+
+// Links, addresses and long numbers are what a spammer would want delivered to a stranger,
+// so the sender's copy drops them.
+const HIDDEN = [
+  /[^\s@]+@[^\s@]+\.[^\s@]+/g,
+  /\b(?:https?:\/\/|www\.)\S*[^\s,.;:!?)]/gi,
+  /\b(?:[a-z0-9-]+\.)+(?:com|net|org|io|in|co|uk|us|ca|au|de|fr|ru|cn|ai|app|dev|me|ly|gl|cc|to|xyz|top|info|biz|pro|page|shop|store|online|site|live|club|link|click|tech|vip|icu)\b(?:[/?#](?:\S*[^\s,.;:!?)])?)?/gi,
+  /\+?\d(?:[\s().-]*\d){8,}/g,
+];
+
+export const withoutLinks = (text: string) => HIDDEN.reduce((clean, pattern) => clean.replace(pattern, "[removed]"), text);
+
+export const cut = (text: string, most: number) => (text.length > most ? `${text.slice(0, most).trimEnd()}…` : text);
+
 // The plain-text version, used for WhatsApp and the visitor's own email app.
 export function plainNote(name: string, message: string): string {
   return ["Hi Samridhi,", "", message.trim() || opening(), name.trim() ? `\n${name.trim()}` : ""].join("\n").trim();

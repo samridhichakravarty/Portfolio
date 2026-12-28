@@ -167,7 +167,7 @@ export const FAQS: Record<string, Faq[]> = {
     q("Should I email or message you?", "WhatsApp suits quick questions. Email is best for details, files and longer briefs."),
     q("When is a good time to call?", callTimeAnswer),
     q("What happens to the details I type in the form?", "They are only sent when you press send. The note is emailed to me through Resend, an email service, or opens in your own email or WhatsApp. This site keeps no copy."),
-    q("Will I get a copy of my note?", "The site may email you a short confirmation. Either way your note reaches me and I reply myself. If your own email app sends it, the copy is in your Sent folder."),
+    q("Will I get a copy of my note?", "Usually, yes: an email with my reply and your own words, with links and long numbers left out. Either way your note reaches me and I reply myself. If your own email app sends it, the copy is in your Sent folder."),
     q("Am I committed once I ask for a quote?", "No. Nothing starts until you agree to the written quote, and half is paid to start after that."),
     q("Can recruiters contact you?", "You're welcome to get in touch by email or LinkedIn and say what the role is."),
     q("Do you work with clients in other time zones?", "Remote work is fine. We agree call times that suit both of us."),

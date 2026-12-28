@@ -1,18 +1,20 @@
 // The email that brings a visitor's note to Samridhi.
-import { firstName, opening, tags, type Note } from "../note";
+import { REPLY, greetingName, tags, words, type Note } from "../note";
 import { SITE } from "../site";
-import { button, escape, frame, para, sheet, tagRow, title, type Mail } from "./shell";
+import { header } from "./header";
+import { button, card, escape, frame, linkLines, links, tagRow, type Mail } from "./shell";
 
-export function ownerMail(note: Note, base?: string): Mail {
-  const first = firstName(note.name);
+export async function ownerMail(note: Note, base: string = SITE.url): Promise<Mail> {
+  const first = greetingName(note.name);
   const who = first || "them";
   const letter = note.kind === "letter";
   const picked = tags(note);
   const subject = letter
     ? `New letter${first ? ` from ${first}` : " from your site"}`
     : `New note${first ? ` from ${first}` : " from your site"}${picked.length ? `: ${picked.join(" + ")}` : ""}`;
-  // the words the visitor saw on the page; without them, the line their page would have shown
-  const said = note.message || (letter ? "" : opening(note.services[0]));
+  const said = words(note);
+  const sign = note.name || note.email;
+  const hello = first ? `Dear ${first},` : "Hello,";
   const answer = `mailto:${note.email}?subject=${encodeURIComponent("Re: your note")}&body=${encodeURIComponent(`Hi ${first || "there"},\n\n`)}`;
 
   const details = [
@@ -20,36 +22,43 @@ export function ownerMail(note: Note, base?: string): Mail {
     ["Email", note.email],
   ].filter(([, value]) => value);
 
-  const written = [said, note.about]
-    .filter(Boolean)
-    .map((words) => para(escape(words).replace(/\n/g, "<br>")))
-    .join("");
-
   const body = [
-    title(letter ? `A letter${first ? ` from ${first}` : ""}` : first ? `${first} sent you a note` : "Someone sent you a note"),
     letter ? "" : tagRow(picked),
-    sheet(`${para("Dear Samridhi,")}${written}<p style="margin:0;text-align:right;font-weight:700">${escape(note.name || note.email)}</p>`),
+    card(`${first || "They"} wrote`, "Dear Samridhi,", said, sign),
+    card("My reply", hello, REPLY, "Samridhi", "pink"),
     `<p style="margin:0 0 18px">${details.map(([label, value]) => `<strong>${label}:</strong> ${escape(value)}`).join("<br>")}</p>`,
-    button(`Reply to ${who}`, answer),
+    `<div>${button(`Reply to ${who}`, answer)}</div>`,
+    links("lemon"),
   ].join("");
 
   const text = [
     subject,
     "",
+    `${first || "They"} wrote:`,
     "Dear Samridhi,",
-    [said, note.about].filter(Boolean).join("\n\n"),
+    said,
+    sign,
+    "",
+    "My reply:",
+    hello,
+    REPLY,
+    "Samridhi",
     "",
     ...details.map(([label, value]) => `${label}: ${value}`),
+    "",
+    ...linkLines,
   ].join("\n");
+
+  const top = await header("mine", first, base);
 
   return {
     subject,
     text,
+    inline: top.inline,
     html: frame({
       subject,
-      preheader: (said || note.about).slice(0, 120),
-      header: "new-note",
-      alt: "New note!",
+      preheader: said.slice(0, 120),
+      header: top,
       body,
       footer: `Sent from the form on <a href="${SITE.url}" style="color:#253fc7">${new URL(SITE.url).host.replace(/^www\./, "")}</a>. Press reply to answer ${escape(who)}.`,
       base,

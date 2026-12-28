@@ -7,7 +7,7 @@ export async function sendMail(key: string, { from, to, replyTo }: Envelope, mai
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", "User-Agent": "portfolio-site/1.0" },
-    body: JSON.stringify({ from, to, reply_to: replyTo, subject: mail.subject, html: mail.html, text: mail.text }),
+    body: JSON.stringify({ from, to, reply_to: replyTo, subject: mail.subject, html: mail.html, text: mail.text, attachments: mail.inline && [mail.inline] }),
     signal: AbortSignal.timeout(8000),
   });
   if (!response.ok) {

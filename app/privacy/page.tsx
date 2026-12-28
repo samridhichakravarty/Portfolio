@@ -39,8 +39,9 @@ const GROUPS: Group[] = [
               , an email service based in the United States, which keeps a record of each email, including what is in it, for 30 days. This site keeps no copy.
             </p>
             <p>
-              The site may also send a short copy to the email address you gave. It names the service you asked about, if any, and never repeats what you typed. To
-              stop floods of messages, the server briefly counts how many notes arrive from one IP address, and forgets it again.
+              The site may also send a copy to the email address you gave, with my standard reply and your own words. Links, email addresses and long numbers are
+              taken out of that copy, so the form can&apos;t be used to send them to someone else. To stop floods of messages, the server briefly counts how many
+              notes arrive from one IP address, and forgets it again.
             </p>
             <p>
               If the site can&apos;t send a note, or you choose WhatsApp or your own email app, that app opens with the message written, ready for you to send. Typed
