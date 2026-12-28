@@ -255,24 +255,3 @@ export function Mountain() {
     </svg>
   );
 }
-
-// A little pink car for work street.
-export function Car() {
-  return (
-    <svg viewBox="0 0 150 80" aria-hidden focusable="false">
-      <ellipse cx="76" cy="74" rx="68" ry="5" fill="#3a1f66" opacity="0.16" />
-      <path d="M10 60c-4 0-7-3-7-7V42c0-6 4-9 10-10l16-3 13-17c3-4 7-6 12-6h34c6 0 10 2 13 6l15 19 21 5c6 1 9 5 9 11v6c0 4-3 7-7 7Z" fill="url(#g-pink)" />
-      <path d="M46 16h18v17H33Zm26 0h19c3 0 6 1 8 4l10 13H72Z" fill="#cfe9ff" stroke="#fff" strokeWidth="3" strokeLinejoin="round" />
-      {[36, 112].map((x) => (
-        <g key={x} transform={`translate(${x} 60)`}>
-          <circle r="14" fill="#2a1e4f" />
-          <g className="hub">
-            <circle r="6" fill="#fff" />
-            <path d="M-10 0h20M0-10v20" stroke="#fff" strokeWidth="2.5" />
-          </g>
-        </g>
-      ))}
-      <circle cx="138" cy="44" r="4" fill="#ffe66d" />
-    </svg>
-  );
-}

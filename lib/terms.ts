@@ -1,4 +1,4 @@
-// Your working terms. FAQs, service pages and the quote section all read from here,
+// Your working terms. FAQs, service pages and the contact form all read from here,
 // so change a term once and the whole site follows.
 
 export const TERMS = {

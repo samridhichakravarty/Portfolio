@@ -1,88 +1,74 @@
 import Link from "next/link";
-import { Sticker } from "@/components/fun/Sticker";
 import { StickerCount } from "@/components/fun/StickerBook";
 import { Switches } from "@/components/fun/Switches";
-import { Planet } from "@/components/site/Planet";
-import { CallButton } from "@/components/ui/CallButton";
-import { GitHub, LinkedIn, Mail, WhatsApp } from "@/components/ui/Icons";
-import { SERVICES } from "@/lib/services";
-import { SITE, mailLink, waLink } from "@/lib/site";
+import { ContactList } from "@/components/site/ContactList";
+import { CITIES, COUNTRIES, placeHref } from "@/lib/places";
+import { SERVICES, serviceHref } from "@/lib/services";
+import { NAV, SITE } from "@/lib/site";
 
-const column = (title: string, links: { href: string; label: string }[]) => (
-  <div>
-    <h2 className="mag-title back-head">{title}</h2>
-    <ul>
-      {links.map((l) => (
-        <li key={l.href}>
-          <Link href={l.href}>{l.label}</Link>
-        </li>
-      ))}
-    </ul>
-  </div>
-);
+const PAGES = [
+  ...NAV,
+  { href: "/skills", label: "Skills" },
+  { href: "/process", label: "How I work" },
+  { href: "/resume", label: "Résumé" },
+  { href: "/contact", label: "Say hello" },
+];
 
-// The back cover.
+// The back cover: who, where to go, what to hire for, how to reach me, and the countries.
 export function Footer() {
   return (
     <footer className="back">
       <div className="wrap">
-        <div className="relative">
-          <p className="mag-title back-title">Let&apos;s make something that pops.</p>
-          <Sticker art="wink" size={170} delay={0.6} className="!absolute right-0 top-2 max-lg:!hidden" />
-          <div className="back-acts">
-            <Link href="/contact#note" className="burst">
+        <div className="foot-cols">
+          <div>
+            <p className="foot-name">{SITE.short}</p>
+            <p className="foot-role">Freelance web developer &amp; SEO</p>
+            <Link href="/contact#note" className="btn btn-pink mt-6">
               Get a quote
             </Link>
-            <a href={mailLink("Project enquiry", "Hi Samridhi,\n\n")} className="act" data-burst>
-              <Mail /> Email
-            </a>
-            <a href={waLink("Hi Samridhi, I'd like to talk about a project.")} target="_blank" rel="noopener noreferrer" className="act" data-burst>
-              <WhatsApp /> WhatsApp
-            </a>
-            <CallButton className="act" />
           </div>
-        </div>
 
-        <div className="back-cols">
-          {column("Services", SERVICES.map((s) => ({ href: `/services/${s.slug}`, label: s.name })))}
-          {column("Explore", [
-            { href: "/work", label: "Work" },
-            { href: "/experience", label: "Experience" },
-            { href: "/skills", label: "Skills" },
-            { href: "/blog", label: "Blog" },
-            { href: "/process", label: "How I work" },
-            { href: "/about", label: "About" },
-            { href: "/resume", label: "Résumé" },
-          ])}
-          <div>
-            <h2 className="mag-title back-head">Say hello</h2>
-            <ul>
-              <li>
-                <a className="break-all" href={`mailto:${SITE.email}`}>
-                  {SITE.email}
-                </a>
-              </li>
-              <li>
-                {SITE.base}, working worldwide
-              </li>
-              <li className="flex gap-5 pt-2">
-                <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer me" className="act !text-base">
-                  <LinkedIn /> LinkedIn
-                </a>
-                <a href={SITE.github} target="_blank" rel="noopener noreferrer me" className="act !text-base">
-                  <GitHub /> GitHub
-                </a>
-              </li>
-              <li className="pt-1">
-                <Link href="/contact" className="act !text-base">
-                  All ways to reach me
-                </Link>
-              </li>
+          <nav aria-label="Pages">
+            <h2 className="foot-head">Pages</h2>
+            <ul className="foot-pages">
+              {PAGES.map((p) => (
+                <li key={p.href}>
+                  <Link href={p.href}>{p.label}</Link>
+                </li>
+              ))}
             </ul>
+          </nav>
+
+          <nav aria-label="Services">
+            <h2 className="foot-head">Services</h2>
+            <ul>
+              {SERVICES.map((s) => (
+                <li key={s.slug}>
+                  <Link href={serviceHref(s.slug)}>{s.name}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div>
+            <h2 className="foot-head">Contact</h2>
+            <ContactList />
           </div>
         </div>
 
-        <Planet />
+        <nav aria-label="Countries and cities" className="foot-countries">
+          <h2>Countries</h2>
+          <ul>
+            {COUNTRIES.map((country) => (
+              <li key={country.slug}>
+                <Link href={placeHref(country)}>{country.name}</Link>
+              </li>
+            ))}
+          </ul>
+          <Link href="/cities" className="foot-all">
+            All {CITIES.length} cities
+          </Link>
+        </nav>
 
         <div className="back-foot">
           <StickerCount />

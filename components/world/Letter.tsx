@@ -3,10 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Seal } from "@/components/scenes/Seal";
 import { Mail, WhatsApp } from "@/components/ui/Icons";
-import { LIMITS, validEmail } from "@/lib/note";
+import { LIMITS, opening, validEmail } from "@/lib/note";
 import { openEmail, openWhatsApp } from "@/lib/send";
 
-const START = "I'd like to talk about a project.";
+const START = opening();
 
 // The letter box on the home page. It sends straight to Samridhi's inbox, or opens in the visitor's
 // own WhatsApp or email app, already filled in.

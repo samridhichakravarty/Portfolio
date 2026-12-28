@@ -6,7 +6,9 @@ import { Faq } from "@/components/Faq";
 import { Collectible } from "@/components/fun/StickerBook";
 import { JsonLd } from "@/components/site/JsonLd";
 import { PageTransition } from "@/components/site/PageTransition";
+import { JumpBar, type Jump } from "@/components/ui/JumpBar";
 import { PageHero } from "@/components/ui/PageHero";
+import { Part } from "@/components/ui/Part";
 import { STRENGTHS } from "@/lib/data";
 import { faqsFor } from "@/lib/faqs";
 import { profilePageLd } from "@/lib/schema";
@@ -23,6 +25,13 @@ export const metadata: Metadata = pageMeta({
 });
 
 const BADGES = ["!bg-blush", "!bg-sky-soft", "!bg-butter", "!bg-lilac", "!bg-surface", "!bg-blush"];
+
+const JUMPS: Jump[] = [
+  { id: "story", label: "My story" },
+  { id: "together", label: "Working together" },
+  { id: "strengths", label: "Strengths" },
+  { id: "faq", label: "Questions" },
+];
 
 export default function About() {
   return (
@@ -47,7 +56,7 @@ export default function About() {
               height={1448}
               preload
               sizes="(min-width: 1024px) 22rem, 90vw"
-              className="h-auto w-full rounded-[12px]"
+              className="h-auto w-full rounded-field"
             />
           </figure>
         }
@@ -60,13 +69,11 @@ export default function About() {
         </Link>
       </PageHero>
 
-      <section className="section">
-        <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.4fr]">
-          <div>
-            <h2 className="h-section focus-in">How I got here</h2>
-            <Collectible art="daisy" size={96} className="mt-6 max-lg:!w-16" />
-          </div>
-          <div className="prose">
+      <JumpBar items={JUMPS} />
+
+      <Part id="story" tint="sky" title="How I got here">
+        <div className="grid items-start gap-6 lg:grid-cols-[1.6fr_1fr]">
+          <div className="card prose max-w-none p-6 md:p-9">
             <p>I like taking one problem from the first conversation all the way to the search results, and that is what I do for the people who hire me.</p>
             <p>
               I started by writing web content at HRanker, from April 2024 to September 2025, and in 2025 I spent two months at ScaleneWorks building web applications
@@ -79,45 +86,40 @@ export default function About() {
             </p>
             <p>I&apos;m also studying Computer Science Engineering (AI and Data Science) at Poornima University.</p>
           </div>
+          <Collectible art="daisy" size={96} className="justify-self-center max-lg:!w-16" />
         </div>
-      </section>
+      </Part>
 
-      <section className="section !pt-0">
-        <div className="wrap">
-          <h2 className="h-section focus-in">What working with me looks like</h2>
-          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {TERM_LINES.map((t, i) => (
-              <li key={t.label} className={`card rise p-6 ${BADGES[i % BADGES.length]}`}>
-                <p className="font-bold">{t.label}</p>
-                <p className="mt-2 font-display text-2xl font-bold tracking-tight">{t.value}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-8 text-muted">
-            The full path from first call to launch is on the{" "}
-            <Link href="/process" className="link">
-              process page
-            </Link>
-            .
-          </p>
-        </div>
-      </section>
-
-      <section className="section !pt-0">
-        <div className="wrap">
-          <h2 className="h-section focus-in">What I bring along</h2>
-          <ul className="mt-10 flex flex-wrap gap-4">
-            {STRENGTHS.map((s, i) => (
-              <li key={s} className={`sticky-note rise px-7 py-5 font-display text-2xl font-bold ${i % 2 ? "!-rotate-1" : ""}`}>
-                {s}
-              </li>
-            ))}
-          </ul>
-          <Link href="/skills" className="btn btn-line mt-10">
-            Take the eye test with my skills
+      <Part id="together" tint="butter" title="What working with me looks like">
+        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {TERM_LINES.map((t, i) => (
+            <li key={t.label} className={`card rise p-6 ${BADGES[i % BADGES.length]}`}>
+              <p className="font-bold">{t.label}</p>
+              <p className="mt-2 font-display text-2xl font-bold tracking-tight">{t.value}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-8 text-muted">
+          The full path from first call to launch is on the{" "}
+          <Link href="/process" className="link">
+            process page
           </Link>
-        </div>
-      </section>
+          .
+        </p>
+      </Part>
+
+      <Part id="strengths" tint="lilac" title="What I bring along">
+        <ul className="flex flex-wrap gap-4">
+          {STRENGTHS.map((s, i) => (
+            <li key={s} className={`sticky-note rise px-7 py-5 font-display text-2xl font-bold ${i % 2 ? "!-rotate-1" : ""}`}>
+              {s}
+            </li>
+          ))}
+        </ul>
+        <Link href="/skills" className="btn btn-line mt-10">
+          Take the eye test with my skills
+        </Link>
+      </Part>
 
       <Faq items={faqsFor("/about")} title="About working with me" />
       <CtaBand />

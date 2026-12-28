@@ -141,13 +141,13 @@ export function WorldMotion() {
         const restill = new ResizeObserver(still);
         restill.observe(land);
         sheets.forEach((s) => s.draw(0));
-        const all = [hello, tech];
-        all.forEach((v) => (v.controls = true));
+        // the films start on their poster picture and play from their own buttons
+        [hello, tech].forEach((v) => v.currentTime > 0 && v.load());
         return () => {
           settle?.kill();
           resized.disconnect();
           restill.disconnect();
-          all.forEach((v) => (v.controls = false));
+          [hello, tech].forEach((v) => v.pause());
         };
       }
 
@@ -157,6 +157,7 @@ export function WorldMotion() {
       const helloAt = scrubber(hello);
       const techAt = scrubber(tech);
       hello.preload = tech.preload = "auto";
+      tech.pause(); // it may still be playing from the still version
       // the first film says hello by itself; scrolling takes over from there
       let greetingPlays = scrollY < 40;
       if (greetingPlays) hello.play().catch(() => helloAt.to(GREETING));
@@ -422,29 +423,6 @@ export function WorldMotion() {
           .fromTo(trail, { strokeDasharray: length, strokeDashoffset: length }, { strokeDashoffset: 0, duration: 2.4, ease: "none" })
           .from(mountain.querySelectorAll(".camp"), { autoAlpha: 0, scale: 0.3, duration: 0.45, ease: "back.out(2)", stagger: 0.42 }, 0)
           .from(mountain.querySelector("[data-peak-flag]"), { scaleX: 0, svgOrigin: "403 20", duration: 0.5 }, ">-0.3");
-      });
-
-      // billboards swing up from their posts, and a car drives by
-      $$(".bill").forEach((el) => {
-        later(el, () => {
-          gsap.from(el.querySelector(".poster"), {
-            rotationX: -85,
-            autoAlpha: 0,
-            transformOrigin: "50% 100%",
-            transformPerspective: 900,
-            duration: 0.9,
-            ease: "back.out(1.5)",
-            scrollTrigger: { trigger: el, start: "top 80%", toggleActions: "play none none reverse" },
-          });
-        });
-      });
-      const car = $("[data-car]");
-      later(car.parentElement!, () => {
-        gsap.fromTo(car, { x: () => -car.offsetWidth }, {
-          x: () => car.parentElement!.clientWidth,
-          ease: "none",
-          scrollTrigger: { trigger: car.parentElement, start: "top bottom", end: "top 15%", scrub: 0.4, invalidateOnRefresh: true },
-        });
       });
 
       // the envelope opens and the letter slides out

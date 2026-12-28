@@ -3,8 +3,7 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
-import Link from "next/link";
-import { useRef, ViewTransition, type ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { Cloud, Defs, Tree } from "@/components/world/art";
 import { SERVICES, type ServiceSlug } from "@/lib/services";
 import { useScene } from "./useScene";
@@ -169,13 +168,12 @@ export function ShopStreet() {
         <ul className="avenue-track">
           {SERVICES.map((s) => (
             <li key={s.slug} className={`shop shop-${s.slug}`}>
-              <ViewTransition name={`service-${s.slug}`} share="morph" default="none">
-                <h2 className="shop-sign">
-                  <Link href={`/services/${s.slug}`} className="after:absolute after:inset-0">
-                    {s.name}
-                  </Link>
-                </h2>
-              </ViewTransition>
+              <p className="shop-sign">
+                {/* the sections are on this same page, further down */}
+                <a href={`#${s.slug}`} className="after:absolute after:inset-0">
+                  {s.name}
+                </a>
+              </p>
               <div className="shop-front" aria-hidden>
                 <Awning />
                 <div className="shop-room">

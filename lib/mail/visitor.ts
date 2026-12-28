@@ -1,17 +1,15 @@
-// The copy the visitor gets. It holds only what they tapped, never anything they typed,
+// The copy the visitor gets. It holds the service they asked about, never anything they typed,
 // so the form can't be used to send someone else's message to a stranger.
 import { firstName, tags, type Note } from "../note";
 import { SITE } from "../site";
 import { button, escape, frame, heading, para, tagRow, title, type Mail } from "./shell";
-
-const WAYS = { email: "by email", whatsapp: "on WhatsApp", call: "to arrange a call" } as const;
 
 export function visitorMail(note: Note, base?: string): Mail {
   const first = firstName(note.name);
   const subject = `Got your note${first ? `, ${first}` : ""}!`;
   const picked = note.kind === "letter" ? [] : tags(note);
   const next = [
-    `I read your note and get back to you ${WAYS[note.replyBy]}.`,
+    "I read your note and get back to you by email.",
     "We talk through what you need on a free first call.",
     "You get a written quote. Nothing starts until you agree.",
   ];
@@ -19,7 +17,7 @@ export function visitorMail(note: Note, base?: string): Mail {
 
   const body = [
     title(first ? `Thanks, ${first}!` : "Thanks!"),
-    para(picked.length ? "Your note has landed in my inbox. Here's what you picked:" : "Your note has landed in my inbox."),
+    para(picked.length ? "Your note has landed in my inbox. You asked about:" : "Your note has landed in my inbox."),
     tagRow(picked),
     heading("What happens next"),
     ...next.map((line, i) => `<p style="margin:0 0 6px"><span style="color:${["#ff2d8d", "#4561ff", "#b80f62"][i]}">&#10047;</span> ${escape(line)}</p>`),
@@ -31,7 +29,7 @@ export function visitorMail(note: Note, base?: string): Mail {
     first ? `Thanks, ${first}!` : "Thanks!",
     "",
     "Your note has landed in my inbox.",
-    picked.length ? `You picked: ${picked.join(", ")}` : "",
+    picked.length ? `You asked about: ${picked.join(", ")}` : "",
     "",
     "What happens next",
     ...next.map((line) => `- ${line}`),

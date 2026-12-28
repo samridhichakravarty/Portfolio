@@ -4,6 +4,8 @@ import { BookCall } from "@/components/BookCall";
 import { Sticker } from "@/components/fun/Sticker";
 import { Actor, Sprite } from "./Actor";
 import { BalloonBunch, Cloud, PlaneBack, PlaneFront } from "./art";
+import { CalmNote } from "./CalmNote";
+import { FilmPlay } from "./FilmPlay";
 import { ART } from "./manifest";
 
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
@@ -73,11 +75,14 @@ export function TakeOff() {
           </h1>
         </div>
 
+        <CalmNote />
+
         <div className="film" data-films>
           <div className="frame" data-frame>
             {FILMS.map((film) => (
               <figure key={film.id} className={`reel reel-${film.id}`} data-reel={film.id}>
                 <video data-intro={film.id} src={`/media/intro/${film.id}.mp4`} poster={`/media/intro/${film.id}.webp`} muted playsInline preload="metadata" aria-label={film.label} />
+                <FilmPlay name={film.caption} />
                 <figcaption>{film.caption}</figcaption>
               </figure>
             ))}

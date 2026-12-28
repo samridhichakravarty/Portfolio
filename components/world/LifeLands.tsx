@@ -1,63 +1,12 @@
 import Link from "next/link";
 import { BookCall } from "@/components/BookCall";
 import { CallButton } from "@/components/ui/CallButton";
-import { DEMOS } from "@/components/work/Demos";
-import { FREELANCE, PROJECTS, ROLES } from "@/lib/data";
+import { FREELANCE, ROLES } from "@/lib/data";
 import { Cloud, Tree } from "./art";
-import { Car } from "./art-lands";
 import { Letter } from "./Letter";
 import { Floater, Flowers, Way } from "./parts";
 
-// After the five services: things built, the jobs so far, freelance work and a place to write.
-
-export function WorkStreet() {
-  return (
-    <section className="scene zone street" data-scene aria-labelledby="work-h" id="work-street">
-      <Way at="st0" />
-      <div className="zone-head mid" data-pop>
-        <h2 id="work-h" className="ribbon ribbon-blue">
-          <span>Work street</span>
-        </h2>
-        <p className="zone-sum">Two products I built from end to end.</p>
-      </div>
-      <Way at="st1" />
-      <ul className="bills">
-        {PROJECTS.map((project) => {
-          const Demo = DEMOS[project.slug];
-          return (
-            <li key={project.slug} className="bill">
-              <div className="poster">
-                <div className="face face-screen">
-                  <Demo />
-                </div>
-                <span className="sketch">Illustration</span>
-              </div>
-              <h3>{project.title}</h3>
-              <p>{project.kind}</p>
-              <Link href={`/work/${project.slug}`} className="toy toy-white toy-small">
-                How it was built
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-      <Way at="st2" />
-      <div className="car-lane" aria-hidden>
-        <span className="car" data-car>
-          <Car />
-        </span>
-      </div>
-      <div className="zone-go" data-pop>
-        <Link href="/work" className="toy toy-pink">
-          See all the work
-        </Link>
-      </div>
-      <Way at="st3" />
-      <Tree colour="pink" className="t1" />
-      <Tree colour="lemon" className="t2" />
-    </section>
-  );
-}
+// After the five services: the jobs so far, freelance work and a place to write.
 
 const Stars = () => (
   <span className="stars" aria-hidden>
@@ -99,7 +48,7 @@ export function ClimbLand() {
               <div>
                 <p>{role.summary}</p>
                 <p>{role.forClients}</p>
-                <Link href={`/experience/${role.slug}`}>The full story of this level</Link>
+                <Link href={`/experience#${role.slug}`}>The full story of this level</Link>
               </div>
             </details>
           </li>
@@ -146,7 +95,7 @@ export function FreelanceCamp() {
         <Link href="/contact#note" className="toy toy-pink">
           Start a project
         </Link>
-        <Link href="/experience/freelance" className="toy toy-white">
+        <Link href="/work" className="toy toy-white">
           About my freelance work
         </Link>
       </div>

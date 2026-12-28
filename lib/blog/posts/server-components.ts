@@ -29,7 +29,7 @@ export const serverComponents: Post = {
     h("A naming trap"),
     p("There is no special directive for Server Components. 'use server' marks Server Functions, which is a different thing [2]."),
     h("A simple rule"),
-    p("Start every component on the server, then move only the interactive parts to the client. This site follows that rule: its pages are prerendered, and only interactive pieces such as the quote builder and the map menu are Client Components."),
+    p("Start every component on the server, then move only the interactive parts to the client. This site follows that rule: its pages are prerendered, and only interactive pieces such as the contact form and the map menu are Client Components."),
   ],
   faqs: [
     { q: "What are React Server Components?", a: "Components that render ahead of time, on a server or at build time, separately from the app running in the browser [2]." },

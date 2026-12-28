@@ -48,7 +48,7 @@ export function SourceRail({ sources }: { sources: Source[] }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-lit={lit.includes(s.id)}
-                className="block rounded-3xl bg-surface p-3.5 shadow-[0_5px_0_#d8cdf3] transition-all duration-500 data-[lit=true]:-translate-x-2 data-[lit=true]:bg-butter data-[lit=true]:shadow-[0_5px_0_#dcab1c]"
+                className="block rounded-card bg-surface p-3.5 shadow-[0_5px_0_#d8cdf3] transition-all duration-500 data-[lit=true]:-translate-x-2 data-[lit=true]:bg-butter data-[lit=true]:shadow-[0_5px_0_#dcab1c]"
               >
                 <span className="font-display text-sm font-bold text-pink-deep">
                   [{s.id}] {s.publisher}
