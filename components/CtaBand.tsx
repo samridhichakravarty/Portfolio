@@ -9,8 +9,8 @@ export function CtaBand({ title = "Have something in mind?", text = "Tell me wha
   return (
     <section className="section !pt-0" aria-labelledby="cta-title">
       <div className="wrap">
-        <div className="rim unroll relative rounded-[30px] !bg-butter px-6 py-12 md:px-14 md:py-16">
-          <Sticker art="smile" size={130} className="deco -right-4 -top-10 max-sm:!w-20" />
+        <div className="rim unroll relative rounded-panel !bg-butter px-6 py-12 md:px-14 md:py-16">
+          <Sticker art="smile" size={130} className="deco right-6 top-6 max-md:hidden" />
           <h2 id="cta-title" className="h-section max-w-[18ch]">
             {title}
           </h2>

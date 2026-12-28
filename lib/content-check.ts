@@ -5,6 +5,7 @@ import { FAQS } from "./faqs";
 import type { Faq } from "./faqs/types";
 import { PLACES, placeHref, placeTitle, type Place } from "./places";
 import { ROUTES } from "./routes";
+import { SERVICES, serviceHref } from "./services";
 
 const FAQ_COUNT = 10;
 const MIN_POSTS = 10;
@@ -80,8 +81,12 @@ export function contentProblems(): string[] {
   const postPaths = new Set(POSTS.map((p) => `/blog/${p.slug}`));
   for (const route of ROUTES) if (!postPaths.has(route.path)) checkFaqs(route.path, FAQS[route.path]);
 
-  const routePaths = new Set(ROUTES.map((r) => r.path));
-  for (const key of Object.keys(FAQS)) if (!routePaths.has(key)) problems.push(`FAQs written for ${key}, which is not a page`);
+  // the five services share one page, and each section of it keeps its own ten questions
+  const sections = SERVICES.map((s) => serviceHref(s.slug));
+  for (const section of sections) checkFaqs(section, FAQS[section]);
+
+  const known = new Set([...ROUTES.map((r) => r.path), ...sections]);
+  for (const key of Object.keys(FAQS)) if (!known.has(key)) problems.push(`FAQs written for ${key}, which is not a page`);
 
   placeProblems(problems);
 

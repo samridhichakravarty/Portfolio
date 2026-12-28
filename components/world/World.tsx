@@ -1,7 +1,7 @@
 import { Actor, Sprite } from "./Actor";
 import { Defs } from "./art";
 import { QuestionTree, ReadingRoom, RoadScene, Toolbox, WebsitesLand } from "./Land";
-import { ClimbLand, FreelanceCamp, PostOffice, WorkStreet } from "./LifeLands";
+import { ClimbLand, FreelanceCamp, PostOffice } from "./LifeLands";
 import { ART } from "./manifest";
 import { BookLand, FactoryLand, GardenLand, SummitLand } from "./ServiceLands";
 import { TakeOff } from "./TakeOff";
@@ -26,7 +26,6 @@ export function World() {
         <ReadingRoom />
         <GardenLand />
         <SummitLand />
-        <WorkStreet />
         <ClimbLand />
         <FreelanceCamp />
         <Toolbox />

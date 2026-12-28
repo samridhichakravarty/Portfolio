@@ -5,5 +5,5 @@ export const size = ogSize;
 export const contentType = "image/png";
 
 export default function Image() {
-  return ogImage("Say hello", "Tap a few choices and your note writes itself.");
+  return ogImage("Say hello", "Your note is already half written.");
 }

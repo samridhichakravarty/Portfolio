@@ -53,6 +53,42 @@
     text-shadow: 0 2px 0 #fff;
   }
 
+  /* the main pages, on every page but Home; small screens use the Map */
+  .hud-nav {
+    display: none;
+  }
+
+  @media (min-width: 900px) {
+    .hud-nav {
+      display: block;
+    }
+  }
+
+  .hud-nav ul {
+    display: flex;
+    gap: 0.2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hud-nav a {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 0.35rem 0.85rem;
+    font-weight: 800;
+    transition: background-color 0.2s;
+  }
+
+  .hud-nav a:hover {
+    background: rgb(255 255 255 / 0.7);
+  }
+
+  .hud-nav a[aria-current="page"] {
+    background: #fff;
+    box-shadow: 0 3px 0 #cfc4e6;
+  }
+
   .map-menu {
     position: fixed;
     inset: 0;
@@ -721,6 +757,67 @@
 
   html:not(.motion) .reel video {
     border: 8px solid #fff;
+    cursor: pointer;
+  }
+
+  /* the still version's own play button, in place of the browser's player bar */
+  .reel-play {
+    position: absolute;
+    right: 1.4rem;
+    bottom: 1.4rem;
+    display: grid;
+    width: 3.4rem;
+    height: 3.4rem;
+    place-items: center;
+    border: 3px solid #fff;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #ff5fa9, #ff2d8d);
+    box-shadow: 0 5px 0 #b80f62, 0 12px 18px rgb(40 10 90 / 0.3);
+    color: #fff;
+    cursor: pointer;
+    transition:
+      translate 0.2s var(--ease-pop),
+      box-shadow 0.2s var(--ease-pop);
+  }
+
+  .reel-play:hover {
+    translate: 0 -3px;
+    box-shadow: 0 8px 0 #b80f62, 0 16px 22px rgb(40 10 90 / 0.3);
+  }
+
+  .reel-play:active {
+    translate: 0 4px;
+    box-shadow: 0 1px 0 #b80f62, 0 6px 10px rgb(40 10 90 / 0.3);
+  }
+
+  .reel-play svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: currentColor;
+  }
+
+  html.motion .reel-play,
+  .calm-note {
+    display: none;
+  }
+
+  html.calm .calm-note {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem 0.9rem;
+    margin: 1.5rem 0 0;
+    font-weight: 800;
+  }
+
+  /* with the device itself set to reduce motion, the switch could not turn anything on */
+  @media (prefers-reduced-motion: reduce) {
+    html.calm .calm-note {
+      display: none;
+    }
   }
 
   html:not(.motion) .flyer {
@@ -2224,14 +2321,6 @@
 
   /* ---------- footer and phone bar ---------- */
 
-  .mag-title {
-    font-family: var(--font-display);
-    font-weight: 400;
-    line-height: 0.98;
-    letter-spacing: 0;
-    text-wrap: balance;
-  }
-
   /* words with a thick underline */
   .act {
     display: inline-flex;
@@ -2268,69 +2357,115 @@
     position: relative;
     overflow: clip;
     background: linear-gradient(180deg, #e7dcff 0, #dcecff 55%, #c9e4ff 100%);
-    padding-block: clamp(5rem, 9vw, 8rem) clamp(6.5rem, 8vw, 4rem);
+    padding-block: clamp(3.5rem, 6vw, 5.5rem) clamp(6.5rem, 8vw, 4rem);
     color: var(--color-ink);
   }
 
-  .back-title {
-    max-width: 12ch;
+  .foot-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.75rem 2rem;
+  }
+
+  @media (min-width: 640px) {
+    .foot-cols {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .foot-cols {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.35fr);
+    }
+  }
+
+  .foot-name {
+    margin: 0;
     color: #ff2d8d;
-    font-size: clamp(3.2rem, 9.5vw, 9rem);
-    line-height: 0.93;
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 3.4vw, 3.1rem);
+    line-height: 1.05;
     text-shadow: 0 0.05em 0 #b80f62;
   }
 
-  .back-acts {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1.4rem 1.1rem;
-    margin-top: 2.5rem;
+  .foot-role {
+    margin: 0.5rem 0 0;
+    font-weight: 700;
   }
 
-  .back-acts .act,
-  .back-acts .burst {
-    display: inline-flex;
-    align-items: center;
-    border-radius: 999px;
-    padding: 0.75rem 1.35rem;
-    background: #fff;
-    box-shadow: 0 6px 0 #b9a8e6;
-    font-family: var(--font-sans);
-    font-size: 1.15rem;
-    font-weight: 800;
-    line-height: 1.2;
-    text-decoration: none;
-    transition: translate 0.2s var(--ease-pop);
-  }
-
-  .back-acts .burst {
-    background: linear-gradient(180deg, #ff5fa9, #ff2d8d);
-    box-shadow: 0 6px 0 #b80f62;
-    color: #fff;
-  }
-
-  .back-acts .act:hover,
-  .back-acts .burst:hover {
-    translate: 0 -3px;
-  }
-
-  .back-cols {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-    gap: 2.75rem 2rem;
-    margin-top: clamp(4rem, 8vw, 6.5rem);
-  }
-
-  .back h2.back-head {
+  .back h2.foot-head {
     margin-bottom: 0.9rem;
-    font-size: 1.6rem;
+    font-size: 1.5rem;
     line-height: 1.1;
   }
 
-  .back-cols li {
-    padding-block: 0.2rem;
+  .foot-cols ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .foot-cols li {
+    padding-block: 0.22rem;
+    break-inside: avoid;
     line-height: 1.45;
+  }
+
+  .foot-pages {
+    columns: 2;
+    column-gap: 1.5rem;
+  }
+
+  /* every way to reach me, each with its own little round badge */
+  .contacts a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  .contacts svg {
+    width: 1.9rem;
+    height: 1.9rem;
+    flex: none;
+    border-radius: 999px;
+    padding: 0.4rem;
+    background: #fff;
+    box-shadow: 0 3px 0 #b9a8e6;
+    color: #b80f62;
+  }
+
+  .foot-countries {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.6rem 1.4rem;
+    margin-top: 3rem;
+    border-block: 2px dashed rgb(90 60 160 / 0.28);
+    padding-block: 1.1rem;
+  }
+
+  .back .foot-countries h2 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  .foot-countries ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .back a.foot-all {
+    margin-left: auto;
+    font-weight: 800;
+    text-decoration: underline;
+    text-decoration-thickness: 0.15em;
+    text-underline-offset: 0.3em;
   }
 
   .back a:not([class]):hover {

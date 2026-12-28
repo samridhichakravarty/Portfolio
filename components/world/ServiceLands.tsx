@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { serviceBySlug, type ServiceSlug } from "@/lib/services";
+import { serviceBySlug, serviceHref, type ServiceSlug } from "@/lib/services";
 import { Cloud, Tree } from "./art";
 import { Bloom, CAMPS, Factory, Gadget, Mountain, Robot } from "./art-lands";
 import { Floater, Flowers, Way } from "./parts";
@@ -26,7 +26,7 @@ const Go = ({ slug, quote, more }: { slug: ServiceSlug; quote: string; more: str
     <Link href="/contact#note" className="toy toy-pink">
       {quote}
     </Link>
-    <Link href={`/services/${slug}`} className="toy toy-white">
+    <Link href={serviceHref(slug)} className="toy toy-white">
       {more}
     </Link>
   </div>
@@ -41,7 +41,7 @@ export function FactoryLand() {
         <Head stop="Land 2 of 5: the gadget factory" id="saas-h" slug="saas" />
         <div className="factory-art" data-pop>
           <Factory />
-          <Link href="/services/saas" className="factory-door">
+          <Link href={serviceHref("saas")} className="factory-door">
             <span>Step inside</span>
           </Link>
         </div>

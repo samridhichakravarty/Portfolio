@@ -5,7 +5,7 @@ export function HouseArt() {
   return (
     <>
       <Defs />
-      <svg className="blueprint" viewBox="0 0 500 460" focusable="false">
+      <svg className="build-art" viewBox="0 0 500 460" focusable="false">
         <defs>
           <pattern id="bp-grid" width="25" height="25" patternUnits="userSpaceOnUse">
             <path d="M25 0H0v25" fill="none" stroke="#fff" strokeOpacity="0.14" strokeWidth="1.5" />

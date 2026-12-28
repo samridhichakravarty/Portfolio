@@ -9,7 +9,7 @@ import { newest, summarise } from "@/lib/blog/helpers";
 import { SKILLS } from "@/lib/data";
 import { faqsFor } from "@/lib/faqs";
 import { faqLd } from "@/lib/schema";
-import { SERVICES } from "@/lib/services";
+import { SERVICES, serviceHref } from "@/lib/services";
 import { TERMS } from "@/lib/terms";
 import { BalloonArch, Hills, Tree } from "./art";
 import { ART } from "./manifest";
@@ -23,7 +23,7 @@ import { Floater, Flowers, Way } from "./parts";
 const web = SERVICES.find((s) => s.slug === "websites")!;
 
 const FrontDoor = () => (
-  <Link href="/services/websites" className="door">
+  <Link href={serviceHref("websites")} className="door">
     <span>Step inside</span>
   </Link>
 );
@@ -137,7 +137,7 @@ export function WebsitesLand() {
         <Link href="/contact#note" className="toy toy-pink">
           Get a quote for your site
         </Link>
-        <Link href="/services/websites" className="toy toy-white">
+        <Link href={serviceHref("websites")} className="toy toy-white">
           Everything about websites
         </Link>
       </div>

@@ -14,7 +14,7 @@ import { faqsFor } from "@/lib/faqs";
 import { CITIES, COUNTRIES, PLACES, citiesIn, getPlace, placeHref, placeTitle, type Region } from "@/lib/places";
 import { placeServiceLd } from "@/lib/schema";
 import { pageMeta } from "@/lib/seo";
-import { SERVICES } from "@/lib/services";
+import { SERVICES, serviceHref } from "@/lib/services";
 import { SITE } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -92,7 +92,7 @@ export default async function PlacePage({ params }: Props) {
           <ul className="mt-10 flex flex-wrap gap-2" aria-label="Services">
             {SERVICES.map((s) => (
               <li key={s.slug}>
-                <Link href={`/services/${s.slug}`} className="chip">
+                <Link href={serviceHref(s.slug)} className="chip">
                   {s.name}
                 </Link>
               </li>
@@ -108,7 +108,7 @@ export default async function PlacePage({ params }: Props) {
 
       <section className="section !pt-0" aria-labelledby="rules-title">
         <div className="wrap">
-          <div className="rim rounded-[30px] p-7 md:p-12">
+          <div className="rim rounded-card p-7 md:p-12">
             <h2 id="rules-title" className="h-section max-w-[22ch]">
               Privacy and accessibility, in plain words
             </h2>
@@ -124,7 +124,7 @@ export default async function PlacePage({ params }: Props) {
                         {s.title}
                       </a>
                       <span className="block text-sm text-dim">
-                        {s.publisher}. Read on {formatDate(SITE.contentDate)}.
+                        {s.publisher}. Read on {formatDate(SITE.sourcesRead)}.
                       </span>
                     </span>
                   </li>

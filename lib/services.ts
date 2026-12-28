@@ -3,20 +3,21 @@ export type ServiceSlug = "websites" | "saas" | "blog-writing" | "ai-integration
 export type Service = {
   slug: ServiceSlug;
   name: string;
+  // A word or two, for buttons and the bar of section names.
+  short: string;
   heading: string;
   seoTitle: string;
   description: string;
   summary: string;
   deliverables: string[];
   fit: string[];
-  // Options offered in the quote builder.
-  features: string[];
 };
 
 export const SERVICES: Service[] = [
   {
     slug: "websites",
     name: "Websites",
+    short: "Websites",
     heading: "Websites that load fast and get found",
     seoTitle: "Freelance Website Developer, Remote Worldwide",
     description:
@@ -35,11 +36,11 @@ export const SERVICES: Service[] = [
       "Your current site is slow or hard to update",
       "You are launching something and need a landing page",
     ],
-    features: ["Business website", "Landing page", "Redesign of an existing site", "Content editing", "Booking or enquiry form"],
   },
   {
     slug: "saas",
     name: "SaaS applications",
+    short: "SaaS",
     heading: "SaaS applications, from first version to launch",
     seoTitle: "Freelance SaaS Developer for Startups",
     description:
@@ -59,11 +60,11 @@ export const SERVICES: Service[] = [
       "Your team runs on spreadsheets and needs a proper tool",
       "You need a dashboard for leads, content or operations",
     ],
-    features: ["Login and user roles", "Admin dashboard", "Database", "Automated emails", "File uploads", "Real-time chat or live updates", "Custom calculators"],
   },
   {
     slug: "blog-writing",
     name: "Source-backed blogs",
+    short: "Blog writing",
     heading: "Blog writing where every claim has a source",
     seoTitle: "Freelance Blog Writer With Cited Sources",
     description:
@@ -82,11 +83,11 @@ export const SERVICES: Service[] = [
       "You want posts readers can trust and check",
       "You need content that supports your SEO",
     ],
-    features: ["Single article", "Monthly articles", "Topic research", "Publishing on your site"],
   },
   {
     slug: "ai-integration",
     name: "AI features",
+    short: "AI features",
     heading: "AI features that help, with a human in the loop",
     seoTitle: "Freelance AI Integration Developer",
     description:
@@ -104,11 +105,11 @@ export const SERVICES: Service[] = [
       "Your team drafts repetitive content",
       "You want one focused AI feature, not a rebuild",
     ],
-    features: ["Chat assistant", "Content drafting tool", "Workflow automation", "Add AI to an existing site"],
   },
   {
     slug: "seo-management",
     name: "SEO management",
+    short: "SEO",
     heading: "SEO management by a developer who can also fix it",
     seoTitle: "Freelance SEO Manager for Small Businesses",
     description:
@@ -127,8 +128,10 @@ export const SERVICES: Service[] = [
       "You want one person to handle SEO and the code fixes",
       "You are a local business that should show up in searches nearby",
     ],
-    features: ["One-off SEO audit", "Ongoing SEO management", "Technical fixes", "Local SEO and Business Profile", "SEO content"],
   },
 ];
 
 export const serviceBySlug = (slug: string) => SERVICES.find((s) => s.slug === slug);
+
+// Each service is a section of the one services page.
+export const serviceHref = (slug: ServiceSlug) => `/services#${slug}`;

@@ -2,7 +2,7 @@ import type { Post } from "./blog/types";
 import { SKILLS } from "./data";
 import type { Faq } from "./faqs/types";
 import { placeHref, placeTitle, type Place } from "./places";
-import { SERVICES, type Service } from "./services";
+import { SERVICES, serviceHref } from "./services";
 import { SITE } from "./site";
 
 type Json = Record<string, unknown>;
@@ -41,7 +41,7 @@ export function personLd(): Json {
     address: { "@type": "PostalAddress", addressCountry: SITE.country },
     worksFor: { "@type": "Organization", name: "Atlass Partners" },
     knowsAbout: SKILLS.flatMap((s) => s.items),
-    sameAs: [SITE.github, SITE.linkedin],
+    sameAs: [SITE.github, SITE.linkedin, SITE.instagram],
   };
 }
 
@@ -52,20 +52,6 @@ export function profilePageLd(path: string): Json {
     url: abs(path),
     dateModified: SITE.contentDate,
     mainEntity: person,
-  };
-}
-
-export function serviceLd(service: Service): Json {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "@id": abs(`/services/${service.slug}#service`),
-    name: service.name,
-    serviceType: service.seoTitle,
-    description: service.description,
-    url: abs(`/services/${service.slug}`),
-    provider: person,
-    areaServed: "Worldwide",
   };
 }
 
@@ -94,7 +80,16 @@ export function catalogLd(): Json {
     url: abs("/services"),
     itemListElement: SERVICES.map((s) => ({
       "@type": "Offer",
-      itemOffered: { "@type": "Service", name: s.name, description: s.summary, url: abs(`/services/${s.slug}`), provider: person },
+      itemOffered: {
+        "@type": "Service",
+        "@id": abs(serviceHref(s.slug)),
+        name: s.name,
+        serviceType: s.seoTitle,
+        description: s.description,
+        url: abs(serviceHref(s.slug)),
+        provider: person,
+        areaServed: "Worldwide",
+      },
     })),
   };
 }

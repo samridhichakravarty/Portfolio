@@ -5,7 +5,7 @@ import { Faq } from "@/components/Faq";
 import { PrintButton } from "@/components/PrintButton";
 import { PageTransition } from "@/components/site/PageTransition";
 import { Breadcrumbs } from "@/components/ui/PageHero";
-import { EDUCATION, FREELANCE, PROJECTS, ROLES, SKILLS } from "@/lib/data";
+import { EDUCATION, FREELANCE, ROLES, SKILLS } from "@/lib/data";
 import { faqsFor } from "@/lib/faqs";
 import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
@@ -26,7 +26,7 @@ const Section = ({ title, children }: { title: string; children: React.ReactNode
 export default function Resume() {
   return (
     <PageTransition>
-      <div className="wrap max-w-[52rem] pt-28 md:pt-32">
+      <div className="wrap max-w-[52rem] pt-28 md:pt-32 print:!pt-0">
         <div className="no-print flex flex-wrap items-center justify-between gap-4">
           <Breadcrumbs items={[{ name: "Résumé", path: "/resume" }]} />
           <PrintButton />
@@ -39,6 +39,7 @@ export default function Resume() {
               <p className="mt-3 text-lg text-muted">Freelance web developer &amp; SEO manager. AI Product &amp; Support Engineer at Atlass Partners.</p>
               <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
                 <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+                <a href={`tel:${SITE.phone}`}>{SITE.phoneShown}</a>
                 <span>{SITE.base}</span>
                 <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer me">
                   LinkedIn
@@ -55,7 +56,7 @@ export default function Resume() {
               height={1448}
               preload
               sizes="8rem"
-              className="h-auto w-28 rounded-2xl shadow-[0_6px_0_#d8cdf3] md:w-32"
+              className="h-auto w-28 rounded-card shadow-[0_6px_0_#d8cdf3] md:w-32"
             />
           </header>
 
@@ -68,7 +69,7 @@ export default function Resume() {
 
           <Section title="Freelance work">
             <p className="text-sm text-dim">
-              <Link href="/experience/freelance">{FREELANCE.dates}</Link> · {FREELANCE.place}
+              <Link href="/work">{FREELANCE.dates}</Link> · {FREELANCE.place}
             </p>
             <ul className="mt-2 list-disc space-y-1 pl-5">
               {FREELANCE.did.map((d) => (
@@ -82,7 +83,7 @@ export default function Resume() {
               {ROLES.map((r) => (
                 <li key={r.slug}>
                   <h3 className="text-xl">
-                    <Link href={`/experience/${r.slug}`}>
+                    <Link href={`/experience#${r.slug}`}>
                       {r.title}, {r.org}
                     </Link>
                   </h3>
@@ -94,20 +95,6 @@ export default function Resume() {
                       <li key={d}>{d}</li>
                     ))}
                   </ul>
-                </li>
-              ))}
-            </ul>
-          </Section>
-
-          <Section title="Projects">
-            <ul className="space-y-4">
-              {PROJECTS.map((p) => (
-                <li key={p.slug}>
-                  <h3 className="text-xl">
-                    <Link href={`/work/${p.slug}`}>{p.title}</Link>
-                  </h3>
-                  <p>{p.summary}</p>
-                  <p className="text-sm text-dim">{p.stack.join(", ")}</p>
                 </li>
               ))}
             </ul>

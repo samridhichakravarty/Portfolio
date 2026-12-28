@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Close } from "@/components/ui/Icons";
-import { SITE } from "@/lib/site";
+import { NAV, SITE } from "@/lib/site";
 
 // Every page, as stops on a map.
 const STOPS = [
@@ -28,8 +28,8 @@ const LANDS = [
   ["book-land", "Giant book"],
   ["garden-land", "Robot garden"],
   ["seo-land", "SEO mountain"],
-  ["work-street", "Work street"],
-  ["climb-land", "The climb"], ["freelance-work", "Freelance work"],
+  ["climb-land", "The climb"],
+  ["freelance-work", "Freelance work"],
   ["questions", "Questions"],
   ["post-office", "Post office"],
 ] as const;
@@ -59,6 +59,20 @@ export function Header() {
       <Link href="/" className="hud-logo" aria-label={`${SITE.name}, home`}>
         {SITE.short}
       </Link>
+      {/* Home keeps its clear sky; every other page names the main ones */}
+      {pathname !== "/" && (
+        <nav aria-label="Main pages" className="hud-nav">
+          <ul>
+            {NAV.map((page) => (
+              <li key={page.href}>
+                <Link href={page.href} aria-current={pathname === page.href || pathname.startsWith(`${page.href}/`) ? "page" : undefined}>
+                  {page.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
       <div className="flex items-center gap-3">
         <Link href="/contact" className="toy toy-pink toy-small">
           Say hello

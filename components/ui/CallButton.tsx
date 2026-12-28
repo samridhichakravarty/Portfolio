@@ -4,10 +4,7 @@ import { useState } from "react";
 import { Phone } from "@/components/ui/Icons";
 import { SITE } from "@/lib/site";
 
-/*
-  On phones this dials. Computers often can't, so it also copies the number to paste into a phone.
-  The number itself is never printed on the page.
-*/
+// On phones this dials. Computers often can't, so it also copies the number to paste into a phone.
 export function CallButton({ className = "btn btn-line", label = "Call" }: { className?: string; label?: string }) {
   const [copied, setCopied] = useState(false);
   return (

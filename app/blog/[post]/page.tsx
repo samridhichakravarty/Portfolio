@@ -14,7 +14,7 @@ import { POSTS, postBySlug } from "@/lib/blog";
 import { formatDate, readingMinutes } from "@/lib/blog/helpers";
 import { blogPostingLd } from "@/lib/schema";
 import { pageMeta } from "@/lib/seo";
-import { serviceBySlug } from "@/lib/services";
+import { serviceBySlug, serviceHref } from "@/lib/services";
 import { SITE } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -104,7 +104,7 @@ export default async function PostPage({ params }: Props) {
 
             <div className="card !bg-sky-soft mt-10 flex max-w-[44rem] flex-wrap items-center justify-between gap-4 p-6">
               <p className="font-display text-xl font-bold">Need help with this? {service.name} is a service I offer.</p>
-              <Link href={`/services/${service.slug}`} className="btn btn-pink">
+              <Link href={serviceHref(service.slug)} className="btn btn-pink">
                 See {service.name}
               </Link>
             </div>

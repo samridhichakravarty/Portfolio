@@ -1,18 +1,23 @@
-/* The "Say hello" page: the note that writes itself, the three ways to send it, the envelope and its
-   flight, and the cookie note. */
+/* The "Say hello" page: the character beside the mail window, the three ways to reach me, the envelope
+   and its flight, and the cookie note. */
 
 @layer components {
-  /* ---------- the form and the note beside it ---------- */
+  /* ---------- the character and the mail window beside it ---------- */
 
   .note-grid {
     display: grid;
     gap: 1.5rem;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "ask" "view" "more";
+    grid-template-areas: "host" "view" "more";
+    align-items: start;
   }
 
-  .note-ask {
-    grid-area: ask;
+  .note-host {
+    grid-area: host;
+    position: relative;
+    aspect-ratio: 2 / 1;
+    overflow: clip;
+    border-radius: var(--radius-card);
   }
 
   .note-view {
@@ -26,44 +31,15 @@
 
   @media (min-width: 1024px) {
     .note-grid {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-      grid-template-areas: "ask view" "more view";
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      grid-template-areas: "host view" "more view";
       grid-template-rows: auto 1fr;
-      column-gap: 2.5rem;
+      column-gap: 2rem;
     }
 
-    /* the choices keep their own height, however tall the right column is */
-    .note-ask,
-    .note-more {
-      align-self: start;
+    .note-host {
+      aspect-ratio: 1 / 1;
     }
-
-    .note-view {
-      position: sticky;
-      top: 6rem;
-      align-self: start;
-    }
-  }
-
-  /* on a short screen it holds on by its bottom edge, so Send is never out of reach */
-  @media (min-width: 1024px) and (max-height: 879px) {
-    .note-view {
-      top: auto;
-      bottom: 1rem;
-      align-self: end;
-    }
-  }
-
-  .note-host {
-    position: relative;
-    aspect-ratio: 5 / 2;
-    overflow: clip;
-    border-radius: 20px 20px 0 0;
-  }
-
-  /* the calendar needs the room */
-  .note-view[data-tab="call"] .note-host {
-    display: none;
   }
 
   /* ---------- the three ways: mail, WhatsApp, a call ---------- */
@@ -146,7 +122,7 @@
 
   .compose {
     overflow: clip;
-    border-radius: 22px;
+    border-radius: var(--radius-card);
     background: #fffdf8;
     box-shadow:
       0 6px 0 #d8cdf3,
@@ -198,7 +174,7 @@
     min-width: 8.5rem;
     flex: 1;
     border: 2px solid #d3c8ef;
-    border-radius: 12px;
+    border-radius: var(--radius-field);
     background: #fff;
     padding: 0.35rem 0.7rem;
     font-size: 1rem;
@@ -232,7 +208,7 @@
     resize: vertical;
     field-sizing: content;
     border: 2px dashed transparent;
-    border-radius: 12px;
+    border-radius: var(--radius-field);
     background: transparent;
     padding: 0.3rem 0.45rem;
     margin-inline: -0.45rem;
@@ -261,7 +237,7 @@
 
   .wa {
     overflow: clip;
-    border-radius: 22px;
+    border-radius: var(--radius-card);
     background: var(--color-bg);
     box-shadow:
       0 6px 0 #b7cdf4,
@@ -370,7 +346,7 @@
     height: min(40rem, 75dvh);
     min-height: 30rem;
     overflow: clip;
-    border-radius: 22px;
+    border-radius: var(--radius-card);
     background: #fff;
     box-shadow:
       0 6px 0 #d8cdf3,
@@ -405,30 +381,6 @@
     }
   }
 
-  .unfold {
-    display: grid;
-    grid-template-rows: 0fr;
-    margin-bottom: 0 !important;
-    opacity: 0;
-    transition:
-      grid-template-rows 0.55s var(--ease-soft),
-      opacity 0.3s;
-  }
-
-  .unfold > div {
-    min-height: 0;
-    overflow: hidden;
-  }
-
-  .unfold > div > div {
-    padding-bottom: 2rem;
-  }
-
-  .unfold.is-open {
-    grid-template-rows: 1fr;
-    opacity: 1;
-  }
-
   .note-sign {
     margin-top: 0.5rem;
     text-align: right;
@@ -437,7 +389,7 @@
   }
 
   .note-problem {
-    border-radius: 18px;
+    border-radius: var(--radius-field);
     background: var(--color-butter);
     padding: 0.8rem 1.1rem;
     font-weight: 700;
@@ -911,65 +863,27 @@
     }
   }
 
-  /* ---------- round toy buttons to reach me ---------- */
+  /* ---------- the contact details, written large ---------- */
 
-  .reach {
+  .contacts-big {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 2.5rem 1.25rem;
-    margin-top: 3rem;
+    gap: 1.1rem 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 1.1rem;
   }
 
-  .reach li {
-    display: grid;
-    justify-items: center;
-    align-content: start;
-    gap: 1.3rem;
+  .contacts.contacts-big svg {
+    width: 2.6rem;
+    height: 2.6rem;
+    padding: 0.55rem;
+    background: var(--color-lilac);
   }
 
-  .reach p {
-    max-width: 15rem;
-    color: var(--color-muted);
-    font-size: 0.95rem;
-    overflow-wrap: anywhere;
-  }
-
-  .reach-toy {
-    flex-direction: column;
-    justify-content: center;
-    width: 8.5rem;
-    height: 8.5rem;
-    border-radius: 50%;
-    padding: 0.5rem;
-    font-size: 1.05rem;
-    text-align: center;
-  }
-
-  .reach-toy svg {
-    width: 2.3rem;
-    height: 2.3rem;
-  }
-
-  .toy-sky {
-    --edge: #2f6cc4;
-    background: linear-gradient(180deg, #7fb6ff, #4f8ef0);
-    color: #fff;
-  }
-
-  .toy-lilac {
-    --edge: #6f3fd1;
-    background: linear-gradient(180deg, #c3a2ff, #9d6bff);
-    color: #fff;
-  }
-
-  @media (max-width: 767px) {
-    .reach {
+  @media (min-width: 640px) {
+    .contacts-big {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .reach-toy {
-      width: 7.2rem;
-      height: 7.2rem;
     }
   }
 
@@ -1012,7 +926,7 @@
   }
 
   .cookie-say {
-    border-radius: 38px;
+    border-radius: var(--radius-panel);
     background: #fff;
     padding: 3.3rem 1.8rem 1.8rem;
     box-shadow:
@@ -1059,7 +973,7 @@
     }
 
     .cookie-say {
-      border-radius: 30px;
+      border-radius: var(--radius-panel);
       padding: 2.4rem 1.2rem 1.35rem;
     }
 

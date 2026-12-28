@@ -1,6 +1,5 @@
-// Work history, education, skills and projects. Taken from the résumé and profile; nothing invented.
-
-import type { ServiceSlug } from "./services";
+// Work history, education and skills. Taken from the résumé and profile; nothing invented.
+// Project work is confidential, so none is listed.
 
 export type Role = {
   slug: string;
@@ -91,11 +90,6 @@ export const FREELANCE: Role = {
   forClients: "This is the work you hire me for. You talk to the person who does it.",
 };
 
-// Every entry that has a page of its own under /experience.
-export const ROLE_PAGES = [...ROLES, FREELANCE];
-
-export const roleBySlug = (slug: string) => ROLE_PAGES.find((r) => r.slug === slug);
-
 export const EDUCATION = [
   {
     school: "Poornima University",
@@ -116,72 +110,3 @@ export const SKILLS = [
   { group: "AI", items: ["AI API integration", "AI fundamentals", "Data science fundamentals"] },
   { group: "Tools", items: ["Git", "GitHub", "Vercel", "Cloudinary", "Resend"] },
 ] as const;
-
-export type Project = {
-  slug: string;
-  title: string;
-  kind: string;
-  summary: string;
-  problem: string;
-  features: string[];
-  build: { part: string; detail: string }[];
-  stack: string[];
-  // Add a public repository link here once the repository is public.
-  repo?: string;
-  services: ServiceSlug[];
-};
-
-export const PROJECTS: Project[] = [
-  {
-    slug: "enterprise-web-platform",
-    title: "Enterprise Web Platform",
-    kind: "SaaS-style platform",
-    summary: "Careers, EOR and HRO calculators and AI-assisted blog writing, run from one admin dashboard.",
-    problem:
-      "Hiring, cost estimates, blog content, customer records and emails usually live in separate tools. This platform brings them into one place with a protected dashboard.",
-    features: [
-      "Careers management for open roles and applications",
-      "EOR and HRO cost calculators",
-      "AI-assisted blog generation",
-      "Admin dashboard with JWT sign-in",
-      "CRM and content management",
-      "Automated email workflows",
-    ],
-    build: [
-      { part: "Interface and server", detail: "Next.js and TypeScript" },
-      { part: "Data", detail: "Supabase" },
-      { part: "AI drafting", detail: "Groq running LLaMA 3.3 70B" },
-      { part: "Sign-in", detail: "JWT-protected admin" },
-      { part: "Email", detail: "Resend" },
-      { part: "Hosting", detail: "Vercel" },
-    ],
-    stack: ["Next.js", "TypeScript", "Supabase", "Vercel", "Groq", "JWT", "Resend"],
-    services: ["saas", "ai-integration", "websites"],
-  },
-  {
-    slug: "real-time-chat-application",
-    title: "Real-Time Chat Application",
-    kind: "Messaging app",
-    summary: "Direct and group chat with live presence, typing and delivery indicators, and file sharing.",
-    problem:
-      "Chat feels broken when messages arrive late or nobody can tell who is online. This app keeps both one-to-one and group conversations live and saved.",
-    features: [
-      "Direct and group conversations",
-      "Online presence, typing and delivery status",
-      "Saved chat history",
-      "File uploads",
-      "JWT sign-in with role-based permissions",
-    ],
-    build: [
-      { part: "Server", detail: "Node.js" },
-      { part: "Live messaging", detail: "Socket.IO" },
-      { part: "Data", detail: "MongoDB" },
-      { part: "Files", detail: "Cloudinary" },
-      { part: "Sign-in", detail: "JWT with role checks" },
-    ],
-    stack: ["JavaScript", "Node.js", "Socket.IO", "MongoDB", "JWT", "Cloudinary"],
-    services: ["saas", "websites"],
-  },
-];
-
-export const projectBySlug = (slug: string) => PROJECTS.find((p) => p.slug === slug);

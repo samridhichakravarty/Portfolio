@@ -5,9 +5,11 @@ import { EyeChart } from "@/components/EyeChart";
 import { Faq } from "@/components/Faq";
 import { PageTransition } from "@/components/site/PageTransition";
 import { PageHero } from "@/components/ui/PageHero";
+import { Part } from "@/components/ui/Part";
 import { SKILLS } from "@/lib/data";
 import { faqsFor } from "@/lib/faqs";
 import { pageMeta } from "@/lib/seo";
+import { serviceHref } from "@/lib/services";
 
 export const metadata: Metadata = pageMeta({
   title: "Skills: SEO, Next.js, React, Node.js and AI",
@@ -17,12 +19,12 @@ export const metadata: Metadata = pageMeta({
 
 // Where each row of the chart is put to work.
 const SERVICE_FOR: Record<string, string> = {
-  SEO: "/services/seo-management",
-  "Front end": "/services/websites",
-  "Back end": "/services/saas",
-  Languages: "/services/websites",
-  Data: "/services/saas",
-  AI: "/services/ai-integration",
+  SEO: serviceHref("seo-management"),
+  "Front end": serviceHref("websites"),
+  "Back end": serviceHref("saas"),
+  Languages: serviceHref("websites"),
+  Data: serviceHref("saas"),
+  AI: serviceHref("ai-integration"),
   Tools: "/process",
 };
 
@@ -44,17 +46,17 @@ export default function Skills() {
         lead="The tools I use, from the biggest to the smallest print. Each row links to the service where I use it."
       />
 
-      <section className="section !pt-14">
-        <div className="wrap max-w-[62rem]">
+      <Part id="chart" tint="butter" title="The chart" intro="Biggest print first. Tap a row's name to see the service it belongs to.">
+        <div className="mx-auto max-w-[58rem]">
           <EyeChart>
-            <ol className="rim rounded-[30px] px-5 py-8 md:px-12 md:py-12">
+            <ol className="rim rounded-card px-5 py-8 md:px-12 md:py-12">
               {SKILLS.map((row, i) => (
                 <li key={row.group} className="eye-row border-b-2 border-dashed border-ink/20 py-6 text-center last:border-0" style={{ "--row": i } as React.CSSProperties}>
-                  <h2 className="!text-base !tracking-normal text-pink-deep">
+                  <h3 className="!text-base !tracking-normal text-pink-deep">
                     <Link href={SERVICE_FOR[row.group]} className="hover:underline">
                       {row.group}
                     </Link>
-                  </h2>
+                  </h3>
                   <p className="mt-3 flex flex-wrap justify-center gap-x-[0.7em] gap-y-1 font-display font-bold leading-tight tracking-tight" style={{ fontSize: SIZES[i] }}>
                     {row.items.map((item) => (
                       <span key={item}>{item}</span>
@@ -65,7 +67,7 @@ export default function Skills() {
             </ol>
           </EyeChart>
         </div>
-      </section>
+      </Part>
 
       <Faq items={faqsFor("/skills")} title="About these skills" />
       <CtaBand />
